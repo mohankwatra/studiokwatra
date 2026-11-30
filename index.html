@@ -1031,30 +1031,41 @@ const kind=$('#kind');
 function pick(k){const home=k==='home';kind.dataset.on=home?1:2;pageLight=home?'dawn':'dusk';setLight(pageLight);$$('#kind button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k2===k)));$$('#form .h').forEach(l=>l.hidden=!home);$$('#form .b').forEach(l=>l.hidden=home)}
 $$('#kind button').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.k2)));
 const form=$('#form'),fnote=$('#fnote'),fbtn=form.querySelector('button[type=submit]');
+/* Where enquiries go. Web3Forms keys (from web3forms.com) are used when present: the hello@ key first, then the Gmail copy.
+   Until then, FormSubmit sends to hello@ with a copy to FORM_CC. */
+const W3F_KEYS=[];
 const FORM_CC='mohankwatra309@gmail.com';
+const FORM_WAIT=9000;
 const formTo=()=>(CONTENT.contact&&CONTENT.contact.email)||'hello@studiokwatra.com';
 function formData(){
   const o={'Planning':kind.dataset.on==='2'?'A brand':'A home'};
   $$('#form label').forEach(l=>{if(l.hidden||l.classList.contains('hp'))return;const f=l.querySelector('input,select');if(!f||!f.value.trim())return;o[l.firstChild.textContent.trim()]=f.value.trim()});
   return o}
+async function postJSON(url,data,signal){
+  const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data),signal});
+  const j=await r.json().catch(()=>({}));return r.ok&&String(j.success)==='true'}
+async function sendEnquiry(d,signal){
+  const subject=`New enquiry: ${d.Planning.toLowerCase()}, ${d['Your name']||''}`;
+  if(W3F_KEYS.length){
+    const res=await Promise.allSettled(W3F_KEYS.map(k=>postJSON('https://api.web3forms.com/submit',Object.assign({access_key:k,subject,from_name:'Studio Kwatra website'},d),signal)));
+    return res.some(x=>x.status==='fulfilled'&&x.value)}
+  return postJSON('https://formsubmit.co/ajax/'+formTo(),Object.assign({},d,{_subject:subject,_template:'table',_cc:FORM_CC}),signal)}
 function fsay(html){fnote.innerHTML=html;fnote.hidden=false}
+function lockForm(on){[...form.elements,...$$('#kind button')].forEach(c=>c.disabled=on);form.toggleAttribute('aria-busy',on)}
 form.addEventListener('submit',async e=>{
-  e.preventDefault();if(!form.reportValidity()||form.dataset.busy)return;
+  e.preventDefault();if(form.dataset.busy||!form.reportValidity())return;
   const d=formData(),first=String(d['Your name']||'').split(/\s+/)[0],thanks=`Thank you${first?', '+esc(first):''}. We have your enquiry and will be in touch within a day.`;
   if(form.querySelector('.hp input').value){fsay(thanks);form.reset();return}
-  form.dataset.busy=1;fbtn.disabled=true;const label=fbtn.textContent;fbtn.textContent='Sending';fnote.hidden=true;
-  let ok=false;
-  try{
-    const r=await fetch('https://formsubmit.co/ajax/'+formTo(),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify(Object.assign({},d,{_subject:`New enquiry: ${d.Planning.toLowerCase()}, ${d['Your name']||''}`,_template:'table',_cc:FORM_CC}))});
-    const j=await r.json().catch(()=>({}));ok=r.ok&&String(j.success)==='true';
-  }catch(err){}
-  delete form.dataset.busy;fbtn.disabled=false;fbtn.textContent=label;
+  form.dataset.busy=1;const label=fbtn.textContent;fbtn.textContent='Sending';fnote.hidden=true;lockForm(true);
+  const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),FORM_WAIT);
+  let ok=false;try{ok=await sendEnquiry(d,ac.signal)}catch(err){}
+  clearTimeout(timer);delete form.dataset.busy;lockForm(false);fbtn.textContent=label;
   if(ok){fsay(thanks);form.reset();return}
-  const c=CONTENT.contact||{},digits=String(c.phone||'').replace(/[^\d+]/g,''),
-    body=Object.entries(d).map(([k,v])=>k+': '+v).join('\n'),
-    mail=`mailto:${formTo()}?subject=${encodeURIComponent('Enquiry: '+d.Planning.toLowerCase())}&body=${encodeURIComponent(body)}`;
-  fsay(`That didn't send. <a href="${esc(mail)}">Email us these details</a>${digits?` or call <a href="tel:${esc(digits)}">${esc(c.phone)}</a>`:''}.`);
+  const c=CONTENT.contact||{},digits=String(c.phone||'').replace(/[^\d]/g,''),
+    lines=Object.entries(d).map(([k,v])=>k+': '+v).join('\n'),
+    wa=digits?`https://wa.me/${digits}?text=${encodeURIComponent('Hello Studio Kwatra, I\u2019d like to start a project.\n\n'+lines)}`:'',
+    mail=`mailto:${formTo()}?subject=${encodeURIComponent('Enquiry: '+d.Planning.toLowerCase())}&body=${encodeURIComponent(lines)}`;
+  fsay(`That didn't go through. ${wa?`<a href="${esc(wa)}" target="_blank" rel="noopener">Send it on WhatsApp</a> or <a href="${esc(mail)}">email it</a> instead; your details are already filled in.`:`<a href="${esc(mail)}">Email it instead</a>; your details are already filled in.`}`);
 });
 
 /* clock, New Delhi */

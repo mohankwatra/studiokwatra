@@ -63,5 +63,5 @@ For your own domain, enter it under Settings > Pages > Custom domain, then at yo
 ## Before launch
 
 - Replace the sample Instagram handle if it isn't yours (the phone number and hello@studiokwatra.com are real).
-- The enquiry form sends through FormSubmit (formsubmit.co) to hello@studiokwatra.com, with a copy to mohankwatra309@gmail.com. The first enquiry after setup triggers an "Activate Form" email to hello@; click it once and the form works from then on. To change the copy address, search `index.html` for `FORM_CC`. If sending ever fails, the visitor is shown a link that opens an email with their details already filled in, plus the phone number.
+- The enquiry form sends to hello@studiokwatra.com with a copy to mohankwatra309@gmail.com. Settings are near the bottom of `index.html` (search for `W3F_KEYS`). With Web3Forms keys in `W3F_KEYS` (get them free at web3forms.com: one for hello@, one for Gmail) it uses Web3Forms; with the list empty it falls back to FormSubmit. If nothing answers within 9 seconds, the visitor gets a WhatsApp link and an email link with their details already filled in, so no enquiry is lost.
 - Use your own renders and photos, not stock images.
