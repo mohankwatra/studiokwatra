@@ -1032,7 +1032,9 @@ function pick(k){const home=k==='home';kind.dataset.on=home?1:2;pageLight=home?'
 $$('#kind button').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.k2)));
 const form=$('#form'),fnote=$('#fnote'),fbtn=form.querySelector('button[type=submit]');
 /* Where enquiries go: Web3Forms access keys (web3forms.com). One email per key: hello@studiokwatra.com, then Mohan's copy. */
-const W3F_KEYS=['c7b9668004ee4c3aa600c2052a85ec34','55f436603a3d470c96769460444ccda6'];
+const W3F_KEYS=['c7b96680-04ee-4c3a-a600-c2052a85ec34','55f43660-3a3d-470c-9676-9460444ccda6'];
+/* keys must be in UUID form (8-4-4-4-12); a key pasted without the dashes is fixed here */
+const w3fKey=k=>/^[0-9a-f]{32}$/i.test(k)?k.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/,'$1-$2-$3-$4-$5'):k;
 const FORM_WAIT=9000;
 const formTo=()=>(CONTENT.contact&&CONTENT.contact.email)||'hello@studiokwatra.com';
 function formData(){
@@ -1044,7 +1046,7 @@ async function postJSON(url,data,signal){
   const j=await r.json().catch(()=>({}));return r.ok&&String(j.success)==='true'}
 async function sendEnquiry(d,signal){
   const subject=`New enquiry: ${d.Planning.toLowerCase()}, ${d['Your name']||''}`;
-  const res=await Promise.allSettled(W3F_KEYS.map(k=>postJSON('https://api.web3forms.com/submit',Object.assign({access_key:k,subject,from_name:'Studio Kwatra website'},d),signal)));
+  const res=await Promise.allSettled(W3F_KEYS.map(k=>postJSON('https://api.web3forms.com/submit',Object.assign({access_key:w3fKey(k),subject,from_name:'Studio Kwatra website'},d),signal)));
   return res.some(x=>x.status==='fulfilled'&&x.value)}
 function fsay(html){fnote.innerHTML=html;fnote.hidden=false}
 function lockForm(on){[...form.elements,...$$('#kind button')].forEach(c=>c.disabled=on);form.toggleAttribute('aria-busy',on)}
