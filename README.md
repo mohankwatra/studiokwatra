@@ -62,6 +62,6 @@ For your own domain, enter it under Settings > Pages > Custom domain, then at yo
 
 ## Before launch
 
-- Replace the sample email and Instagram details (the phone number is already yours).
+- Replace the sample Instagram handle if it isn't yours (the phone number and hello@studiokwatra.com are real).
 - The enquiry form doesn't send messages yet. Connect a form service such as Formspree before launch.
 - Use your own renders and photos, not stock images.
