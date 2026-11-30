@@ -375,6 +375,9 @@ figure{margin:0}
 #form select{appearance:none;background:linear-gradient(45deg,transparent 50%,#1A0F12 50%) right 6px center/7px 7px no-repeat,linear-gradient(-45deg,transparent 50%,#1A0F12 50%) right 0 center/7px 7px no-repeat;padding-right:26px}
 #form .btn{width:100%;min-height:56px;background:#101015;color:#fff;border-color:#101015}
 #form .btn:hover{background:transparent;color:#101015}
+#form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#form .btn[disabled]{opacity:.6;cursor:progress}
+#fnote a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 #fnote{grid-column:1/-1;font-size:15px;color:#1A0F12;border-left:3px solid #1A0F12;padding:4px 0 4px 14px;text-transform:none;letter-spacing:0}
 [data-theme=night] .contact,[data-theme=night] .contact .ptitle{color:var(--ink)}
 [data-theme=night] .contact .lead{color:var(--ink2)}
@@ -743,8 +746,9 @@ four disciplines.</h2></div>
           <label class="b" hidden>What are you opening?<input name="what"></label>
           <label class="b" hidden>Where, and when?<input name="when"></label>
           <label class="b full" hidden>What do you need?<select name="need"><option>Identity, space and website</option><option>Identity and space</option><option>Identity only</option><option>Space only</option></select></label>
+          <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
           <div class="full"><button class="btn solid cap" type="submit">Send enquiry</button></div>
-          <p id="fnote" role="status" hidden>This preview doesn't send messages yet. Connect a form service before launch.</p>
+          <p id="fnote" role="status" aria-live="polite" hidden></p>
         </form>
       </div>
     </div></div>
@@ -1026,7 +1030,32 @@ addEventListener('hashchange',route);
 const kind=$('#kind');
 function pick(k){const home=k==='home';kind.dataset.on=home?1:2;pageLight=home?'dawn':'dusk';setLight(pageLight);$$('#kind button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k2===k)));$$('#form .h').forEach(l=>l.hidden=!home);$$('#form .b').forEach(l=>l.hidden=home)}
 $$('#kind button').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.k2)));
-$('#form').addEventListener('submit',e=>{e.preventDefault();if(e.target.reportValidity())$('#fnote').hidden=false});
+const form=$('#form'),fnote=$('#fnote'),fbtn=form.querySelector('button[type=submit]');
+const FORM_CC='mohankwatra309@gmail.com';
+const formTo=()=>(CONTENT.contact&&CONTENT.contact.email)||'hello@studiokwatra.com';
+function formData(){
+  const o={'Planning':kind.dataset.on==='2'?'A brand':'A home'};
+  $$('#form label').forEach(l=>{if(l.hidden||l.classList.contains('hp'))return;const f=l.querySelector('input,select');if(!f||!f.value.trim())return;o[l.firstChild.textContent.trim()]=f.value.trim()});
+  return o}
+function fsay(html){fnote.innerHTML=html;fnote.hidden=false}
+form.addEventListener('submit',async e=>{
+  e.preventDefault();if(!form.reportValidity()||form.dataset.busy)return;
+  const d=formData(),first=String(d['Your name']||'').split(/\s+/)[0],thanks=`Thank you${first?', '+esc(first):''}. We have your enquiry and will be in touch within a day.`;
+  if(form.querySelector('.hp input').value){fsay(thanks);form.reset();return}
+  form.dataset.busy=1;fbtn.disabled=true;const label=fbtn.textContent;fbtn.textContent='Sending';fnote.hidden=true;
+  let ok=false;
+  try{
+    const r=await fetch('https://formsubmit.co/ajax/'+formTo(),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify(Object.assign({},d,{_subject:`New enquiry: ${d.Planning.toLowerCase()}, ${d['Your name']||''}`,_template:'table',_cc:FORM_CC}))});
+    const j=await r.json().catch(()=>({}));ok=r.ok&&String(j.success)==='true';
+  }catch(err){}
+  delete form.dataset.busy;fbtn.disabled=false;fbtn.textContent=label;
+  if(ok){fsay(thanks);form.reset();return}
+  const c=CONTENT.contact||{},digits=String(c.phone||'').replace(/[^\d+]/g,''),
+    body=Object.entries(d).map(([k,v])=>k+': '+v).join('\n'),
+    mail=`mailto:${formTo()}?subject=${encodeURIComponent('Enquiry: '+d.Planning.toLowerCase())}&body=${encodeURIComponent(body)}`;
+  fsay(`That didn't send. <a href="${esc(mail)}">Email us these details</a>${digits?` or call <a href="tel:${esc(digits)}">${esc(c.phone)}</a>`:''}.`);
+});
 
 /* clock, New Delhi */
 const tick=()=>{const d=new Date(Date.now()+(new Date().getTimezoneOffset()+330)*6e4),s=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');$('#clock').textContent=s;$('#navClock').textContent=s};
