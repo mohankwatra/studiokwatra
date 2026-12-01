@@ -56,7 +56,7 @@ body{--l0:#FFE3C4;--l1:#FCB486;--l2:#FE857B;--l3:#E7709C;--l4:#9F7DFA;
   transition:--l0 1.2s var(--ease),--l1 1.2s var(--ease),--l2 1.2s var(--ease),--l3 1.2s var(--ease),--l4 1.2s var(--ease)}
 body[data-light=dawn]{--l0:#FFF1E2;--l1:#FFD8B0;--l2:#FAB487;--l3:#F29373;--l4:#E0786A}
 body[data-light=dusk]{--l0:#FFD0B0;--l1:#FF8E7E;--l2:#E8609A;--l3:#A64FD6;--l4:#5A3BB5}
-@media (min-width:901px){body[data-page=work]{--gut:clamp(64px,8vw,132px)}}
+@media (min-width:901px){body[data-page=work],body[data-page=project]{--gut:clamp(64px,8vw,132px)}}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-padding-top:100px;background:var(--bg)}
@@ -310,7 +310,8 @@ figure{margin:0}
 @keyframes snIn{from{opacity:0;transform:translateX(-24%)}}
 .sun{position:fixed;left:0;top:0;width:var(--sd,72px);height:var(--sd,72px);z-index:-1;display:none;border-radius:50%;pointer-events:none;overflow:visible;box-shadow:0 0 60px 10px rgba(254,150,120,.28);animation:sunIn 1.2s ease both .5s}
 @keyframes sunIn{from{opacity:0}}
-@media (min-width:901px){body[data-page=work] .sname,body[data-page=work] .sun{display:block}}
+@media (min-width:901px){body[data-page=work] .sname,body[data-page=project] .sname,body[data-page=work] .sun{display:block}}
+.sname{transition:opacity .5s}.end-on .sname{opacity:0}
 
 /* project */
 .proj{grid-column:1/-1;padding-top:140px}
@@ -641,10 +642,12 @@ four disciplines.</h2></div>
     </section>
   </div>
 
+  <!-- side names: Work and every case study -->
+  <div class="sname l" aria-hidden="true"><svg viewBox="0 -1490 7443 1490"><use href="#pS"/></svg></div>
+  <div class="sname r" aria-hidden="true"><svg viewBox="0 -1490 8500 1490"><use href="#pK"/></svg></div>
+
   <!-- WORK -->
   <div data-page="work" hidden>
-    <div class="sname l" aria-hidden="true"><svg viewBox="0 -1490 7443 1490"><use href="#pS"/></svg></div>
-    <div class="sname r" aria-hidden="true"><svg viewBox="0 -1490 8500 1490"><use href="#pK"/></svg></div>
     <svg class="sun" id="sun" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="url(#g-dawn)"/><circle cx="50" cy="50" r="50" fill="url(#g-day)" style="opacity:0"/><circle cx="50" cy="50" r="50" fill="url(#g-dusk)" style="opacity:0"/></svg>
     <div class="g12">
       <div class="whead cell">
@@ -932,13 +935,14 @@ function stmtFrame(){
   sw.forEach((w,i)=>w.classList.toggle('on',i<n));
 }
 
-/* work: STUDIO rises, KWATRA sinks, and the sun crosses from one to the other, dawn to dusk */
+/* work and case studies: STUDIO rises, KWATRA sinks as you scroll; on Work the sun also crosses from one to the other, dawn to dusk */
 const sun=$('#sun'),snL=$('.sname.l'),snR=$('.sname.r'),sunC=sun?[...sun.querySelectorAll('circle')]:[];
-function workFrame(){
-  if(innerWidth<=900||!sun)return;
+function workFrame(withSun){
+  if(innerWidth<=900)return;
   const max=Math.max(1,document.documentElement.scrollHeight-innerHeight),t=reduce?0:clamp(scrollY/max);
   const py=(t-.5)*innerHeight*.22;
   snL.style.setProperty('--py',(-py).toFixed(1)+'px');snR.style.setProperty('--py',py.toFixed(1)+'px');
+  if(!withSun||!sun)return;
   const a=snL.getBoundingClientRect(),b=snR.getBoundingClientRect(),d=clamp(innerWidth*.05,48,86),r=d/2;
   const S={x:a.left+a.width/2,y:a.top-r-16},E={x:b.left+b.width/2,y:b.top-r-16},apex=innerHeight*.22,My=2*apex-(S.y+E.y)/2;
   const u=eio(t),x=(1-u)*(1-u)*S.x+2*(1-u)*u*innerWidth/2+u*u*E.x,y=(1-u)*(1-u)*S.y+2*(1-u)*u*My+u*u*E.y;
@@ -974,7 +978,7 @@ let lastSheet='';
 function frame(){
   footFrame();
   const pg=document.body.dataset.page;
-  if(pg==='work')workFrame();
+  if(pg==='work'||pg==='project')workFrame(pg==='work');
   if(pg!=='home')return;
   heroFrame();stmtFrame();
   const mid=innerHeight/2;
