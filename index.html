@@ -290,7 +290,9 @@ figure{margin:0}
 
 /* finale: the orb fills the sheet */
 .finale{position:relative;height:165vh}
-.fin-in{position:sticky;top:0;height:100svh;overflow-x:clip;overflow-y:visible}
+.fin-in{position:sticky;top:0;height:100svh;overflow:hidden;--fm:0px;
+  /* the ball stays inside its own section; while the section's top edge is on screen, the top fades out so it blends into the sheet above */
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 var(--fm));mask-image:linear-gradient(to bottom,transparent 0,#000 var(--fm))}
 .fin-orb{position:absolute;left:50%;top:30%;width:min(12vw,120px);aspect-ratio:1;border-radius:50%;background:var(--sphere);box-shadow:0 0 70px 14px rgba(254,150,120,.32);transform:translate(-50%,-50%) scale(.75)}
 .fin-h{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;text-align:center;opacity:0;transition:opacity .8s;color:#1A0F12;padding:0 var(--gut)}
 .fin-h.on{opacity:1}
@@ -544,7 +546,8 @@ footer .u-o{transform-box:fill-box;transform-origin:center}
   *,*::before,*::after{transition:none!important;animation:none!important}
   .hero{height:auto;margin-bottom:0}.hero-pin{position:relative}
   .bar > i,.cmp-beam > i,.cmp-orb,.cmp-do::before{transform:none!important}.cmp-do li{opacity:1!important;transform:none!important}.bar em,.bar .ho{opacity:1!important}
-  .dg-svg .draw,.dg-svg .mdraw{stroke-dashoffset:0!important}.dg-svg .dlbl,.dg-svg .dsig{opacity:1!important}.fin-h{opacity:1!important}.fin-orb{transform:translate(-50%,-50%) scale(30)!important}
+  .dg-svg .draw,.dg-svg .mdraw{stroke-dashoffset:0!important}.dg-svg .dlbl,.dg-svg .dsig{opacity:1!important}.fin-h{opacity:1!important}
+  .finale{height:auto}.fin-in{position:relative;--fm:18vh}.fin-orb{top:50%!important;transform:translate(-50%,-50%) scale(30)!important}
 }
 </style>
 </head>
@@ -975,7 +978,7 @@ function dgFrame(){
 }
 
 /* scroll-linked moments */
-const fin=$('#finale'),finOrb=$('#finOrb'),finH=$('#finH');
+const fin=$('#finale'),finIn=$('.fin-in'),finOrb=$('#finOrb'),finH=$('#finH');
 let lastSheet='';
 function frame(){
   footFrame();
@@ -991,7 +994,7 @@ function frame(){
   const fr=fin.getBoundingClientRect(),r0=finOrb.offsetWidth*.375,start=innerHeight*.7-r0-56;
   const fp=clamp((start-fr.top)/(innerHeight*.85)),fe=eio(fp);
   const need=Math.hypot(innerWidth,innerHeight)/Math.max(1,finOrb.offsetWidth)*1.15;
-  if(!reduce){finOrb.style.top=lerp(30,50,fe)+'%';finOrb.style.transform=`translate(-50%,-50%) scale(${.75+fe*need})`}
+  if(!reduce){finOrb.style.top=lerp(30,50,fe)+'%';finOrb.style.transform=`translate(-50%,-50%) scale(${.75+fe*need})`;finIn.style.setProperty('--fm',clamp(fr.top,0,innerHeight*.18).toFixed(0)+'px')}
   finH.classList.toggle('on',reduce||fp>.78);
 }
 let ticking=false;
