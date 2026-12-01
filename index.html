@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Studio Kwatra</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><defs><radialGradient id=%22g%22 cx=%22.36%22 cy=%22.30%22 r=%22.78%22 fx=%22.30%22 fy=%22.24%22><stop offset=%220%22 stop-color=%22%23FFE3C4%22/><stop offset=%220.3%22 stop-color=%22%23FCB486%22/><stop offset=%220.58%22 stop-color=%22%23FE857B%22/><stop offset=%220.8%22 stop-color=%22%23E7709C%22/><stop offset=%221%22 stop-color=%22%239F7DFA%22/></radialGradient></defs><circle cx=%2232%22 cy=%2232%22 r=%2230%22 fill=%22url%28%23g%29%22/></svg>">
-<meta name="description" content="Studio Kwatra, New Delhi. Residences and Brand &amp; Space: the name on the door and the room behind it, designed together.">
+<meta name="description" content="Studio Kwatra is a boutique architecture, interiors and brand studio in New Delhi for restaurants, cafés, stores and studios.">
 <script>try{if(localStorage.getItem('sk-theme')==='night')document.documentElement.dataset.theme='night'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +14,7 @@
 /* VOICE: the studio, always "we"; calm, exact, architectural.
    IDEA: a drawing sheet. White paper, a 12-column drafting grid, the work held in bracketed frames.
    PICTURE: the corner logo builds, folds down into the big name as you scroll, then its light flies up and the name unfolds from it in the menu bar.
-   COLOUR+TYPE: white and ink; the only colour is light (daylight, dawn for homes, dusk for brands). Inter, capitals.
+   COLOUR+TYPE: white and ink; the only colour is light (daylight for the studio, dawn and dusk as moods). Inter, capitals.
    LAYOUT: a full-width glass menu bar with the logo at its centre; one column on phones.
    EDITING: the owner gets an edit mode; text and pictures are saved into the page itself (the sk-content block). */
 @property --bg{syntax:'<color>';inherits:true;initial-value:#FFFFFF}
@@ -154,7 +154,7 @@ a:hover .c,a:focus-visible .c{transform:none;border-color:var(--ink);opacity:1}
 .ph.has-img::after{mix-blend-mode:color}
 .ph.has-img > span{display:none}
 .ph::after{content:"";position:absolute;inset:0;background:var(--day);opacity:0;transition:opacity .6s;pointer-events:none}
-.s-res .ph::after{background:var(--dawn)}.s-brand .ph::after{background:var(--dusk)}
+.tile .ph::after{background:var(--dusk)}
 a:hover .ph::after,a:focus-visible .ph::after{opacity:.78}
 /* selected photo: drops to near-monochrome and its side's gradient (Dawn or Dusk) colours it */
 @media (hover:hover){a:hover .ph.has-img > img{filter:grayscale(.9) contrast(1.05)}a:hover .ph.has-img::after{opacity:1}}
@@ -184,7 +184,7 @@ h2{font-size:clamp(34px,4.6vw,72px);line-height:.98}
 .hero-pic{flex:1 1 auto;min-height:0;margin:30px 0 34px}
 .hero-pic .ph{position:absolute;inset:0;aspect-ratio:auto;--po:50%;transition:--po 1.4s var(--ease) .35s;clip-path:inset(max(var(--po),var(--pc,0%)) 0 max(var(--po),var(--pc,0%)) 0)}
 .ready .hero-pic .ph{--po:0%}
-.hero-pic .ph > img{filter:grayscale(1) contrast(1.06);transition:filter .9s var(--ease)}
+.hero-pic .ph > img{filter:grayscale(1) contrast(1.06);object-position:30% 50%;transition:filter .9s var(--ease)}
 /* hero photo: colour on hover; on touch screens it turns to colour by itself once it has opened */
 @media (hover:hover){.hero-pic:hover .ph > img{filter:none}}
 @media (hover:none){.ready .hero-pic .ph > img{filter:none;transition:filter 1.6s var(--ease) 2.2s}}
@@ -211,11 +211,6 @@ h2{font-size:clamp(34px,4.6vw,72px);line-height:.98}
 .stmt .big span.on{color:var(--ink)}
 .stmt .sk{grid-column:4/span 3;margin-top:clamp(56px,7vw,110px)}
 .stmt .sv{grid-column:7/span 5;margin-top:clamp(56px,7vw,110px);max-width:none;color:var(--ink)}
-
-/* two sides */
-.side{display:flex;flex-direction:column;gap:18px}
-.side:first-of-type{grid-column:1/span 6}.side:last-of-type{grid-column:8/span 5;margin-top:clamp(60px,12vw,220px)}
-.side .ph{aspect-ratio:4/5}.side h3{font-size:clamp(22px,2vw,30px);margin-top:12px}.side p{max-width:44ch;color:var(--ink2)}
 
 /* four disciplines */
 .dg .head{grid-column:1/span 8}.dg .head h2{font-size:clamp(46px,7vw,116px);line-height:.95}
@@ -245,6 +240,39 @@ h2{font-size:clamp(34px,4.6vw,72px);line-height:.98}
 .dg-side{grid-column:9/span 4;align-self:center}
 .dg-side p{font-size:clamp(19px,1.6vw,24px);line-height:1.3;font-weight:600;text-transform:uppercase;letter-spacing:-.005em}
 .dg-side a{display:flex;justify-content:space-between;align-items:center;margin-top:30px;padding:14px 4px;border-bottom:1.5px solid var(--ink);max-width:340px}
+.go i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--sphere);transform:scale(.55);transition:transform .5s var(--spring)}
+.go:hover i,.go:focus-visible i{transform:scale(1.35)}
+
+/* three ways to work: one dimension line per way, five stages long. Solid where we do the work, dashed where we supervise, a hairline where it's already yours; every line ends in the light of opening day */
+.wkey{grid-column:8/span 5;padding-inline:14px;margin:0;list-style:none;display:flex;flex-direction:column;gap:12px;align-self:end;color:var(--ink2)}
+.wkey li{display:flex;align-items:center;gap:14px}
+.wkey i{flex:none;width:34px;height:6px;position:relative}
+.k-do{background:var(--ink)}
+.k-sup{height:2px!important;background:repeating-linear-gradient(90deg,var(--ink) 0 7px,transparent 7px 12px)}
+.k-own{height:1px!important;background:var(--ink3)}
+.ways-t{grid-column:1/-1;border-bottom:1px solid var(--line)}
+.wrow{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:center;border-top:1px solid var(--line);padding-block:clamp(30px,3.4vw,54px);transition:opacity .45s}
+.wrow.wcols{border-top:0;padding-block:0 18px}
+.wtx{grid-column:1/span 4;padding-inline:14px;display:flex;flex-direction:column;gap:12px}
+.wtx h3{font-size:clamp(24px,2.6vw,42px);line-height:.98}
+.wtx p{color:var(--ink2);font-size:16px;line-height:1.5;max-width:36ch}
+.wtrack,.wlabs{grid-column:6/span 7;margin:0 40px 0 14px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.wtrack{position:relative;height:30px}
+.wtrack::after{content:"";position:absolute;right:0;top:50%;height:16px;margin-top:-8px;border-left:1px solid var(--ink3)}
+.sg{position:relative}
+.sg::before{content:"";position:absolute;left:0;top:50%;height:16px;margin-top:-8px;border-left:1px solid var(--ink3)}
+.sg i{position:absolute;left:0;right:0;top:50%;transform:scaleX(0);transform-origin:left;transition:transform .34s linear calc(.15s + var(--k)*.34s)}
+.sg.do i{height:6px;margin-top:-3px;background:var(--ink)}
+.sg.sup i{height:2px;margin-top:-1px;background:repeating-linear-gradient(90deg,var(--ink) 0 9px,transparent 9px 16px);animation:wmarch 1.8s linear infinite}
+.sg.own i{height:1px;margin-top:0;background:var(--ink3)}
+.sg em{position:absolute;left:0;right:0;bottom:calc(50% + 9px);text-align:center;font-style:normal;font-size:10.5px;font-weight:650;letter-spacing:.09em;text-transform:uppercase;color:var(--ink2);opacity:0;transition:opacity .5s calc(.3s + var(--k)*.34s)}
+@keyframes wmarch{to{background-position:16px 0}}
+.wend{position:absolute;right:0;top:50%;width:26px;height:26px;margin:-13px -13px 0 0;border-radius:50%;background:var(--sphere);box-shadow:0 0 24px 5px rgba(254,150,120,.34);transform:scale(0);scale:1;transition:transform .7s var(--spring) 1.95s,scale .5s var(--spring)}
+@media (hover:hover){.wrow:hover .wend{scale:1.3}}
+.wrow.in .sg i,.wrow.in .wend{transform:none}.wrow.in .sg em{opacity:1}
+.wlabs span{font-size:11px;font-weight:650;letter-spacing:.09em;text-transform:uppercase;color:var(--ink2);padding-left:10px}
+.wrow:not(.wcols) .wlabs{display:none}
+@media (hover:hover){.ways-t:has(.wrow:not(.wcols):hover) .wrow:not(.wcols):not(:hover){opacity:.32}}
 
 /* who we design for */
 .mq{padding-block:clamp(80px,9vw,140px) 0;overflow:hidden}
@@ -286,6 +314,24 @@ h2{font-size:clamp(34px,4.6vw,72px);line-height:.98}
 .a2{grid-column:2/span 4}.a2 .ph{aspect-ratio:1}.a3{grid-column:7/span 6;margin-top:clamp(24px,5vw,96px)}.a3 .ph{aspect-ratio:16/10}
 .a4{grid-column:1/span 4}.a4 .ph{aspect-ratio:3/4}.a5{grid-column:6/span 5;margin-top:clamp(48px,10vw,190px)}
 .tcap{display:flex;flex-direction:column;gap:5px}.tcap span{color:var(--ink2);font-size:11.5px}.tcap b{font-size:15px;font-weight:700}
+/* one finished project on home: it takes the room, and the concepts still being drawn wait beside it */
+.tile.solo{grid-column:1/span 7}.tile.solo .ph{aspect-ratio:16/10}
+.soonlist{grid-column:9/span 4;padding-inline:14px;align-self:end}
+.soonlist:not(.side){grid-column:1/-1}
+.soonlist > p{display:flex;align-items:center;gap:10px;color:var(--ink2);margin-bottom:18px}
+.soonlist ul{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
+.soonlist:not(.side) ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:28px;border-bottom:0}
+.soonlist li{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding:16px 0 18px}
+.soonlist li b{font-size:clamp(19px,1.7vw,26px);font-weight:720;line-height:1.02;text-transform:uppercase;letter-spacing:-.012em}
+.soonlist li b::after{content:"";display:inline-block;width:.3em;height:.3em;margin-left:.32em;vertical-align:.12em;border-radius:50%;background:radial-gradient(circle at 34% 28%,#FFF1E2 0%,var(--g1,var(--l2)) 46%,var(--g2,var(--l3)) 100%)}
+.soonlist li span{font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--ink2)}
+/* a concept still in the studio: the drafting cross, a light left on, and no link yet */
+.dot{flex:none;display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--sphere);animation:dotp 2.6s ease-in-out infinite}
+@keyframes dotp{0%,100%{transform:scale(.72);opacity:.7}50%{transform:scale(1.1);opacity:1}}
+.soon .ph::before{content:"";position:absolute;left:50%;top:50%;width:62%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,color-mix(in srgb,var(--g1,var(--l2)) 30%,transparent) 0%,color-mix(in srgb,var(--g2,var(--l3)) 12%,transparent) 45%,transparent 70%);animation:lampOn 6s ease-in-out infinite alternate}
+@keyframes lampOn{from{opacity:.45;transform:translate(-50%,-50%) scale(.9)}to{opacity:1;transform:translate(-50%,-50%) scale(1.06)}}
+.soon .ph > span{display:inline-flex;align-items:center;gap:10px;padding:8px 13px}
+.soon .tcap b{color:var(--ink2)}
 figure{margin:0}
 
 /* finale: the orb fills the sheet */
@@ -305,7 +351,8 @@ figure{margin:0}
 .filters button{all:unset;cursor:pointer;padding:12px 2px;color:var(--ink2)}
 .filters button[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
 .filters button:focus-visible{outline:2px solid var(--ink)}
-.filters .count{margin-left:auto}
+.filters{justify-content:space-between;border-top:1px solid var(--line);padding-top:16px}
+.filters .count{color:var(--ink)}
 .sname{position:fixed;top:calc(50% + var(--py,0px));display:none;color:var(--ink);pointer-events:none;--sn:clamp(24px,2.6vw,42px)}
 .sname svg{display:block;height:var(--sn);fill:currentColor;animation:snIn 1.1s var(--ease) both .15s}
 /* round letters (the S and O) overshoot the cap height slightly, as type does; let every logo drawing paint past its box instead of clipping them */
@@ -353,6 +400,19 @@ figure{margin:0}
 .princ h3{grid-column:1/span 5;padding-inline:14px;font-size:clamp(22px,2.4vw,38px);line-height:1}
 .princ p{grid-column:7/span 5;padding-inline:14px;color:var(--ink2)}
 .after-note{grid-column:1/-1;margin-top:22px}
+/* a place should give back: the light at the centre, and the three rings it owes something to */
+.give .gtxt{grid-column:8/span 5;grid-row:1;align-self:center;display:flex;flex-direction:column;gap:26px}
+.give .gfig{grid-column:1/span 6;grid-row:1}
+.give-svg{display:block;width:100%;height:auto;overflow:visible;color:var(--ink)}
+.give-svg .gdraw,.give-svg .gmask{stroke-dasharray:1;stroke-dashoffset:var(--d,1)}
+.give-svg .glbl{font:650 15px/1 Inter,system-ui,sans-serif;letter-spacing:.14em;fill:var(--ink2)}
+.give-svg .gr{transform-box:view-box;transform-origin:50% 50%}
+.give-svg .gm1{animation:gm1 12s linear infinite}.give-svg .gm2{animation:gm2 16s linear infinite}
+@keyframes gm1{to{stroke-dashoffset:-76}}@keyframes gm2{to{stroke-dashoffset:66}}
+.give-svg .gorb{transform-box:fill-box;transform-origin:center;animation:breathe 7s ease-in-out infinite}
+.give-svg .grip{transform-box:fill-box;transform-origin:center;opacity:0}
+.give.lit .grip{animation:grip 7.2s cubic-bezier(.2,.6,.3,1) infinite}
+@keyframes grip{0%{transform:scale(1);opacity:.55}100%{transform:scale(6.6);opacity:0}}
 .delhi .dtxt{grid-column:1/span 5;display:flex;flex-direction:column;gap:26px;align-self:center}
 .delhi .dimg{grid-column:7/span 6;padding-inline:14px}.delhi .dimg .ph{aspect-ratio:4/5}
 .roles{grid-column:1/-1;border-bottom:1px solid var(--line)}
@@ -375,15 +435,22 @@ figure{margin:0}
 .contact{grid-column:1/-1;padding-top:clamp(150px,17vh,200px);text-align:center;color:#1A0F12}
 .contact .ptitle{color:#1A0F12}
 .contact .lead{margin:24px auto 0;color:#5A3F44;text-transform:uppercase;font-size:clamp(15px,1.2vw,18px);font-weight:600;letter-spacing:.04em;max-width:none}
-.form-card{text-align:left;max-width:860px;margin:clamp(36px,4vw,56px) auto 0;border-radius:32px;padding:clamp(20px,3vw,40px);background:rgba(255,246,240,.55)}
-.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;width:max-content;margin:0 auto 26px;padding:4px;border-radius:999px;background:rgba(26,15,18,.07)}
-.seg button{position:relative;z-index:1;min-height:42px;min-width:120px;padding:0 18px;border:0;background:none;border-radius:999px;font:600 12.5px/1 Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#5A3F44;cursor:pointer;transition:color .4s}
-.seg button[aria-pressed=true]{color:#1A0F12}
-.seg .thumb{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:#fff;box-shadow:0 2px 10px -2px rgba(0,0,0,.18);transition:transform .55s var(--spring)}
-.seg[data-on="2"] .thumb{transform:translateX(100%)}
+.form-card{text-align:left;max-width:920px;margin:clamp(36px,4vw,56px) auto 0;border-radius:32px;padding:clamp(20px,3vw,40px);background:rgba(255,246,240,.55)}
+/* what are you opening: one choice, and the light on the page follows it (morning for cafés, night for bars) */
+.venue{border:0;margin:0 0 12px;padding:0;min-width:0;text-align:center}
+.venue legend{width:100%;padding:0 0 14px;color:#5A3F44}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.chip{position:relative;cursor:pointer}
+.chip input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.chip span{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;background:rgba(26,15,18,.06);color:#5A3F44;transition:background .35s,color .35s,box-shadow .35s,transform .5s var(--spring)}
+.chip:hover span{background:rgba(26,15,18,.11)}
+.chip:active span{transform:scale(.95)}
+.chip input:checked + span{background:#fff;color:#1A0F12;box-shadow:0 3px 14px -4px rgba(0,0,0,.25)}
+.chip input:focus-visible + span{outline:2px solid #1A0F12;outline-offset:2px}
 #form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-#form label{display:flex;flex-direction:column;gap:6px;padding:14px 18px 10px;border-radius:20px;background:rgba(255,255,255,.42);border:1px solid rgba(26,15,18,.06);color:#5A3F44;font-size:11px}
-#form label:focus-within{background:rgba(255,255,255,.75)}
+#form .f{display:flex;flex-direction:column;gap:6px;padding:14px 18px 10px;border-radius:20px;background:rgba(255,255,255,.42);border:1px solid rgba(26,15,18,.06);color:#5A3F44;font-size:11px}
+#form .f:focus-within{background:rgba(255,255,255,.75)}
+#form select:has(option[value=""]:checked){color:#8A7176}
 #form .full{grid-column:1/-1}
 #form input,#form select{font:inherit;font-size:17px;font-weight:500;letter-spacing:0;text-transform:none;color:#1A0F12;background:transparent;border:0;padding:4px 0 6px;min-height:34px;width:100%;outline:none}
 #form select{appearance:none;background:linear-gradient(45deg,transparent 50%,#1A0F12 50%) right 6px center/7px 7px no-repeat,linear-gradient(-45deg,transparent 50%,#1A0F12 50%) right 0 center/7px 7px no-repeat;padding-right:26px}
@@ -396,9 +463,13 @@ figure{margin:0}
 [data-theme=night] .contact,[data-theme=night] .contact .ptitle{color:var(--ink)}
 [data-theme=night] .contact .lead{color:var(--ink2)}
 [data-theme=night] .form-card{background:rgba(20,20,26,.55)}
-[data-theme=night] .seg{background:rgba(255,255,255,.08)}[data-theme=night] .seg button{color:var(--ink2)}[data-theme=night] .seg button[aria-pressed=true]{color:#101015}
-[data-theme=night] #form label{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.08);color:var(--ink2)}
-[data-theme=night] #form label:focus-within{background:rgba(255,255,255,.1)}
+[data-theme=night] .venue legend{color:var(--ink2)}
+[data-theme=night] .chip span{background:rgba(255,255,255,.07);color:var(--ink2)}[data-theme=night] .chip:hover span{background:rgba(255,255,255,.12)}
+[data-theme=night] .chip input:checked + span{background:var(--ink);color:#101015}
+[data-theme=night] .chip input:focus-visible + span{outline-color:var(--ink)}
+[data-theme=night] #form .f{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.08);color:var(--ink2)}
+[data-theme=night] #form .f:focus-within{background:rgba(255,255,255,.1)}
+[data-theme=night] #form select:has(option[value=""]:checked){color:var(--ink2)}
 [data-theme=night] #form input,[data-theme=night] #form select{color:var(--ink)}
 [data-theme=night] #form select{background:linear-gradient(45deg,transparent 50%,var(--ink) 50%) right 6px center/7px 7px no-repeat,linear-gradient(-45deg,transparent 50%,var(--ink) 50%) right 0 center/7px 7px no-repeat}
 [data-theme=night] #form .btn{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -515,9 +586,15 @@ footer .u-o{transform-box:fill-box;transform-origin:center}
   .hero{margin-bottom:-30vh}
   .stmt .big{text-indent:0}
   .stmt .sk,.stmt .sv{grid-column:1/-1}.stmt .sv{margin-top:16px}
-  .side:first-of-type,.side:last-of-type{grid-column:1/-1;margin-top:0}.sides{row-gap:64px}
   .dg .head,.dg .intro,.dg-fig,.dg-side{grid-column:1/-1}.dg-side{margin-top:24px}
   .dg-fig{margin-inline:calc(-1*var(--gut));padding-inline:4px}.dg-svg text{font-size:23px}
+  .wkey{grid-column:1/-1;margin-top:26px}
+  .wrow.wcols{display:none}
+  .wtx{grid-column:1/-1}
+  .wtrack,.wlabs{grid-column:1/-1;margin:30px 20px 0 14px}
+  .wrow:not(.wcols) .wlabs{display:grid;margin-top:6px}
+  .wlabs span{padding-left:5px;font-size:9.5px;letter-spacing:.05em}
+  .tile.solo,.soonlist{grid-column:1/-1!important;grid-row:auto!important}.soonlist ul{grid-template-columns:minmax(0,1fr)!important}
   .grid .tile{grid-column:1/-1!important;margin-top:0!important;grid-row:auto!important}.grid .tile .ph{aspect-ratio:4/3!important}.gal .tile .ph.ar{aspect-ratio:var(--ar)!important}
   .cmp-bars,.cmp-beam{display:none}
   .cmp-us{margin-bottom:10px}
@@ -531,12 +608,12 @@ footer .u-o{transform-box:fill-box;transform-origin:center}
   .values{grid-template-columns:minmax(0,1fr)}
   .princ h3,.princ p{grid-column:1/-1}.princ p{margin-top:12px}
   .delhi .dtxt,.delhi .dimg{grid-column:1/-1}.delhi .dimg{margin-top:36px}
+  .give .gtxt,.give .gfig{grid-column:1/-1;grid-row:auto}.give .gfig{margin-top:44px;padding-inline:0}.give-svg .glbl{font-size:19px}
   .role .rt{grid-column:1/span 10}.role .rm{grid-column:1/span 10;grid-row:2;margin-top:8px}.role .px{grid-row:1/span 2}
   .rb div{grid-column:1/-1}
   .ask h3,.ask p{grid-column:1/-1}.ask p{margin-top:14px}
   #form{grid-template-columns:minmax(0,1fr)}
   .hd.row{flex-direction:column;align-items:flex-start}
-  .filters .count{margin-left:0;width:100%}
   .t1,.t2,.t3{grid-column:1/-1}
   .fine{grid-template-columns:minmax(0,1fr)}.fine > :nth-child(n){text-align:left}
   .t4{flex-direction:column;align-items:flex-start;gap:4px}
@@ -546,9 +623,11 @@ footer .u-o{transform-box:fill-box;transform-origin:center}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important}
+  .soon .ph::before{opacity:.8}
   .hero{height:auto;margin-bottom:0}.hero-pin{position:relative}
   .bar > i,.cmp-beam > i,.cmp-orb,.cmp-do::before{transform:none!important}.cmp-do li{opacity:1!important;transform:none!important}.bar em,.bar .ho{opacity:1!important}
-  .dg-svg .draw,.dg-svg .mdraw{stroke-dashoffset:0!important}.dg-svg .dlbl,.dg-svg .dsig{opacity:1!important}.fin-h{opacity:1!important}
+  .sg i,.wend{transform:none!important}.sg em{opacity:1!important}
+  .dg-svg .draw,.dg-svg .mdraw,.give-svg .gdraw,.give-svg .gmask{stroke-dashoffset:0!important}.give-svg .glbl{opacity:1!important}.dg-svg .dlbl,.dg-svg .dsig{opacity:1!important}.fin-h{opacity:1!important}
   .finale{height:auto}.fin-in{position:relative;--fm:18vh}.fin-orb{top:50%!important;transform:translate(-50%,-50%) scale(30)!important}
 }
 </style>
@@ -569,8 +648,7 @@ footer .u-o{transform-box:fill-box;transform-origin:center}
 
 <nav class="nav glass" aria-label="Main">
   <div class="nl">
-    <div class="dd"><a class="nk" href="#work">Work</a>
-      <div class="sub glass"><a href="#residences" data-hl="dawn">Residences</a><a href="#brand-space" data-hl="dusk">Brand &amp; Space</a></div></div>
+    <a class="nk" href="#work">Work</a>
     <span class="sep" aria-hidden="true">/</span>
     <div class="dd"><a class="nk" href="#purpose">Purpose</a>
       <div class="sub glass"><a href="#purpose-approach">Approach</a><a href="#purpose-values">Values</a><a href="#purpose-sustainability">Sustainability</a><a href="#purpose-delhi">Rooted in Delhi</a></div></div>
@@ -582,7 +660,7 @@ footer .u-o{transform-box:fill-box;transform-origin:center}
   <button id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">MENU</button>
 </nav>
 <div class="menu" id="menu" hidden>
-  <a href="#home">Home</a><a href="#work">Work</a><a class="s" href="#residences" data-hl="dawn">Residences</a><a class="s" href="#brand-space" data-hl="dusk">Brand &amp; Space</a>
+  <a href="#home">Home</a><a href="#work">Work</a>
   <a href="#purpose">Purpose</a><a href="#careers">Careers</a><a href="#contact">Enquire</a>
   <button class="tgl-m" type="button" aria-pressed="false"><i></i><span>Night mode</span></button>
 </div>
@@ -595,38 +673,54 @@ footer .u-o{transform-box:fill-box;transform-origin:center}
     <section class="hero" id="hero" data-sheet="Studio" aria-label="Studio Kwatra">
       <div class="hero-pin">
         <div class="hero-txt" id="heroTxt"><p class="a cap" data-k="hero.a">Architecture, interiors and brand identity
-New Delhi</p><div class="hero-pic fr" id="heroPic"><div class="ph" data-img="hero:main" data-alt="A living room in the evening"><span>Hero photo: daylight in a quiet room</span></div><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div><p class="hb" data-k="hero.b">The name on the door and the room behind it, designed together.</p></div>
-        <div class="hero-txtB g12" id="heroTxtB"><p class="a cell cap" data-k="heroB.a">Residences
-Brand &amp; Space</p><p class="hb cell" data-k="heroB.b">Quiet homes and bold brands, from the first sketch to the last screen.</p></div>
+New Delhi</p><div class="hero-pic fr" id="heroPic"><div class="ph" data-img="hero:main" data-alt="Upstairs seating at Dunk Lab, New Delhi"><span>Hero photo</span></div><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div><p class="hb" data-k="hero.b">The name on the door and the room behind it, designed together.</p></div>
+        <div class="hero-txtB g12" id="heroTxtB"><p class="a cell cap" data-k="heroB.a">Restaurants, stores
+and studios</p><p class="hb cell" data-k="heroB.b">From the brief to opening day, under one roof.</p></div>
         <h1 class="hero-mark" id="heroMark" aria-label="Studio Kwatra"><svg class="words" viewBox="0 -9305 8500 9305" aria-hidden="true"><use href="#pK"/><g id="hWall" transform="translate(1490 -1862) rotate(-90)"><use href="#pS"/></g></svg><svg class="orbl" viewBox="0 -9305 8500 9305" aria-hidden="true"><circle cx="3948" cy="-3948" r="5006" fill="url(#g-glow)" id="hGlow"/><circle id="hOrb" cx="3948" cy="-3948" r="2086" fill="url(#g-live)"/></svg></h1>
       </div>
     </section>
 
     <section class="band g12 stmt" data-sheet="Studio" aria-label="About the studio">
-      <p class="big cell" id="stmt" data-k="stmt">Studio Kwatra is a New Delhi based architecture, interiors and brand identity studio, designing homes and brands from the first logo to the last drawing.</p>
+      <p class="big cell" id="stmt" data-k="stmt">Studio Kwatra is a boutique architecture, interiors and brand studio based in New Delhi, designing restaurants, cafés, stores and studios from the brief to opening day.</p>
       <p class="sk cell cap" data-k="stmt.sk">Architecture, interiors
 &amp; brand identity</p>
-      <p class="sv cell lead" data-k="stmt.sv">From private homes and apartment interiors to restaurants, jewellers and gyms, we carry each project from its name and identity through planning, drawings and site, so the brand you see is the brand you walk into.</p>
-    </section>
-
-    <section class="band g12 sides" data-sheet="Two sides" aria-labelledby="h-sides">
-      <div class="hd cell"><h2 id="h-sides" data-k="sides.h">Two sides, one studio</h2></div>
-      <a class="side cell s-res" href="#residences" data-hl="dawn">
-        <div class="fr"><div class="ph" data-img="home:res" data-alt="A living and dining room in daylight"><span>Photo: a calm living room</span></div><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div>
-        <h3>Residences</h3><p data-k="sides.res">Quiet, private homes. Interiors and planning for families who want a house that feels made for them.</p>
-      </a>
-      <a class="side cell s-brand" href="#brand-space" data-hl="dusk">
-        <div class="fr"><div class="ph" data-img="home:brand" data-alt="The Dunk Lab shopfront at night"><span>Photo: a restaurant or store</span></div><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div>
-        <h3>Brand &amp; Space</h3><p data-k="sides.brand">Restaurants, retail and launches. The logo, the space and the website designed together, so the brand you see is the brand you walk into.</p>
-      </a>
+      <p class="sv cell lead" data-k="stmt.sv">Most of our clients are opening something: a first café, a new salon, a flagship store. We design the name on the door and the room behind it, then see it built, so the brand you see is the brand you walk into.</p>
     </section>
 
     <section class="band g12 dg" id="disciplines" data-sheet="Disciplines" aria-label="What the studio does">
       <div class="head cell"><h2 data-k="dg.h">One studio,
 four disciplines.</h2></div>
-      <p class="intro cell lead" data-k="dg.intro">Most projects pass through three firms. Here, one studio draws your plan, your logo and your website.</p>
-      <div class="dg-fig cell" id="dgFig"><svg class="dg-svg" viewBox="-20 80 860 680" role="img" aria-label="Four overlapping disciplines: architecture and interiors, brand identity, brand spaces, websites and screens"><defs><filter id="dgGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="26"/></filter><filter id="dgGlowS" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="5"/></filter><mask id="dgm1" maskUnits="userSpaceOnUse" x="-60" y="40" width="960" height="760"><path class="mdraw" d="M815.1 300.0 L815.2 313.9 L814.0 327.8 L811.4 341.5 L807.5 354.9 L802.2 367.8 L795.9 380.1 L788.4 391.7 L780.1 402.6 L771.1 412.7 L761.6 422.2 L751.6 431.1 L741.3 439.3 L730.6 447.0 L719.7 454.2 L708.5 460.9 L696.9 467.0 L685.0 472.6 L672.8 477.4 L660.2 481.5 L647.3 484.7 L634.1 487.0 L620.8 488.2 L607.4 488.4 L593.9 487.5 L580.5 485.7 L567.3 482.8 L554.3 479.1 L541.5 474.4 L529.0 468.9 L516.8 462.6 L505.1 455.4 L493.8 447.4 L483.1 438.6 L473.2 428.9 L464.0 418.4 L455.9 407.1 L448.8 395.0 L442.9 382.4 L438.2 369.3 L434.8 355.9 L432.6 342.3 L431.5 328.7 L431.4 315.0 L432.2 301.6 L433.7 288.3 L436.0 275.2 L438.8 262.3 L442.1 249.5 L446.0 236.9 L450.5 224.5 L455.6 212.3 L461.4 200.3 L468.1 188.6 L475.6 177.5 L484.1 166.9 L493.4 157.0 L503.6 148.0 L514.6 139.9 L526.3 132.9 L538.5 126.8 L551.2 121.9 L564.2 117.9 L577.4 114.9 L590.7 112.7 L604.2 111.5 L617.6 111.0 L631.1 111.4 L644.5 112.6 L657.8 114.6 L670.9 117.6 L683.9 121.5 L696.5 126.3 L708.6 132.1 L720.3 138.9 L731.5 146.6 L741.9 155.1 L751.8 164.3 L760.9 174.2 L769.4 184.6 L777.2 195.6 L784.4 206.9 L791.0 218.6 L797.0 230.8 L802.3 243.3 L806.8 256.2 L810.5 269.4 L813.3 283.0 L814.9 296.7 L815.3 310.6 L814.4 324.6" fill="none" stroke="#fff" stroke-width="10" pathLength="1"/></mask><mask id="dgm2" maskUnits="userSpaceOnUse" x="-60" y="40" width="960" height="760"><path class="mdraw" d="M584.1 500.0 L584.7 513.2 L584.6 526.5 L583.7 539.9 L582.0 553.3 L579.1 566.6 L575.2 579.8 L570.0 592.5 L563.7 604.8 L556.1 616.4 L547.5 627.3 L537.8 637.3 L527.4 646.3 L516.2 654.4 L504.5 661.6 L492.3 667.9 L479.8 673.4 L467.1 678.0 L454.1 682.0 L441.0 685.1 L427.7 687.5 L414.3 689.1 L400.8 689.8 L387.3 689.6 L373.8 688.4 L360.4 686.1 L347.3 682.8 L334.5 678.5 L322.0 673.2 L310.0 667.0 L298.5 659.9 L287.5 652.1 L277.0 643.7 L267.1 634.6 L257.7 624.9 L249.0 614.7 L240.8 603.9 L233.3 592.6 L226.6 580.7 L220.8 568.4 L216.0 555.5 L212.4 542.4 L209.9 528.9 L208.7 515.3 L208.8 501.6 L210.1 488.1 L212.5 474.7 L216.0 461.7 L220.3 449.0 L225.4 436.7 L231.2 424.8 L237.4 413.3 L244.2 402.0 L251.4 391.1 L259.1 380.4 L267.3 370.0 L276.1 360.0 L285.5 350.5 L295.6 341.5 L306.5 333.2 L318.1 325.9 L330.3 319.5 L343.1 314.2 L356.3 310.1 L369.9 307.2 L383.7 305.5 L397.5 305.0 L411.4 305.6 L425.2 307.3 L438.7 310.0 L452.1 313.6 L465.1 318.1 L477.7 323.4 L489.9 329.7 L501.6 336.8 L512.7 344.8 L523.2 353.6 L532.8 363.3 L541.5 373.6 L549.4 384.6 L556.3 396.1 L562.3 408.1 L567.5 420.3 L571.8 432.8 L575.4 445.4 L578.3 458.2 L580.7 471.0 L582.6 483.9 L583.9 496.9 L584.6 510.1 L584.7 523.3" fill="none" stroke="#fff" stroke-width="10" pathLength="1"/></mask><mask id="dgm3" maskUnits="userSpaceOnUse" x="-60" y="40" width="960" height="760"><path class="mdraw" d="M815.5 500.0 L814.4 513.9 L812.2 527.6 L809.1 541.0 L805.0 554.2 L800.1 567.0 L794.4 579.4 L787.9 591.4 L780.5 602.8 L772.4 613.7 L763.6 623.9 L754.0 633.4 L743.7 642.1 L732.8 649.9 L721.4 656.9 L709.6 663.0 L697.5 668.2 L685.0 672.7 L672.5 676.4 L659.7 679.5 L646.9 682.0 L633.9 683.9 L620.8 685.2 L607.5 685.9 L594.2 685.8 L580.7 684.9 L567.2 683.1 L553.8 680.2 L540.7 676.1 L527.9 670.9 L515.7 664.4 L504.1 656.8 L493.3 648.0 L483.4 638.3 L474.5 627.7 L466.5 616.5 L459.5 604.7 L453.3 592.6 L447.9 580.1 L443.3 567.4 L439.3 554.5 L436.1 541.5 L433.6 528.3 L431.8 515.0 L430.8 501.6 L430.7 488.1 L431.6 474.6 L433.5 461.2 L436.5 447.9 L440.5 435.0 L445.6 422.4 L451.7 410.2 L458.6 398.5 L466.4 387.4 L474.9 376.9 L484.2 367.0 L494.0 357.6 L504.3 348.9 L515.3 340.9 L526.7 333.6 L538.6 327.1 L551.1 321.5 L563.9 316.9 L577.0 313.3 L590.5 311.0 L604.0 309.8 L617.6 309.8 L631.1 311.1 L644.4 313.4 L657.4 316.7 L670.0 320.9 L682.3 325.8 L694.3 331.3 L705.9 337.3 L717.3 343.9 L728.3 350.9 L739.2 358.4 L749.7 366.4 L759.9 375.0 L769.7 384.4 L778.9 394.4 L787.3 405.2 L794.9 416.8 L801.4 429.1 L806.8 441.9 L810.9 455.2 L813.7 468.9 L815.3 482.8 L815.6 496.7 L814.8 510.6 L812.8 524.4" fill="none" stroke="#fff" stroke-width="10" pathLength="1"/></mask></defs><g class="dc dc0"><path class="hit" d="M596.1 300.0 L595.8 314.0 L594.0 327.8 L590.9 341.4 L586.5 354.6 L580.9 367.3 L574.3 379.3 L566.7 390.7 L558.4 401.4 L549.5 411.5 L540.1 420.9 L530.4 429.9 L520.4 438.3 L510.0 446.2 L499.4 453.7 L488.4 460.8 L477.0 467.3 L465.2 473.2 L453.0 478.3 L440.4 482.6 L427.5 486.0 L414.2 488.4 L400.8 489.6 L387.3 489.8 L373.7 488.9 L360.3 486.9 L347.0 483.9 L333.9 480.0 L321.1 475.2 L308.7 469.5 L296.6 463.0 L285.0 455.6 L273.9 447.4 L263.4 438.3 L253.7 428.4 L244.9 417.8 L237.0 406.3 L230.2 394.3 L224.5 381.7 L220.0 368.7 L216.6 355.4 L214.4 341.9 L213.1 328.4 L212.7 314.9 L213.1 301.6 L214.2 288.3 L215.9 275.2 L218.2 262.2 L221.1 249.2 L224.6 236.4 L228.8 223.8 L233.7 211.3 L239.5 199.1 L246.3 187.3 L254.0 176.1 L262.7 165.6 L272.4 155.9 L283.0 147.1 L294.3 139.4 L306.2 132.7 L318.6 127.1 L331.4 122.5 L344.5 118.8 L357.7 116.1 L371.0 114.1 L384.3 113.0 L397.6 112.6 L411.0 112.9 L424.3 114.1 L437.5 116.0 L450.6 118.8 L463.5 122.6 L476.1 127.2 L488.3 132.9 L500.0 139.4 L511.3 146.9 L521.9 155.1 L531.9 164.1 L541.3 173.8 L550.1 184.1 L558.2 194.9 L565.7 206.1 L572.6 217.9 L578.8 230.1 L584.2 242.7 L588.7 255.7 L592.3 269.1 L594.8 282.8 L596.0 296.7 L596.0 310.7 L594.6 324.6"/><path class="ring draw" id="dgC0" pathLength="1" d="M596.1 300.0 L595.8 314.0 L594.0 327.8 L590.9 341.4 L586.5 354.6 L580.9 367.3 L574.3 379.3 L566.7 390.7 L558.4 401.4 L549.5 411.5 L540.1 420.9 L530.4 429.9 L520.4 438.3 L510.0 446.2 L499.4 453.7 L488.4 460.8 L477.0 467.3 L465.2 473.2 L453.0 478.3 L440.4 482.6 L427.5 486.0 L414.2 488.4 L400.8 489.6 L387.3 489.8 L373.7 488.9 L360.3 486.9 L347.0 483.9 L333.9 480.0 L321.1 475.2 L308.7 469.5 L296.6 463.0 L285.0 455.6 L273.9 447.4 L263.4 438.3 L253.7 428.4 L244.9 417.8 L237.0 406.3 L230.2 394.3 L224.5 381.7 L220.0 368.7 L216.6 355.4 L214.4 341.9 L213.1 328.4 L212.7 314.9 L213.1 301.6 L214.2 288.3 L215.9 275.2 L218.2 262.2 L221.1 249.2 L224.6 236.4 L228.8 223.8 L233.7 211.3 L239.5 199.1 L246.3 187.3 L254.0 176.1 L262.7 165.6 L272.4 155.9 L283.0 147.1 L294.3 139.4 L306.2 132.7 L318.6 127.1 L331.4 122.5 L344.5 118.8 L357.7 116.1 L371.0 114.1 L384.3 113.0 L397.6 112.6 L411.0 112.9 L424.3 114.1 L437.5 116.0 L450.6 118.8 L463.5 122.6 L476.1 127.2 L488.3 132.9 L500.0 139.4 L511.3 146.9 L521.9 155.1 L531.9 164.1 L541.3 173.8 L550.1 184.1 L558.2 194.9 L565.7 206.1 L572.6 217.9 L578.8 230.1 L584.2 242.7 L588.7 255.7 L592.3 269.1 L594.8 282.8 L596.0 296.7 L596.0 310.7 L594.6 324.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><text class="dlbl" x="255" y="265" style="opacity:0" font-size="22" fill="currentColor"><tspan x="255">ARCHITECTURE</tspan><tspan x="255" dy="28">+ INTERIORS.</tspan></text></g><g class="dc dc1"><path class="hit" d="M815.1 300.0 L815.2 313.9 L814.0 327.8 L811.4 341.5 L807.5 354.9 L802.2 367.8 L795.9 380.1 L788.4 391.7 L780.1 402.6 L771.1 412.7 L761.6 422.2 L751.6 431.1 L741.3 439.3 L730.6 447.0 L719.7 454.2 L708.5 460.9 L696.9 467.0 L685.0 472.6 L672.8 477.4 L660.2 481.5 L647.3 484.7 L634.1 487.0 L620.8 488.2 L607.4 488.4 L593.9 487.5 L580.5 485.7 L567.3 482.8 L554.3 479.1 L541.5 474.4 L529.0 468.9 L516.8 462.6 L505.1 455.4 L493.8 447.4 L483.1 438.6 L473.2 428.9 L464.0 418.4 L455.9 407.1 L448.8 395.0 L442.9 382.4 L438.2 369.3 L434.8 355.9 L432.6 342.3 L431.5 328.7 L431.4 315.0 L432.2 301.6 L433.7 288.3 L436.0 275.2 L438.8 262.3 L442.1 249.5 L446.0 236.9 L450.5 224.5 L455.6 212.3 L461.4 200.3 L468.1 188.6 L475.6 177.5 L484.1 166.9 L493.4 157.0 L503.6 148.0 L514.6 139.9 L526.3 132.9 L538.5 126.8 L551.2 121.9 L564.2 117.9 L577.4 114.9 L590.7 112.7 L604.2 111.5 L617.6 111.0 L631.1 111.4 L644.5 112.6 L657.8 114.6 L670.9 117.6 L683.9 121.5 L696.5 126.3 L708.6 132.1 L720.3 138.9 L731.5 146.6 L741.9 155.1 L751.8 164.3 L760.9 174.2 L769.4 184.6 L777.2 195.6 L784.4 206.9 L791.0 218.6 L797.0 230.8 L802.3 243.3 L806.8 256.2 L810.5 269.4 L813.3 283.0 L814.9 296.7 L815.3 310.6 L814.4 324.6"/><path class="ring m1" d="M815.1 300.0 L815.2 313.9 L814.0 327.8 L811.4 341.5 L807.5 354.9 L802.2 367.8 L795.9 380.1 L788.4 391.7 L780.1 402.6 L771.1 412.7 L761.6 422.2 L751.6 431.1 L741.3 439.3 L730.6 447.0 L719.7 454.2 L708.5 460.9 L696.9 467.0 L685.0 472.6 L672.8 477.4 L660.2 481.5 L647.3 484.7 L634.1 487.0 L620.8 488.2 L607.4 488.4 L593.9 487.5 L580.5 485.7 L567.3 482.8 L554.3 479.1 L541.5 474.4 L529.0 468.9 L516.8 462.6 L505.1 455.4 L493.8 447.4 L483.1 438.6 L473.2 428.9 L464.0 418.4 L455.9 407.1 L448.8 395.0 L442.9 382.4 L438.2 369.3 L434.8 355.9 L432.6 342.3 L431.5 328.7 L431.4 315.0 L432.2 301.6 L433.7 288.3 L436.0 275.2 L438.8 262.3 L442.1 249.5 L446.0 236.9 L450.5 224.5 L455.6 212.3 L461.4 200.3 L468.1 188.6 L475.6 177.5 L484.1 166.9 L493.4 157.0 L503.6 148.0 L514.6 139.9 L526.3 132.9 L538.5 126.8 L551.2 121.9 L564.2 117.9 L577.4 114.9 L590.7 112.7 L604.2 111.5 L617.6 111.0 L631.1 111.4 L644.5 112.6 L657.8 114.6 L670.9 117.6 L683.9 121.5 L696.5 126.3 L708.6 132.1 L720.3 138.9 L731.5 146.6 L741.9 155.1 L751.8 164.3 L760.9 174.2 L769.4 184.6 L777.2 195.6 L784.4 206.9 L791.0 218.6 L797.0 230.8 L802.3 243.3 L806.8 256.2 L810.5 269.4 L813.3 283.0 L814.9 296.7 L815.3 310.6 L814.4 324.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="8 9" stroke-linecap="round" mask="url(#dgm1)"/><text class="dlbl" x="640" y="265" style="opacity:0" font-size="22" fill="currentColor"><tspan x="640">BRAND</tspan><tspan x="640" dy="28">IDENTITY.</tspan></text></g><g class="dc dc2"><path class="hit" d="M584.1 500.0 L584.7 513.2 L584.6 526.5 L583.7 539.9 L582.0 553.3 L579.1 566.6 L575.2 579.8 L570.0 592.5 L563.7 604.8 L556.1 616.4 L547.5 627.3 L537.8 637.3 L527.4 646.3 L516.2 654.4 L504.5 661.6 L492.3 667.9 L479.8 673.4 L467.1 678.0 L454.1 682.0 L441.0 685.1 L427.7 687.5 L414.3 689.1 L400.8 689.8 L387.3 689.6 L373.8 688.4 L360.4 686.1 L347.3 682.8 L334.5 678.5 L322.0 673.2 L310.0 667.0 L298.5 659.9 L287.5 652.1 L277.0 643.7 L267.1 634.6 L257.7 624.9 L249.0 614.7 L240.8 603.9 L233.3 592.6 L226.6 580.7 L220.8 568.4 L216.0 555.5 L212.4 542.4 L209.9 528.9 L208.7 515.3 L208.8 501.6 L210.1 488.1 L212.5 474.7 L216.0 461.7 L220.3 449.0 L225.4 436.7 L231.2 424.8 L237.4 413.3 L244.2 402.0 L251.4 391.1 L259.1 380.4 L267.3 370.0 L276.1 360.0 L285.5 350.5 L295.6 341.5 L306.5 333.2 L318.1 325.9 L330.3 319.5 L343.1 314.2 L356.3 310.1 L369.9 307.2 L383.7 305.5 L397.5 305.0 L411.4 305.6 L425.2 307.3 L438.7 310.0 L452.1 313.6 L465.1 318.1 L477.7 323.4 L489.9 329.7 L501.6 336.8 L512.7 344.8 L523.2 353.6 L532.8 363.3 L541.5 373.6 L549.4 384.6 L556.3 396.1 L562.3 408.1 L567.5 420.3 L571.8 432.8 L575.4 445.4 L578.3 458.2 L580.7 471.0 L582.6 483.9 L583.9 496.9 L584.6 510.1 L584.7 523.3"/><path class="ring m2" d="M584.1 500.0 L584.7 513.2 L584.6 526.5 L583.7 539.9 L582.0 553.3 L579.1 566.6 L575.2 579.8 L570.0 592.5 L563.7 604.8 L556.1 616.4 L547.5 627.3 L537.8 637.3 L527.4 646.3 L516.2 654.4 L504.5 661.6 L492.3 667.9 L479.8 673.4 L467.1 678.0 L454.1 682.0 L441.0 685.1 L427.7 687.5 L414.3 689.1 L400.8 689.8 L387.3 689.6 L373.8 688.4 L360.4 686.1 L347.3 682.8 L334.5 678.5 L322.0 673.2 L310.0 667.0 L298.5 659.9 L287.5 652.1 L277.0 643.7 L267.1 634.6 L257.7 624.9 L249.0 614.7 L240.8 603.9 L233.3 592.6 L226.6 580.7 L220.8 568.4 L216.0 555.5 L212.4 542.4 L209.9 528.9 L208.7 515.3 L208.8 501.6 L210.1 488.1 L212.5 474.7 L216.0 461.7 L220.3 449.0 L225.4 436.7 L231.2 424.8 L237.4 413.3 L244.2 402.0 L251.4 391.1 L259.1 380.4 L267.3 370.0 L276.1 360.0 L285.5 350.5 L295.6 341.5 L306.5 333.2 L318.1 325.9 L330.3 319.5 L343.1 314.2 L356.3 310.1 L369.9 307.2 L383.7 305.5 L397.5 305.0 L411.4 305.6 L425.2 307.3 L438.7 310.0 L452.1 313.6 L465.1 318.1 L477.7 323.4 L489.9 329.7 L501.6 336.8 L512.7 344.8 L523.2 353.6 L532.8 363.3 L541.5 373.6 L549.4 384.6 L556.3 396.1 L562.3 408.1 L567.5 420.3 L571.8 432.8 L575.4 445.4 L578.3 458.2 L580.7 471.0 L582.6 483.9 L583.9 496.9 L584.6 510.1 L584.7 523.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 7" stroke-linecap="round" mask="url(#dgm2)"/><text class="dlbl" x="255" y="575" style="opacity:0" font-size="22" fill="currentColor"><tspan x="255">BRAND</tspan><tspan x="255" dy="28">SPACES.</tspan></text></g><g class="dc dc3"><path class="hit" d="M815.5 500.0 L814.4 513.9 L812.2 527.6 L809.1 541.0 L805.0 554.2 L800.1 567.0 L794.4 579.4 L787.9 591.4 L780.5 602.8 L772.4 613.7 L763.6 623.9 L754.0 633.4 L743.7 642.1 L732.8 649.9 L721.4 656.9 L709.6 663.0 L697.5 668.2 L685.0 672.7 L672.5 676.4 L659.7 679.5 L646.9 682.0 L633.9 683.9 L620.8 685.2 L607.5 685.9 L594.2 685.8 L580.7 684.9 L567.2 683.1 L553.8 680.2 L540.7 676.1 L527.9 670.9 L515.7 664.4 L504.1 656.8 L493.3 648.0 L483.4 638.3 L474.5 627.7 L466.5 616.5 L459.5 604.7 L453.3 592.6 L447.9 580.1 L443.3 567.4 L439.3 554.5 L436.1 541.5 L433.6 528.3 L431.8 515.0 L430.8 501.6 L430.7 488.1 L431.6 474.6 L433.5 461.2 L436.5 447.9 L440.5 435.0 L445.6 422.4 L451.7 410.2 L458.6 398.5 L466.4 387.4 L474.9 376.9 L484.2 367.0 L494.0 357.6 L504.3 348.9 L515.3 340.9 L526.7 333.6 L538.6 327.1 L551.1 321.5 L563.9 316.9 L577.0 313.3 L590.5 311.0 L604.0 309.8 L617.6 309.8 L631.1 311.1 L644.4 313.4 L657.4 316.7 L670.0 320.9 L682.3 325.8 L694.3 331.3 L705.9 337.3 L717.3 343.9 L728.3 350.9 L739.2 358.4 L749.7 366.4 L759.9 375.0 L769.7 384.4 L778.9 394.4 L787.3 405.2 L794.9 416.8 L801.4 429.1 L806.8 441.9 L810.9 455.2 L813.7 468.9 L815.3 482.8 L815.6 496.7 L814.8 510.6 L812.8 524.4"/><path class="ring m3" d="M815.5 500.0 L814.4 513.9 L812.2 527.6 L809.1 541.0 L805.0 554.2 L800.1 567.0 L794.4 579.4 L787.9 591.4 L780.5 602.8 L772.4 613.7 L763.6 623.9 L754.0 633.4 L743.7 642.1 L732.8 649.9 L721.4 656.9 L709.6 663.0 L697.5 668.2 L685.0 672.7 L672.5 676.4 L659.7 679.5 L646.9 682.0 L633.9 683.9 L620.8 685.2 L607.5 685.9 L594.2 685.8 L580.7 684.9 L567.2 683.1 L553.8 680.2 L540.7 676.1 L527.9 670.9 L515.7 664.4 L504.1 656.8 L493.3 648.0 L483.4 638.3 L474.5 627.7 L466.5 616.5 L459.5 604.7 L453.3 592.6 L447.9 580.1 L443.3 567.4 L439.3 554.5 L436.1 541.5 L433.6 528.3 L431.8 515.0 L430.8 501.6 L430.7 488.1 L431.6 474.6 L433.5 461.2 L436.5 447.9 L440.5 435.0 L445.6 422.4 L451.7 410.2 L458.6 398.5 L466.4 387.4 L474.9 376.9 L484.2 367.0 L494.0 357.6 L504.3 348.9 L515.3 340.9 L526.7 333.6 L538.6 327.1 L551.1 321.5 L563.9 316.9 L577.0 313.3 L590.5 311.0 L604.0 309.8 L617.6 309.8 L631.1 311.1 L644.4 313.4 L657.4 316.7 L670.0 320.9 L682.3 325.8 L694.3 331.3 L705.9 337.3 L717.3 343.9 L728.3 350.9 L739.2 358.4 L749.7 366.4 L759.9 375.0 L769.7 384.4 L778.9 394.4 L787.3 405.2 L794.9 416.8 L801.4 429.1 L806.8 441.9 L810.9 455.2 L813.7 468.9 L815.3 482.8 L815.6 496.7 L814.8 510.6 L812.8 524.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="10 6 2 6" stroke-linecap="round" mask="url(#dgm3)"/><text class="dlbl" x="640" y="575" style="opacity:0" font-size="22" fill="currentColor"><tspan x="640">WEBSITES</tspan><tspan x="640" dy="28">+ SCREENS.</tspan></text></g><path class="draw" id="dgLoop" pathLength="1" d="M40 640 C 40 700, 120 720, 150 690 C 185 655, 140 610, 110 640 C 80 680, 160 720, 260 690 C 360 660, 420 420, 505 400" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="draw" id="dgArrow" pathLength="1" d="M478 388 L506 400 L485 422" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><g class="dsig" style="opacity:0" transform="translate(-6,622) scale(0.0176)" fill="currentColor"><g transform="translate(0,-1862) scale(0.90385)"><use href="#pS"/></g><use href="#pK"/><circle cx="7799.7" cy="-2535.4" r="700.3" fill="url(#g-live)"/></g></svg></div>
-      <div class="dg-side cell"><p data-k="dg.side">Architecture, interiors, identity and the screen, overlapping where your project lives.</p><a class="cap" href="#work">See the work <span aria-hidden="true">↓</span></a></div>
+      <p class="intro cell lead" data-k="dg.intro">Most openings pass through four firms. Here, one studio designs the brand, plans the space, draws your plan and sees it built.</p>
+      <div class="dg-fig cell" id="dgFig"><svg class="dg-svg" viewBox="-20 80 860 680" role="img" aria-label="Four overlapping disciplines: architecture, interiors, brand identity, and site and turnkey"><defs><filter id="dgGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="26"/></filter><filter id="dgGlowS" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="5"/></filter><mask id="dgm1" maskUnits="userSpaceOnUse" x="-60" y="40" width="960" height="760"><path class="mdraw" d="M815.1 300.0 L815.2 313.9 L814.0 327.8 L811.4 341.5 L807.5 354.9 L802.2 367.8 L795.9 380.1 L788.4 391.7 L780.1 402.6 L771.1 412.7 L761.6 422.2 L751.6 431.1 L741.3 439.3 L730.6 447.0 L719.7 454.2 L708.5 460.9 L696.9 467.0 L685.0 472.6 L672.8 477.4 L660.2 481.5 L647.3 484.7 L634.1 487.0 L620.8 488.2 L607.4 488.4 L593.9 487.5 L580.5 485.7 L567.3 482.8 L554.3 479.1 L541.5 474.4 L529.0 468.9 L516.8 462.6 L505.1 455.4 L493.8 447.4 L483.1 438.6 L473.2 428.9 L464.0 418.4 L455.9 407.1 L448.8 395.0 L442.9 382.4 L438.2 369.3 L434.8 355.9 L432.6 342.3 L431.5 328.7 L431.4 315.0 L432.2 301.6 L433.7 288.3 L436.0 275.2 L438.8 262.3 L442.1 249.5 L446.0 236.9 L450.5 224.5 L455.6 212.3 L461.4 200.3 L468.1 188.6 L475.6 177.5 L484.1 166.9 L493.4 157.0 L503.6 148.0 L514.6 139.9 L526.3 132.9 L538.5 126.8 L551.2 121.9 L564.2 117.9 L577.4 114.9 L590.7 112.7 L604.2 111.5 L617.6 111.0 L631.1 111.4 L644.5 112.6 L657.8 114.6 L670.9 117.6 L683.9 121.5 L696.5 126.3 L708.6 132.1 L720.3 138.9 L731.5 146.6 L741.9 155.1 L751.8 164.3 L760.9 174.2 L769.4 184.6 L777.2 195.6 L784.4 206.9 L791.0 218.6 L797.0 230.8 L802.3 243.3 L806.8 256.2 L810.5 269.4 L813.3 283.0 L814.9 296.7 L815.3 310.6 L814.4 324.6" fill="none" stroke="#fff" stroke-width="10" pathLength="1"/></mask><mask id="dgm2" maskUnits="userSpaceOnUse" x="-60" y="40" width="960" height="760"><path class="mdraw" d="M584.1 500.0 L584.7 513.2 L584.6 526.5 L583.7 539.9 L582.0 553.3 L579.1 566.6 L575.2 579.8 L570.0 592.5 L563.7 604.8 L556.1 616.4 L547.5 627.3 L537.8 637.3 L527.4 646.3 L516.2 654.4 L504.5 661.6 L492.3 667.9 L479.8 673.4 L467.1 678.0 L454.1 682.0 L441.0 685.1 L427.7 687.5 L414.3 689.1 L400.8 689.8 L387.3 689.6 L373.8 688.4 L360.4 686.1 L347.3 682.8 L334.5 678.5 L322.0 673.2 L310.0 667.0 L298.5 659.9 L287.5 652.1 L277.0 643.7 L267.1 634.6 L257.7 624.9 L249.0 614.7 L240.8 603.9 L233.3 592.6 L226.6 580.7 L220.8 568.4 L216.0 555.5 L212.4 542.4 L209.9 528.9 L208.7 515.3 L208.8 501.6 L210.1 488.1 L212.5 474.7 L216.0 461.7 L220.3 449.0 L225.4 436.7 L231.2 424.8 L237.4 413.3 L244.2 402.0 L251.4 391.1 L259.1 380.4 L267.3 370.0 L276.1 360.0 L285.5 350.5 L295.6 341.5 L306.5 333.2 L318.1 325.9 L330.3 319.5 L343.1 314.2 L356.3 310.1 L369.9 307.2 L383.7 305.5 L397.5 305.0 L411.4 305.6 L425.2 307.3 L438.7 310.0 L452.1 313.6 L465.1 318.1 L477.7 323.4 L489.9 329.7 L501.6 336.8 L512.7 344.8 L523.2 353.6 L532.8 363.3 L541.5 373.6 L549.4 384.6 L556.3 396.1 L562.3 408.1 L567.5 420.3 L571.8 432.8 L575.4 445.4 L578.3 458.2 L580.7 471.0 L582.6 483.9 L583.9 496.9 L584.6 510.1 L584.7 523.3" fill="none" stroke="#fff" stroke-width="10" pathLength="1"/></mask><mask id="dgm3" maskUnits="userSpaceOnUse" x="-60" y="40" width="960" height="760"><path class="mdraw" d="M815.5 500.0 L814.4 513.9 L812.2 527.6 L809.1 541.0 L805.0 554.2 L800.1 567.0 L794.4 579.4 L787.9 591.4 L780.5 602.8 L772.4 613.7 L763.6 623.9 L754.0 633.4 L743.7 642.1 L732.8 649.9 L721.4 656.9 L709.6 663.0 L697.5 668.2 L685.0 672.7 L672.5 676.4 L659.7 679.5 L646.9 682.0 L633.9 683.9 L620.8 685.2 L607.5 685.9 L594.2 685.8 L580.7 684.9 L567.2 683.1 L553.8 680.2 L540.7 676.1 L527.9 670.9 L515.7 664.4 L504.1 656.8 L493.3 648.0 L483.4 638.3 L474.5 627.7 L466.5 616.5 L459.5 604.7 L453.3 592.6 L447.9 580.1 L443.3 567.4 L439.3 554.5 L436.1 541.5 L433.6 528.3 L431.8 515.0 L430.8 501.6 L430.7 488.1 L431.6 474.6 L433.5 461.2 L436.5 447.9 L440.5 435.0 L445.6 422.4 L451.7 410.2 L458.6 398.5 L466.4 387.4 L474.9 376.9 L484.2 367.0 L494.0 357.6 L504.3 348.9 L515.3 340.9 L526.7 333.6 L538.6 327.1 L551.1 321.5 L563.9 316.9 L577.0 313.3 L590.5 311.0 L604.0 309.8 L617.6 309.8 L631.1 311.1 L644.4 313.4 L657.4 316.7 L670.0 320.9 L682.3 325.8 L694.3 331.3 L705.9 337.3 L717.3 343.9 L728.3 350.9 L739.2 358.4 L749.7 366.4 L759.9 375.0 L769.7 384.4 L778.9 394.4 L787.3 405.2 L794.9 416.8 L801.4 429.1 L806.8 441.9 L810.9 455.2 L813.7 468.9 L815.3 482.8 L815.6 496.7 L814.8 510.6 L812.8 524.4" fill="none" stroke="#fff" stroke-width="10" pathLength="1"/></mask></defs><g class="dc dc0"><path class="hit" d="M596.1 300.0 L595.8 314.0 L594.0 327.8 L590.9 341.4 L586.5 354.6 L580.9 367.3 L574.3 379.3 L566.7 390.7 L558.4 401.4 L549.5 411.5 L540.1 420.9 L530.4 429.9 L520.4 438.3 L510.0 446.2 L499.4 453.7 L488.4 460.8 L477.0 467.3 L465.2 473.2 L453.0 478.3 L440.4 482.6 L427.5 486.0 L414.2 488.4 L400.8 489.6 L387.3 489.8 L373.7 488.9 L360.3 486.9 L347.0 483.9 L333.9 480.0 L321.1 475.2 L308.7 469.5 L296.6 463.0 L285.0 455.6 L273.9 447.4 L263.4 438.3 L253.7 428.4 L244.9 417.8 L237.0 406.3 L230.2 394.3 L224.5 381.7 L220.0 368.7 L216.6 355.4 L214.4 341.9 L213.1 328.4 L212.7 314.9 L213.1 301.6 L214.2 288.3 L215.9 275.2 L218.2 262.2 L221.1 249.2 L224.6 236.4 L228.8 223.8 L233.7 211.3 L239.5 199.1 L246.3 187.3 L254.0 176.1 L262.7 165.6 L272.4 155.9 L283.0 147.1 L294.3 139.4 L306.2 132.7 L318.6 127.1 L331.4 122.5 L344.5 118.8 L357.7 116.1 L371.0 114.1 L384.3 113.0 L397.6 112.6 L411.0 112.9 L424.3 114.1 L437.5 116.0 L450.6 118.8 L463.5 122.6 L476.1 127.2 L488.3 132.9 L500.0 139.4 L511.3 146.9 L521.9 155.1 L531.9 164.1 L541.3 173.8 L550.1 184.1 L558.2 194.9 L565.7 206.1 L572.6 217.9 L578.8 230.1 L584.2 242.7 L588.7 255.7 L592.3 269.1 L594.8 282.8 L596.0 296.7 L596.0 310.7 L594.6 324.6"/><path class="ring draw" id="dgC0" pathLength="1" d="M596.1 300.0 L595.8 314.0 L594.0 327.8 L590.9 341.4 L586.5 354.6 L580.9 367.3 L574.3 379.3 L566.7 390.7 L558.4 401.4 L549.5 411.5 L540.1 420.9 L530.4 429.9 L520.4 438.3 L510.0 446.2 L499.4 453.7 L488.4 460.8 L477.0 467.3 L465.2 473.2 L453.0 478.3 L440.4 482.6 L427.5 486.0 L414.2 488.4 L400.8 489.6 L387.3 489.8 L373.7 488.9 L360.3 486.9 L347.0 483.9 L333.9 480.0 L321.1 475.2 L308.7 469.5 L296.6 463.0 L285.0 455.6 L273.9 447.4 L263.4 438.3 L253.7 428.4 L244.9 417.8 L237.0 406.3 L230.2 394.3 L224.5 381.7 L220.0 368.7 L216.6 355.4 L214.4 341.9 L213.1 328.4 L212.7 314.9 L213.1 301.6 L214.2 288.3 L215.9 275.2 L218.2 262.2 L221.1 249.2 L224.6 236.4 L228.8 223.8 L233.7 211.3 L239.5 199.1 L246.3 187.3 L254.0 176.1 L262.7 165.6 L272.4 155.9 L283.0 147.1 L294.3 139.4 L306.2 132.7 L318.6 127.1 L331.4 122.5 L344.5 118.8 L357.7 116.1 L371.0 114.1 L384.3 113.0 L397.6 112.6 L411.0 112.9 L424.3 114.1 L437.5 116.0 L450.6 118.8 L463.5 122.6 L476.1 127.2 L488.3 132.9 L500.0 139.4 L511.3 146.9 L521.9 155.1 L531.9 164.1 L541.3 173.8 L550.1 184.1 L558.2 194.9 L565.7 206.1 L572.6 217.9 L578.8 230.1 L584.2 242.7 L588.7 255.7 L592.3 269.1 L594.8 282.8 L596.0 296.7 L596.0 310.7 L594.6 324.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><text class="dlbl" x="255" y="265" style="opacity:0" font-size="22" fill="currentColor"><tspan x="255">ARCHITECTURE.</tspan></text></g><g class="dc dc1"><path class="hit" d="M815.1 300.0 L815.2 313.9 L814.0 327.8 L811.4 341.5 L807.5 354.9 L802.2 367.8 L795.9 380.1 L788.4 391.7 L780.1 402.6 L771.1 412.7 L761.6 422.2 L751.6 431.1 L741.3 439.3 L730.6 447.0 L719.7 454.2 L708.5 460.9 L696.9 467.0 L685.0 472.6 L672.8 477.4 L660.2 481.5 L647.3 484.7 L634.1 487.0 L620.8 488.2 L607.4 488.4 L593.9 487.5 L580.5 485.7 L567.3 482.8 L554.3 479.1 L541.5 474.4 L529.0 468.9 L516.8 462.6 L505.1 455.4 L493.8 447.4 L483.1 438.6 L473.2 428.9 L464.0 418.4 L455.9 407.1 L448.8 395.0 L442.9 382.4 L438.2 369.3 L434.8 355.9 L432.6 342.3 L431.5 328.7 L431.4 315.0 L432.2 301.6 L433.7 288.3 L436.0 275.2 L438.8 262.3 L442.1 249.5 L446.0 236.9 L450.5 224.5 L455.6 212.3 L461.4 200.3 L468.1 188.6 L475.6 177.5 L484.1 166.9 L493.4 157.0 L503.6 148.0 L514.6 139.9 L526.3 132.9 L538.5 126.8 L551.2 121.9 L564.2 117.9 L577.4 114.9 L590.7 112.7 L604.2 111.5 L617.6 111.0 L631.1 111.4 L644.5 112.6 L657.8 114.6 L670.9 117.6 L683.9 121.5 L696.5 126.3 L708.6 132.1 L720.3 138.9 L731.5 146.6 L741.9 155.1 L751.8 164.3 L760.9 174.2 L769.4 184.6 L777.2 195.6 L784.4 206.9 L791.0 218.6 L797.0 230.8 L802.3 243.3 L806.8 256.2 L810.5 269.4 L813.3 283.0 L814.9 296.7 L815.3 310.6 L814.4 324.6"/><path class="ring m1" d="M815.1 300.0 L815.2 313.9 L814.0 327.8 L811.4 341.5 L807.5 354.9 L802.2 367.8 L795.9 380.1 L788.4 391.7 L780.1 402.6 L771.1 412.7 L761.6 422.2 L751.6 431.1 L741.3 439.3 L730.6 447.0 L719.7 454.2 L708.5 460.9 L696.9 467.0 L685.0 472.6 L672.8 477.4 L660.2 481.5 L647.3 484.7 L634.1 487.0 L620.8 488.2 L607.4 488.4 L593.9 487.5 L580.5 485.7 L567.3 482.8 L554.3 479.1 L541.5 474.4 L529.0 468.9 L516.8 462.6 L505.1 455.4 L493.8 447.4 L483.1 438.6 L473.2 428.9 L464.0 418.4 L455.9 407.1 L448.8 395.0 L442.9 382.4 L438.2 369.3 L434.8 355.9 L432.6 342.3 L431.5 328.7 L431.4 315.0 L432.2 301.6 L433.7 288.3 L436.0 275.2 L438.8 262.3 L442.1 249.5 L446.0 236.9 L450.5 224.5 L455.6 212.3 L461.4 200.3 L468.1 188.6 L475.6 177.5 L484.1 166.9 L493.4 157.0 L503.6 148.0 L514.6 139.9 L526.3 132.9 L538.5 126.8 L551.2 121.9 L564.2 117.9 L577.4 114.9 L590.7 112.7 L604.2 111.5 L617.6 111.0 L631.1 111.4 L644.5 112.6 L657.8 114.6 L670.9 117.6 L683.9 121.5 L696.5 126.3 L708.6 132.1 L720.3 138.9 L731.5 146.6 L741.9 155.1 L751.8 164.3 L760.9 174.2 L769.4 184.6 L777.2 195.6 L784.4 206.9 L791.0 218.6 L797.0 230.8 L802.3 243.3 L806.8 256.2 L810.5 269.4 L813.3 283.0 L814.9 296.7 L815.3 310.6 L814.4 324.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="8 9" stroke-linecap="round" mask="url(#dgm1)"/><text class="dlbl" x="640" y="265" style="opacity:0" font-size="22" fill="currentColor"><tspan x="640">INTERIORS.</tspan></text></g><g class="dc dc2"><path class="hit" d="M584.1 500.0 L584.7 513.2 L584.6 526.5 L583.7 539.9 L582.0 553.3 L579.1 566.6 L575.2 579.8 L570.0 592.5 L563.7 604.8 L556.1 616.4 L547.5 627.3 L537.8 637.3 L527.4 646.3 L516.2 654.4 L504.5 661.6 L492.3 667.9 L479.8 673.4 L467.1 678.0 L454.1 682.0 L441.0 685.1 L427.7 687.5 L414.3 689.1 L400.8 689.8 L387.3 689.6 L373.8 688.4 L360.4 686.1 L347.3 682.8 L334.5 678.5 L322.0 673.2 L310.0 667.0 L298.5 659.9 L287.5 652.1 L277.0 643.7 L267.1 634.6 L257.7 624.9 L249.0 614.7 L240.8 603.9 L233.3 592.6 L226.6 580.7 L220.8 568.4 L216.0 555.5 L212.4 542.4 L209.9 528.9 L208.7 515.3 L208.8 501.6 L210.1 488.1 L212.5 474.7 L216.0 461.7 L220.3 449.0 L225.4 436.7 L231.2 424.8 L237.4 413.3 L244.2 402.0 L251.4 391.1 L259.1 380.4 L267.3 370.0 L276.1 360.0 L285.5 350.5 L295.6 341.5 L306.5 333.2 L318.1 325.9 L330.3 319.5 L343.1 314.2 L356.3 310.1 L369.9 307.2 L383.7 305.5 L397.5 305.0 L411.4 305.6 L425.2 307.3 L438.7 310.0 L452.1 313.6 L465.1 318.1 L477.7 323.4 L489.9 329.7 L501.6 336.8 L512.7 344.8 L523.2 353.6 L532.8 363.3 L541.5 373.6 L549.4 384.6 L556.3 396.1 L562.3 408.1 L567.5 420.3 L571.8 432.8 L575.4 445.4 L578.3 458.2 L580.7 471.0 L582.6 483.9 L583.9 496.9 L584.6 510.1 L584.7 523.3"/><path class="ring m2" d="M584.1 500.0 L584.7 513.2 L584.6 526.5 L583.7 539.9 L582.0 553.3 L579.1 566.6 L575.2 579.8 L570.0 592.5 L563.7 604.8 L556.1 616.4 L547.5 627.3 L537.8 637.3 L527.4 646.3 L516.2 654.4 L504.5 661.6 L492.3 667.9 L479.8 673.4 L467.1 678.0 L454.1 682.0 L441.0 685.1 L427.7 687.5 L414.3 689.1 L400.8 689.8 L387.3 689.6 L373.8 688.4 L360.4 686.1 L347.3 682.8 L334.5 678.5 L322.0 673.2 L310.0 667.0 L298.5 659.9 L287.5 652.1 L277.0 643.7 L267.1 634.6 L257.7 624.9 L249.0 614.7 L240.8 603.9 L233.3 592.6 L226.6 580.7 L220.8 568.4 L216.0 555.5 L212.4 542.4 L209.9 528.9 L208.7 515.3 L208.8 501.6 L210.1 488.1 L212.5 474.7 L216.0 461.7 L220.3 449.0 L225.4 436.7 L231.2 424.8 L237.4 413.3 L244.2 402.0 L251.4 391.1 L259.1 380.4 L267.3 370.0 L276.1 360.0 L285.5 350.5 L295.6 341.5 L306.5 333.2 L318.1 325.9 L330.3 319.5 L343.1 314.2 L356.3 310.1 L369.9 307.2 L383.7 305.5 L397.5 305.0 L411.4 305.6 L425.2 307.3 L438.7 310.0 L452.1 313.6 L465.1 318.1 L477.7 323.4 L489.9 329.7 L501.6 336.8 L512.7 344.8 L523.2 353.6 L532.8 363.3 L541.5 373.6 L549.4 384.6 L556.3 396.1 L562.3 408.1 L567.5 420.3 L571.8 432.8 L575.4 445.4 L578.3 458.2 L580.7 471.0 L582.6 483.9 L583.9 496.9 L584.6 510.1 L584.7 523.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 7" stroke-linecap="round" mask="url(#dgm2)"/><text class="dlbl" x="240" y="530" style="opacity:0" font-size="22" fill="currentColor"><tspan x="240">BRAND</tspan><tspan x="240" dy="28">IDENTITY.</tspan></text></g><g class="dc dc3"><path class="hit" d="M815.5 500.0 L814.4 513.9 L812.2 527.6 L809.1 541.0 L805.0 554.2 L800.1 567.0 L794.4 579.4 L787.9 591.4 L780.5 602.8 L772.4 613.7 L763.6 623.9 L754.0 633.4 L743.7 642.1 L732.8 649.9 L721.4 656.9 L709.6 663.0 L697.5 668.2 L685.0 672.7 L672.5 676.4 L659.7 679.5 L646.9 682.0 L633.9 683.9 L620.8 685.2 L607.5 685.9 L594.2 685.8 L580.7 684.9 L567.2 683.1 L553.8 680.2 L540.7 676.1 L527.9 670.9 L515.7 664.4 L504.1 656.8 L493.3 648.0 L483.4 638.3 L474.5 627.7 L466.5 616.5 L459.5 604.7 L453.3 592.6 L447.9 580.1 L443.3 567.4 L439.3 554.5 L436.1 541.5 L433.6 528.3 L431.8 515.0 L430.8 501.6 L430.7 488.1 L431.6 474.6 L433.5 461.2 L436.5 447.9 L440.5 435.0 L445.6 422.4 L451.7 410.2 L458.6 398.5 L466.4 387.4 L474.9 376.9 L484.2 367.0 L494.0 357.6 L504.3 348.9 L515.3 340.9 L526.7 333.6 L538.6 327.1 L551.1 321.5 L563.9 316.9 L577.0 313.3 L590.5 311.0 L604.0 309.8 L617.6 309.8 L631.1 311.1 L644.4 313.4 L657.4 316.7 L670.0 320.9 L682.3 325.8 L694.3 331.3 L705.9 337.3 L717.3 343.9 L728.3 350.9 L739.2 358.4 L749.7 366.4 L759.9 375.0 L769.7 384.4 L778.9 394.4 L787.3 405.2 L794.9 416.8 L801.4 429.1 L806.8 441.9 L810.9 455.2 L813.7 468.9 L815.3 482.8 L815.6 496.7 L814.8 510.6 L812.8 524.4"/><path class="ring m3" d="M815.5 500.0 L814.4 513.9 L812.2 527.6 L809.1 541.0 L805.0 554.2 L800.1 567.0 L794.4 579.4 L787.9 591.4 L780.5 602.8 L772.4 613.7 L763.6 623.9 L754.0 633.4 L743.7 642.1 L732.8 649.9 L721.4 656.9 L709.6 663.0 L697.5 668.2 L685.0 672.7 L672.5 676.4 L659.7 679.5 L646.9 682.0 L633.9 683.9 L620.8 685.2 L607.5 685.9 L594.2 685.8 L580.7 684.9 L567.2 683.1 L553.8 680.2 L540.7 676.1 L527.9 670.9 L515.7 664.4 L504.1 656.8 L493.3 648.0 L483.4 638.3 L474.5 627.7 L466.5 616.5 L459.5 604.7 L453.3 592.6 L447.9 580.1 L443.3 567.4 L439.3 554.5 L436.1 541.5 L433.6 528.3 L431.8 515.0 L430.8 501.6 L430.7 488.1 L431.6 474.6 L433.5 461.2 L436.5 447.9 L440.5 435.0 L445.6 422.4 L451.7 410.2 L458.6 398.5 L466.4 387.4 L474.9 376.9 L484.2 367.0 L494.0 357.6 L504.3 348.9 L515.3 340.9 L526.7 333.6 L538.6 327.1 L551.1 321.5 L563.9 316.9 L577.0 313.3 L590.5 311.0 L604.0 309.8 L617.6 309.8 L631.1 311.1 L644.4 313.4 L657.4 316.7 L670.0 320.9 L682.3 325.8 L694.3 331.3 L705.9 337.3 L717.3 343.9 L728.3 350.9 L739.2 358.4 L749.7 366.4 L759.9 375.0 L769.7 384.4 L778.9 394.4 L787.3 405.2 L794.9 416.8 L801.4 429.1 L806.8 441.9 L810.9 455.2 L813.7 468.9 L815.3 482.8 L815.6 496.7 L814.8 510.6 L812.8 524.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="10 6 2 6" stroke-linecap="round" mask="url(#dgm3)"/><text class="dlbl" x="640" y="575" style="opacity:0" font-size="22" fill="currentColor"><tspan x="640">SITE AND</tspan><tspan x="640" dy="28">TURNKEY.</tspan></text></g><path class="draw" id="dgLoop" pathLength="1" d="M40 640 C 40 700, 120 720, 150 690 C 185 655, 140 610, 110 640 C 80 680, 160 720, 260 690 C 360 660, 420 420, 505 400" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="draw" id="dgArrow" pathLength="1" d="M478 388 L506 400 L485 422" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><g class="dsig" style="opacity:0" transform="translate(-6,622) scale(0.0176)" fill="currentColor"><g transform="translate(0,-1862) scale(0.90385)"><use href="#pS"/></g><use href="#pK"/><circle cx="7799.7" cy="-2535.4" r="700.3" fill="url(#g-live)"/></g></svg></div>
+      <div class="dg-side cell"><p data-k="dg.side">Architecture, interiors, brand identity and the build, overlapping where your project lives.</p><a class="cap go" href="#contact">Start a project<i aria-hidden="true"></i></a></div>
+    </section>
+
+    <section class="band g12 ways" id="ways" data-sheet="Ways to work" aria-labelledby="h-ways">
+      <div class="hd split"><h2 id="h-ways" data-k="ways.h">Three ways to work with us</h2>
+        <ul class="wkey cap" aria-label="How to read the lines"><li><i class="k-do"></i><span data-k="ways.k0">We do it</span></li><li><i class="k-sup"></i><span data-k="ways.k1">We supervise your contractor</span></li><li><i class="k-own"></i><span data-k="ways.k2">You already have it</span></li></ul></div>
+      <div class="ways-t">
+        <div class="wrow wcols" aria-hidden="true"><div class="wtx"></div><div class="wlabs"><span>Brief</span><span>Brand</span><span>Space</span><span>Build</span><span>Open</span></div></div>
+        <article class="wrow">
+          <div class="wtx"><h3 data-k="ways.0.h">Brand and space</h3><p data-k="ways.0.p">We design the identity and the interiors, and supervise your contractor on site.</p></div>
+          <div class="wtrack" role="img" aria-label="Brief, brand and space: we do it. Build and opening: we supervise your contractor."><span class="sg do" style="--k:0"><i></i></span><span class="sg do" style="--k:1"><i></i></span><span class="sg do" style="--k:2"><i></i></span><span class="sg sup" style="--k:3"><i></i></span><span class="sg sup" style="--k:4"><i></i></span><b class="wend"></b></div>
+          <div class="wlabs" aria-hidden="true"><span>Brief</span><span>Brand</span><span>Space</span><span>Build</span><span>Open</span></div>
+        </article>
+        <article class="wrow">
+          <div class="wtx"><h3 data-k="ways.1.h">Space only</h3><p data-k="ways.1.p">For brands that already have an identity: concept, interiors, drawings and site supervision.</p></div>
+          <div class="wtrack" role="img" aria-label="Brief and space: we do it. Brand: you already have it. Build and opening: we supervise your contractor."><span class="sg do" style="--k:0"><i></i></span><span class="sg own" style="--k:1"><i></i><em>Yours</em></span><span class="sg do" style="--k:2"><i></i></span><span class="sg sup" style="--k:3"><i></i></span><span class="sg sup" style="--k:4"><i></i></span><b class="wend"></b></div>
+          <div class="wlabs" aria-hidden="true"><span>Brief</span><span>Brand</span><span>Space</span><span>Build</span><span>Open</span></div>
+        </article>
+        <article class="wrow">
+          <div class="wtx"><h3 data-k="ways.2.h">Turnkey</h3><p data-k="ways.2.p">Design and build under one contract, with our contractors and one point of contact.</p></div>
+          <div class="wtrack" role="img" aria-label="Brief to opening day: we do all of it, with our own contractors."><span class="sg do" style="--k:0"><i></i></span><span class="sg do" style="--k:1"><i></i></span><span class="sg do" style="--k:2"><i></i></span><span class="sg do" style="--k:3"><i></i></span><span class="sg do" style="--k:4"><i></i></span><b class="wend"></b></div>
+          <div class="wlabs" aria-hidden="true"><span>Brief</span><span>Brand</span><span>Space</span><span>Build</span><span>Open</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="band g12" data-sheet="Work" aria-labelledby="h-sel">
+      <div class="hd row cell"><h2 id="h-sel" data-k="sel.h">Selected work</h2><a class="more" href="#work">All work (<span id="allCount">5</span>)</a></div>
+      <div class="grid" id="homeGrid"></div>
     </section>
 
     <section class="mq" data-sheet="For" aria-label="Who we design for">
@@ -635,13 +729,8 @@ four disciplines.</h2></div>
     </section>
 
     <section class="band g12" data-sheet="Process" aria-labelledby="h-beam">
-      <div class="hd split"><h2 id="h-beam" data-k="proc.h">One beam from logo to last drawing</h2><p class="lead" data-k="proc.lead">A project usually passes through four firms and three handoffs, and something is lost at each one. We carry it from the first logo to the last drawing.</p></div>
+      <div class="hd split"><h2 id="h-beam" data-k="proc.h">One studio from brief to opening day</h2><p class="lead" data-k="proc.lead">An opening usually passes through four firms and three handoffs, and something is lost at each one. We carry it from the brief to the last fitting, and the paperwork in between.</p></div>
       <div class="cmp" data-cmp="std"></div>
-    </section>
-
-    <section class="band g12" data-sheet="Work" aria-labelledby="h-sel">
-      <div class="hd row cell"><h2 id="h-sel" data-k="sel.h">Selected work</h2><a class="more" href="#work">All work (<span id="allCount">8</span>)</a></div>
-      <div class="grid" id="homeGrid"></div>
     </section>
 
     <section class="finale" id="finale" data-sheet="Contact" aria-label="Start a project">
@@ -659,13 +748,7 @@ four disciplines.</h2></div>
     <div class="g12">
       <div class="whead cell">
         <h1 class="ptitle">Work</h1>
-        <div class="filters cap" role="group" aria-label="Filter projects">
-          <button type="button" data-f="all">All</button><span aria-hidden="true">/</span>
-          <button type="button" data-f="res" data-hl="dawn">Residences</button><span aria-hidden="true">/</span>
-          <button type="button" data-f="brand" data-hl="dusk">Brand &amp; Space</button>
-          <span class="count" aria-live="polite"><span id="count">8</span> projects</span>
-        </div>
-        <p class="note" data-k="work.note">Placeholder projects: your renders and project details go here.</p>
+        <div class="filters cap"><span class="count"><span id="count">5</span> projects</span><p class="note" data-k="work.note">Concept projects. Built work follows.</p></div>
       </div>
       <div class="grid" id="workGrid"></div>
     </div>
@@ -677,34 +760,37 @@ four disciplines.</h2></div>
   <!-- PURPOSE -->
   <div data-page="purpose" hidden>
     <div class="g12">
-      <header class="phero cell"><h1 class="ptitle">Purpose</h1><p class="big2" data-k="pur.big">Design that holds together and holds up: homes that age well, brands that stay true, and less waste between the first sketch and the last fitting.</p></header>
+      <header class="phero cell"><h1 class="ptitle">Purpose</h1><p class="big2" data-k="pur.big">People forget the menu. They remember how a place made them feel. We design that feeling, and everything it takes to build it.</p></header>
       <nav class="pnav cell cap" aria-label="On this page"><a href="#purpose-approach">Approach</a><span aria-hidden="true">/</span><a href="#purpose-values">Values</a><span aria-hidden="true">/</span><a href="#purpose-sustainability">Sustainability</a><span aria-hidden="true">/</span><a href="#purpose-delhi">Rooted in Delhi</a></nav>
       <div class="fr pimg cell"><div class="ph" data-img="pur:main"><span>Studio photo</span></div></div>
     </div>
     <section class="band g12" id="purpose-approach" aria-labelledby="h-appr">
-      <div class="hd split"><h2 id="h-appr">Approach</h2><p class="lead" data-k="appr.lead">Most projects pass through four firms: one for the brand, one for the interiors, one for the drawings and one for the website. Each handoff loses something. We keep the whole chain in one studio, so the idea in the logo is still there in the last drawing.</p></div>
+      <div class="hd split"><h2 id="h-appr">Approach</h2><p class="lead" data-k="appr.lead">You've signed the lease and the rent-free months have started. Usually your idea now passes through four firms: brand, interiors, drawings and build, and something is lost at every handoff. We keep the whole chain in one studio. It starts with the brief, because the brief decides the feeling: a bar can be electric, or as calm as a living room. Then we design every surface to carry that feeling, and stay until the doors open.</p></div>
       <div class="cmp" data-cmp="std"></div>
+    </section>
+    <section class="band g12 give" id="purpose-give" aria-labelledby="h-give">
+      <div class="gtxt cell"><h2 id="h-give" data-k="give.h">A place should give back</h2><p class="lead" data-k="give.p">We learned to design in Melbourne, a city of laneway cafés and small bars, in studios led by architects who believe a building owes something to everyone it touches. We hold every project to that test: good for the guest who walks in, good for the owner who pays for it, and good for the street outside.</p></div>
+      <div class="gfig cell" id="giveFig"><svg class="give-svg" viewBox="0 0 640 640" role="img" aria-label="Three rings around one place: the guest who walks in, the owner who pays for it, and the street outside."><defs><path id="grt0" d="M185 320 A135 135 0 0 1 455 320"/><path id="grt1" d="M107 320 A213 213 0 0 1 533 320"/><mask id="grm1" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="640"><path class="gmask" d="M413.4 495.7 L401.1 501.6 L388.5 506.7 L375.5 510.8 L362.2 513.9 L348.8 516.1 L335.3 517.4 L321.7 517.7 L308.2 517.1 L294.7 515.6 L281.4 513.2 L268.3 509.9 L255.5 505.7 L243.0 500.7 L230.8 494.9 L219.1 488.3 L207.9 481.0 L197.1 472.9 L187.0 464.0 L177.5 454.5 L168.6 444.4 L160.6 433.7 L153.2 422.4 L146.7 410.7 L141.1 398.5 L136.3 386.0 L132.4 373.2 L129.5 360.2 L127.4 347.0 L126.3 333.7 L126.1 320.4 L126.8 307.2 L128.3 294.0 L130.7 280.9 L134.0 268.1 L138.0 255.5 L142.9 243.2 L148.5 231.2 L154.8 219.5 L161.8 208.3 L169.6 197.5 L178.0 187.2 L187.1 177.3 L196.8 168.1 L207.1 159.5 L218.0 151.6 L229.5 144.3 L241.4 137.9 L253.9 132.3 L266.7 127.6 L279.9 123.9 L293.4 121.1 L307.1 119.4 L320.8 118.7 L334.6 119.1 L348.4 120.6 L362.0 123.1 L375.3 126.7 L388.3 131.2 L400.9 136.8 L413.0 143.3 L424.5 150.6 L435.4 158.8 L445.8 167.6 L455.4 177.1 L464.3 187.3 L472.5 197.9 L480.0 209.0 L486.7 220.5 L492.8 232.4 L498.0 244.6 L502.6 257.0 L506.4 269.7 L509.5 282.6 L511.8 295.6 L513.3 308.8 L514.1 322.1 L514.0 335.4 L513.1 348.7 L511.4 362.1 L508.8 375.3 L505.3 388.4 L501.0 401.3 L495.7 413.9 L489.5 426.1 L482.5 437.9 L474.5 449.2 L465.8 459.9 L456.2 470.0 L445.9 479.3 L434.9 487.9 L423.3 495.6 L411.1 502.5 L398.4 508.5 L385.4 513.5 L372.0 517.6 L358.3 520.7" fill="none" stroke="#fff" stroke-width="12" pathLength="1"/></mask><path id="grt2" d="M27 320 A293 293 0 0 1 613 320"/><mask id="grm2" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="640"><path class="gmask" d="M571.3 431.9 L563.5 448.1 L554.6 463.8 L544.8 478.8 L534.0 493.3 L522.3 507.0 L509.7 519.9 L496.4 532.1 L482.3 543.4 L467.5 553.8 L452.1 563.3 L436.1 571.8 L419.5 579.3 L402.5 585.7 L385.1 591.0 L367.3 595.1 L349.2 598.0 L331.0 599.7 L312.7 600.1 L294.3 599.2 L276.1 597.0 L258.1 593.6 L240.4 588.8 L223.1 582.8 L206.2 575.6 L190.0 567.1 L174.4 557.6 L159.6 547.0 L145.6 535.4 L132.4 522.9 L120.2 509.6 L108.9 495.6 L98.6 480.9 L89.3 465.6 L80.9 449.8 L73.6 433.6 L67.3 417.0 L61.9 400.1 L57.6 383.0 L54.2 365.7 L51.9 348.2 L50.5 330.6 L50.1 312.9 L50.7 295.3 L52.3 277.6 L55.0 260.0 L58.7 242.6 L63.5 225.4 L69.3 208.4 L76.3 191.8 L84.3 175.6 L93.5 159.9 L103.7 144.8 L115.0 130.5 L127.3 116.9 L140.5 104.2 L154.7 92.5 L169.8 81.9 L185.5 72.4 L202.0 64.0 L219.0 56.9 L236.5 51.1 L254.3 46.5 L272.4 43.2 L290.7 41.3 L309.0 40.6 L327.3 41.2 L345.5 43.0 L363.4 46.0 L381.1 50.1 L398.4 55.4 L415.3 61.7 L431.7 69.0 L447.7 77.3 L463.0 86.6 L477.8 96.7 L491.9 107.7 L505.3 119.5 L518.0 132.1 L529.8 145.5 L540.8 159.5 L551.0 174.3 L560.2 189.6 L568.4 205.5 L575.5 221.9 L581.6 238.8 L586.6 256.0 L590.5 273.5 L593.1 291.3 L594.6 309.2 L594.8 327.2 L593.8 345.2 L591.7 363.0 L588.3 380.7 L583.8 398.1 L578.1 415.2 L571.3 431.9" fill="none" stroke="#fff" stroke-width="12" pathLength="1"/></mask></defs><circle id="gGlow" cx="320" cy="320" r="70" fill="url(#g-glow)"/><circle class="grip" cx="320" cy="320" r="44" fill="none" stroke="url(#g-live)" stroke-width="1.5" vector-effect="non-scaling-stroke" style="animation-delay:0.0s"/><circle class="grip" cx="320" cy="320" r="44" fill="none" stroke="url(#g-live)" stroke-width="1.5" vector-effect="non-scaling-stroke" style="animation-delay:2.4s"/><circle class="grip" cx="320" cy="320" r="44" fill="none" stroke="url(#g-live)" stroke-width="1.5" vector-effect="non-scaling-stroke" style="animation-delay:4.8s"/><g class="gr gr0"><path class="ring gdraw" pathLength="1" d="M412.5 392.2 L407.3 398.4 L401.7 404.2 L395.8 409.6 L389.5 414.7 L382.9 419.2 L375.9 423.4 L368.8 427.0 L361.3 430.2 L353.7 432.9 L346.0 435.1 L338.0 436.7 L330.0 437.9 L321.9 438.5 L313.8 438.5 L305.6 438.0 L297.6 436.9 L289.5 435.3 L281.7 433.1 L274.0 430.3 L266.4 427.0 L259.2 423.2 L252.3 418.8 L245.6 413.9 L239.4 408.6 L233.6 402.8 L228.3 396.5 L223.4 390.0 L219.0 383.1 L215.2 375.9 L211.9 368.4 L209.1 360.8 L206.9 353.0 L205.3 345.1 L204.1 337.1 L203.6 329.1 L203.5 321.1 L203.9 313.2 L204.9 305.2 L206.3 297.4 L208.2 289.7 L210.6 282.1 L213.4 274.7 L216.7 267.5 L220.4 260.4 L224.5 253.6 L229.1 247.1 L234.1 240.8 L239.5 234.9 L245.3 229.3 L251.4 224.0 L258.0 219.2 L264.8 214.9 L272.0 211.0 L279.5 207.7 L287.2 204.9 L295.1 202.6 L303.2 201.0 L311.4 200.0 L319.6 199.5 L327.9 199.7 L336.1 200.5 L344.2 202.0 L352.2 204.0 L360.1 206.6 L367.7 209.7 L375.1 213.4 L382.2 217.6 L388.9 222.2 L395.3 227.3 L401.4 232.8 L407.0 238.7 L412.3 245.0 L417.1 251.5 L421.5 258.4 L425.4 265.5 L428.9 272.9 L431.8 280.5 L434.3 288.2 L436.3 296.1 L437.7 304.1 L438.6 312.2 L439.0 320.4 L438.8 328.5 L438.1 336.7 L436.8 344.8 L434.9 352.7 L432.6 360.6 L429.6 368.3 L426.2 375.7 L422.2 382.9 L417.8 389.9 L412.9 396.5 L407.5 402.8 L401.7 408.7 L395.6 414.2 L389.1 419.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><text class="glbl" style="opacity:0"><textPath href="#grt0" startOffset="50%" text-anchor="middle">THE GUEST WHO WALKS IN</textPath></text></g><g class="gr gr1"><path class="ring gm1" d="M413.4 495.7 L401.1 501.6 L388.5 506.7 L375.5 510.8 L362.2 513.9 L348.8 516.1 L335.3 517.4 L321.7 517.7 L308.2 517.1 L294.7 515.6 L281.4 513.2 L268.3 509.9 L255.5 505.7 L243.0 500.7 L230.8 494.9 L219.1 488.3 L207.9 481.0 L197.1 472.9 L187.0 464.0 L177.5 454.5 L168.6 444.4 L160.6 433.7 L153.2 422.4 L146.7 410.7 L141.1 398.5 L136.3 386.0 L132.4 373.2 L129.5 360.2 L127.4 347.0 L126.3 333.7 L126.1 320.4 L126.8 307.2 L128.3 294.0 L130.7 280.9 L134.0 268.1 L138.0 255.5 L142.9 243.2 L148.5 231.2 L154.8 219.5 L161.8 208.3 L169.6 197.5 L178.0 187.2 L187.1 177.3 L196.8 168.1 L207.1 159.5 L218.0 151.6 L229.5 144.3 L241.4 137.9 L253.9 132.3 L266.7 127.6 L279.9 123.9 L293.4 121.1 L307.1 119.4 L320.8 118.7 L334.6 119.1 L348.4 120.6 L362.0 123.1 L375.3 126.7 L388.3 131.2 L400.9 136.8 L413.0 143.3 L424.5 150.6 L435.4 158.8 L445.8 167.6 L455.4 177.1 L464.3 187.3 L472.5 197.9 L480.0 209.0 L486.7 220.5 L492.8 232.4 L498.0 244.6 L502.6 257.0 L506.4 269.7 L509.5 282.6 L511.8 295.6 L513.3 308.8 L514.1 322.1 L514.0 335.4 L513.1 348.7 L511.4 362.1 L508.8 375.3 L505.3 388.4 L501.0 401.3 L495.7 413.9 L489.5 426.1 L482.5 437.9 L474.5 449.2 L465.8 459.9 L456.2 470.0 L445.9 479.3 L434.9 487.9 L423.3 495.6 L411.1 502.5 L398.4 508.5 L385.4 513.5 L372.0 517.6 L358.3 520.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="9 10" stroke-linecap="round" mask="url(#grm1)"/><text class="glbl" style="opacity:0"><textPath href="#grt1" startOffset="50%" text-anchor="middle">THE OWNER WHO PAYS FOR IT</textPath></text></g><g class="gr gr2"><path class="ring gm2" d="M571.3 431.9 L563.5 448.1 L554.6 463.8 L544.8 478.8 L534.0 493.3 L522.3 507.0 L509.7 519.9 L496.4 532.1 L482.3 543.4 L467.5 553.8 L452.1 563.3 L436.1 571.8 L419.5 579.3 L402.5 585.7 L385.1 591.0 L367.3 595.1 L349.2 598.0 L331.0 599.7 L312.7 600.1 L294.3 599.2 L276.1 597.0 L258.1 593.6 L240.4 588.8 L223.1 582.8 L206.2 575.6 L190.0 567.1 L174.4 557.6 L159.6 547.0 L145.6 535.4 L132.4 522.9 L120.2 509.6 L108.9 495.6 L98.6 480.9 L89.3 465.6 L80.9 449.8 L73.6 433.6 L67.3 417.0 L61.9 400.1 L57.6 383.0 L54.2 365.7 L51.9 348.2 L50.5 330.6 L50.1 312.9 L50.7 295.3 L52.3 277.6 L55.0 260.0 L58.7 242.6 L63.5 225.4 L69.3 208.4 L76.3 191.8 L84.3 175.6 L93.5 159.9 L103.7 144.8 L115.0 130.5 L127.3 116.9 L140.5 104.2 L154.7 92.5 L169.8 81.9 L185.5 72.4 L202.0 64.0 L219.0 56.9 L236.5 51.1 L254.3 46.5 L272.4 43.2 L290.7 41.3 L309.0 40.6 L327.3 41.2 L345.5 43.0 L363.4 46.0 L381.1 50.1 L398.4 55.4 L415.3 61.7 L431.7 69.0 L447.7 77.3 L463.0 86.6 L477.8 96.7 L491.9 107.7 L505.3 119.5 L518.0 132.1 L529.8 145.5 L540.8 159.5 L551.0 174.3 L560.2 189.6 L568.4 205.5 L575.5 221.9 L581.6 238.8 L586.6 256.0 L590.5 273.5 L593.1 291.3 L594.6 309.2 L594.8 327.2 L593.8 345.2 L591.7 363.0 L588.3 380.7 L583.8 398.1 L578.1 415.2 L571.3 431.9" fill="none" stroke="currentColor" stroke-width="3.4" stroke-dasharray="0.1 11" stroke-linecap="round" mask="url(#grm2)"/><text class="glbl" style="opacity:0"><textPath href="#grt2" startOffset="50%" text-anchor="middle">THE STREET OUTSIDE</textPath></text></g><circle class="gorb" cx="320" cy="320" r="40" fill="url(#g-live)"/></svg></div>
     </section>
     <section class="band g12" id="purpose-values" aria-labelledby="h-val">
       <div class="hd cell"><h2 id="h-val">Our values</h2></div>
       <ul class="values">
-        <li><h3 data-k="val.0.h">Whole</h3><p data-k="val.0.p">One studio from the name on the door to the last drawing, so nothing is lost between disciplines.</p></li>
+        <li><h3 data-k="val.0.h">Whole</h3><p data-k="val.0.p">One studio from the brief to opening day, so nothing is lost between disciplines.</p></li>
         <li><h3 data-k="val.1.h">Honest</h3><p data-k="val.1.p">Materials shown as they are, costs explained as they are, and advice we would take ourselves.</p></li>
-        <li><h3 data-k="val.2.h">Lasting</h3><p data-k="val.2.p">We choose the option that will still look right, and still work, in fifteen years.</p></li>
+        <li><h3 data-k="val.2.h">Lasting</h3><p data-k="val.2.p">We choose what will still look right and still work after years of service, not just on opening night.</p></li>
         <li><h3 data-k="val.3.h">Careful</h3><p data-k="val.3.p">Do more with less. We ask what a project really needs before adding anything to it.</p></li>
         <li><h3 data-k="val.4.h">Clear</h3><p data-k="val.4.p">Plain drawings, plain words and decisions made together, so you always know where a project stands.</p></li>
-        <li><h3 data-k="val.5.h">Bold where it counts</h3><p data-k="val.5.p">Quiet where a home needs calm, loud where a brand needs to be seen.</p></li>
+        <li><h3 data-k="val.5.h">Bold where it counts</h3><p data-k="val.5.p">Calm where a space needs calm, loud where a brand needs to be seen.</p></li>
       </ul>
     </section>
     <section class="band g12" id="purpose-sustainability" aria-labelledby="h-sus">
-      <div class="hd split"><h2 id="h-sus">A practice with principles</h2><p class="lead" data-k="sus.lead">What we hold ourselves to on every project, from a studio apartment to a restaurant fit-out.</p></div>
+      <div class="hd split"><h2 id="h-sus">A practice with principles</h2><p class="lead" data-k="sus.lead">What we hold ourselves to on every project, from a 400 sq ft coffee bar to a flagship store.</p></div>
       <ol class="princ">
         <li><h3 data-k="pr.0.h">Light, air and shade first</h3><p data-k="pr.0.p">We plan for daylight, cross-ventilation and shade before machinery, so spaces stay comfortable through a Delhi summer on less energy.</p></li>
         <li><h3 data-k="pr.1.h">Materials that stay</h3><p data-k="pr.1.p">Local, low-carbon and repairable materials, fixed on the drawings so they are not swapped on site.</p></li>
         <li><h3 data-k="pr.2.h">One team, less waste</h3><p data-k="pr.2.p">Brand, space and drawings from one studio means fewer reworks, fewer reprints and less tearing out of last year's fit-out.</p></li>
         <li><h3 data-k="pr.3.h">Brands that don't end in landfill</h3><p data-k="pr.3.p">Signage, menus and print made from the building's own materials and designed to be updated, not thrown away.</p></li>
       </ol>
-      <p class="note after-note cell" data-k="sus.note">Placeholder commitments. Edit these to match the studio's own targets.</p>
     </section>
     <section class="band g12 delhi" id="purpose-delhi" aria-labelledby="h-del">
       <div class="dtxt cell"><h2 id="h-del">Rooted in Delhi</h2><p class="lead" data-k="delhi.lead">We design for this city's heat, dust and monsoon, and for the karigars, stone yards and workshops that build it. Jaali, lime plaster, kota and terrazzo are not a style for us; they are how a building stays cool and gets repaired.</p></div>
@@ -715,12 +801,12 @@ four disciplines.</h2></div>
   <!-- CAREERS -->
   <div data-page="careers" hidden>
     <div class="g12">
-      <header class="phero cell"><h1 class="ptitle" data-k="car.h">Join the studio.</h1><p class="big2" data-k="car.big">We are a small studio in New Delhi working across architecture, interiors and brand identity. We look for people who care about a door handle as much as a logo.</p></header>
+      <header class="phero cell"><h1 class="ptitle" data-k="car.h">Join the studio.</h1><p class="big2" data-k="car.big">We are a boutique studio in New Delhi designing restaurants, cafés, stores and studios, from the brand to the build. We look for people who care about a door handle as much as a logo.</p></header>
     </div>
     <section class="band g12" aria-labelledby="h-why">
       <div class="hd cell"><h2 id="h-why" data-k="car.why">Working here</h2></div>
       <ul class="values">
-        <li><h3 data-k="why.0.h">Every stage</h3><p data-k="why.0.p">See a project from its name and identity through drawings, site and launch, not just one slice of it.</p></li>
+        <li><h3 data-k="why.0.h">Every stage</h3><p data-k="why.0.p">See a project from its brief through drawings, site and opening day, not just one slice of it.</p></li>
         <li><h3 data-k="why.1.h">Site, not just screen</h3><p data-k="why.1.p">Site visits, stone yards and workshops are part of the job from the first month.</p></li>
         <li><h3 data-k="why.2.h">A small team</h3><p data-k="why.2.p">Real responsibility early, direct feedback and work that gets built.</p></li>
       </ul>
@@ -729,9 +815,9 @@ four disciplines.</h2></div>
       <div class="hd cell"><h2 id="h-roles">Open roles</h2></div>
       <div class="roles">
         <details class="role"><summary><span class="rt" data-k="role.0.t">Junior Architect</span><span class="rm cap" data-k="role.0.m">Full time / New Delhi</span><span class="px" aria-hidden="true">+</span></summary>
-          <div class="rb"><div><p data-k="role.0.p">Two to four years of experience. Working drawings, approvals and site coordination for homes and fit-outs.</p><a class="btn solid cap" href="mailto:hello@studiokwatra.com?subject=Portfolio%3A%20Junior%20Architect">Send your portfolio</a></div></div></details>
+          <div class="rb"><div><p data-k="role.0.p">Two to four years of experience. Working drawings, licence drawings and site coordination for restaurant and retail fit-outs.</p><a class="btn solid cap" href="mailto:hello@studiokwatra.com?subject=Portfolio%3A%20Junior%20Architect">Send your portfolio</a></div></div></details>
         <details class="role"><summary><span class="rt" data-k="role.1.t">Interior Designer</span><span class="rm cap" data-k="role.1.m">Full time / New Delhi</span><span class="px" aria-hidden="true">+</span></summary>
-          <div class="rb"><div><p data-k="role.1.p">Concepts, material boards and detailed interior drawings for residences and brand spaces.</p><a class="btn solid cap" href="mailto:hello@studiokwatra.com?subject=Portfolio%3A%20Interior%20Designer">Send your portfolio</a></div></div></details>
+          <div class="rb"><div><p data-k="role.1.p">Concepts, material boards and detailed interior drawings for restaurants, stores and studios.</p><a class="btn solid cap" href="mailto:hello@studiokwatra.com?subject=Portfolio%3A%20Interior%20Designer">Send your portfolio</a></div></div></details>
         <details class="role"><summary><span class="rt" data-k="role.2.t">Brand Designer</span><span class="rm cap" data-k="role.2.m">Full time / New Delhi</span><span class="px" aria-hidden="true">+</span></summary>
           <div class="rb"><div><p data-k="role.2.p">Identity systems, signage and print that work in a building as well as on a screen.</p><a class="btn solid cap" href="mailto:hello@studiokwatra.com?subject=Portfolio%3A%20Brand%20Designer">Send your portfolio</a></div></div></details>
         <details class="role"><summary><span class="rt" data-k="role.3.t">Design Intern</span><span class="rm cap" data-k="role.3.m">Six months / New Delhi</span><span class="px" aria-hidden="true">+</span></summary>
@@ -746,23 +832,18 @@ four disciplines.</h2></div>
   <div data-page="contact" hidden>
     <div class="g12"><div class="contact cell">
       <h1 class="ptitle" data-k="con.h">Start a project.</h1>
-      <p class="lead" data-k="con.lead">Tell us a little. The studio replies within a day.</p>
+      <p class="lead" data-k="con.lead">Tell us what you're opening. The studio replies within a day.</p>
       <div class="form-card glass">
-        <div class="seg" id="kind" data-on="1" role="group" aria-label="What are you planning?">
-          <span class="thumb" aria-hidden="true"></span>
-          <button type="button" data-k2="home" aria-pressed="true">A home</button>
-          <button type="button" data-k2="brand" aria-pressed="false">A brand</button>
-        </div>
         <form id="form">
-          <label>Your name<input name="name" autocomplete="name" required></label>
-          <label>Phone or WhatsApp<input name="phone" type="tel" autocomplete="tel" required></label>
-          <label class="h">Where is the home?<input name="where"></label>
-          <label class="h">Carpet area, sq ft<input name="area" inputmode="numeric"></label>
-          <label class="h">Possession<select name="poss"><option>I already have it</option><option>Within 3 months</option><option>3 to 6 months</option><option>Later than that</option></select></label>
-          <label class="h">How far should we go?<select name="way"><option>Design</option><option>Design and site</option><option>Turnkey</option><option>Not sure yet</option></select></label>
-          <label class="b" hidden>What are you opening?<input name="what"></label>
-          <label class="b" hidden>Where, and when?<input name="when"></label>
-          <label class="b full" hidden>What do you need?<select name="need"><option>Identity, space and website</option><option>Identity and space</option><option>Identity only</option><option>Space only</option></select></label>
+          <fieldset class="venue full"><legend class="cap">What are you opening?</legend><div class="chips"><label class="chip" data-hl2="dawn"><input type="radio" name="venue" value="Restaurant or café"><span>Restaurant or café</span></label><label class="chip" data-hl2="dusk"><input type="radio" name="venue" value="Bar"><span>Bar</span></label><label class="chip" data-hl2="day"><input type="radio" name="venue" value="Store or boutique"><span>Store or boutique</span></label><label class="chip" data-hl2="dawn"><input type="radio" name="venue" value="Salon, clinic or studio"><span>Salon, clinic or studio</span></label><label class="chip" data-hl2="day"><input type="radio" name="venue" value="Something else"><span>Something else</span></label></div></fieldset>
+          <label class="f">Your name<input name="name" autocomplete="name" required></label>
+          <label class="f">Phone or WhatsApp<input name="phone" type="tel" autocomplete="tel" required></label>
+          <label class="f">Brand name, if you have one<input name="brand" autocomplete="organization"></label>
+          <label class="f">Where is it? Area, market or mall<input name="where"></label>
+          <label class="f">Area, sq ft<input name="area" inputmode="numeric"></label>
+          <label class="f">Lease<select name="lease"><option value="">Choose</option><option>Signed</option><option>Not yet</option><option>Still looking for a space</option></select></label>
+          <label class="f">Opening<select name="open"><option value="">Choose</option><option>Within 3 months</option><option>3 to 6 months</option><option>Later</option><option>Not sure yet</option></select></label>
+          <label class="f">What do you need?<select name="need"><option value="">Choose</option><option>Brand and space</option><option>Space only</option><option>Turnkey</option><option>Not sure yet</option></select></label>
           <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
           <div class="full"><button class="btn solid cap" type="submit">Send enquiry</button></div>
           <p id="fnote" role="status" aria-live="polite" hidden></p>
@@ -776,7 +857,7 @@ four disciplines.</h2></div>
   <section class="talk" aria-label="Contact and links">
     <div class="tcols" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="g12 talk-in">
-      <div class="t1 cell"><p class="tq" data-k="talk.q">Talk to us about your project.</p><a class="tlink" href="#contact">Start a project</a></div>
+      <div class="t1 cell"><p class="tq" data-k="talk.q">Talk to us about what you're opening.</p><a class="tlink" href="#contact">Start a project</a></div>
       <nav class="t2 cell" aria-label="Footer"><a href="#home">Home</a><a href="#work">Work</a><a href="#purpose">Purpose</a><a href="#careers">Careers</a><a href="#contact">Enquire</a></nav>
       <ul class="t3 cell" id="contactList"></ul>
       <div class="t4 cell"><button type="button" id="toTop">Back to top</button><span id="socialLine">Instagram</span></div>
@@ -785,11 +866,11 @@ four disciplines.</h2></div>
   <footer>
     <div class="fcols" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="foot-mark"><svg class="mk foot" viewBox="0 -1520.0 18507 1550" aria-hidden="true"><g class="u-s"><use href="#pS"/></g><g class="u-o"><circle class="o o-day" cx="8725.0" cy="-745.0" r="775.0" fill="url(#g-live)"/></g><g class="u-k"><g transform="translate(10007,0)"><use href="#pK"/></g></g></svg></div>
-    <p class="fine"><span data-k="fine.c">© 2026 Studio Kwatra</span><span data-k="fine.note"></span><span><b id="clock">--:--</b>In New Delhi</span></p>
+    <p class="fine"><span data-k="fine.c">© 2026 Studio Kwatra</span><span data-k="fine.note">Registered with the Council of Architecture</span><span><b id="clock">--:--</b>In New Delhi</span></p>
   </footer>
 </div>
 
-<script type="application/json" id="sk-content">{"v":1,"text":{"p:dunk-lab:cap0":"The line: fill, load, sauce, shake","p:dunk-lab:cap1":"Weighed at the till, paid by the gram","p:dunk-lab:cap2":"Built by the guest, named on the lid","p:dunk-lab:cap3":"Upstairs seating","p:dunk-lab:cap4":"Uniform: shirt, apron and cap","p:dunk-lab:cap5":"Takeaway carrier","p:dunk-lab:cap6":"Takeaway bag","p:dunk-lab:cap7":"Instagram","p:dunk-lab:cap8":"Pin and woven label","p:dunk-lab:cap9":"Street posters","p:dunk-lab:cap10":"Queso Line tee and tote","p:dunk-lab:cap11":"Shutter, after hours","p:dunk-lab:intro":"Dunk Lab is a loaded fries bar for New Delhi: guests build their own tub along a self-serve line, then pay by the gram. We designed it as one piece, from the name, mascot and single red to the shopfront, the line, the packaging and the uniforms, so the brand on the bag is the brand behind the counter.","p:dunk-lab:c0":"Name, mascot, one red and the voice","p:dunk-lab:c1":"Shopfront, self-serve line, seating and signage","p:dunk-lab:c2":"Store flow: fill, load, sauce, shake, weigh, pay","p:dunk-lab:c3":"Packaging, uniforms and merchandise","p:dunk-lab:c4":"Receipts, posters, Instagram and the shutter"},"img":{"hero:main":"images/home/evening-interior.webp","home:res":"images/home/day-interior.webp","home:brand":"images/home/dunk-lab-night.webp","p:dunk-lab:cover":"images/dunk-lab/01-facade.webp","p:dunk-lab:hero":"images/dunk-lab/01-facade.webp","p:dunk-lab:g0":"images/dunk-lab/02-the-line.webp","p:dunk-lab:g1":"images/dunk-lab/03-receipt.webp","p:dunk-lab:g2":"images/dunk-lab/04-built-by.webp","p:dunk-lab:g3":"images/dunk-lab/05-upstairs.webp","p:dunk-lab:g4":"images/dunk-lab/06-uniform.webp","p:dunk-lab:g5":"images/dunk-lab/07-carrier.webp","p:dunk-lab:g6":"images/dunk-lab/08-bag.webp","p:dunk-lab:g7":"images/dunk-lab/09-instagram.webp","p:dunk-lab:g8":"images/dunk-lab/10-pin-and-label.webp","p:dunk-lab:g9":"images/dunk-lab/11-posters.webp","p:dunk-lab:g10":"images/dunk-lab/12-queso-line.webp","p:dunk-lab:g11":"images/dunk-lab/13-shutter.webp"},"contact":{"addr":"Studio Kwatra\nNew Delhi, India","phone":"+91 9220559585","email":"hello@studiokwatra.com","insta":"@studiokwatra"},"mq":[["Cafés","Homes","Jewellers","Gyms"],["Clinics","Villas","Salons","Bakeries"],["Apartments","Stores","Studios","Bars"],["Builder floors","Boutiques","Kitchens","Hotels"]],"projects":[{"id":"dunk-lab","t":"Dunk Lab","side":"brand","type":"Loaded fries bar","loc":"New Delhi","year":"2026","st":"In progress","feat":true},{"id":"p1","t":"Residence 01","side":"res","type":"House","loc":"","year":"","st":"Complete","feat":true},{"id":"p4","t":"Brand & Space 02","side":"brand","type":"QSR","loc":"","year":"","st":"Complete","feat":true},{"id":"p3","t":"Residence 02","side":"res","type":"Apartment interior","loc":"","year":"","st":"Complete","feat":true},{"id":"p5","t":"Residence 03","side":"res","type":"House","loc":"","year":"","st":"In progress","feat":false},{"id":"p6","t":"Brand & Space 03","side":"brand","type":"Jeweller","loc":"","year":"","st":"In progress","feat":false},{"id":"p7","t":"Residence 04","side":"res","type":"Farmhouse","loc":"","year":"","st":"Complete","feat":false},{"id":"p8","t":"Brand & Space 04","side":"brand","type":"Gym","loc":"","year":"","st":"Complete","feat":false}]}</script>
+<script type="application/json" id="sk-content">{"v":1,"text":{"p:dunk-lab:cap0":"The line: fill, load, sauce, shake","p:dunk-lab:cap1":"Weighed at the till, paid by the gram","p:dunk-lab:cap2":"Built by the guest, named on the lid","p:dunk-lab:cap3":"Upstairs seating","p:dunk-lab:cap4":"Uniform: shirt, apron and cap","p:dunk-lab:cap5":"Takeaway carrier","p:dunk-lab:cap6":"Takeaway bag","p:dunk-lab:cap7":"Instagram","p:dunk-lab:cap8":"Pin and woven label","p:dunk-lab:cap9":"Street posters","p:dunk-lab:cap10":"Queso Line tee and tote","p:dunk-lab:cap11":"Shutter, after hours","p:dunk-lab:intro":"Dunk Lab is a loaded fries bar for New Delhi: guests build their own tub along a self-serve line, then pay by the gram. We designed it as one piece, from the name, mascot and single red to the shopfront, the line, the packaging and the uniforms, so the brand on the bag is the brand behind the counter.","p:dunk-lab:c0":"A loaded fries bar where guests build their own tub and pay by the gram","p:dunk-lab:c1":"Name, mascot, one red and the voice","p:dunk-lab:c2":"Shopfront, self-serve line, seating and signage","p:dunk-lab:c3":"Store flow, packaging, uniforms and merchandise","p:dunk-lab:c4":"Receipts, posters, Instagram and the shutter"},"img":{"hero:main":"images/dunk-lab/05-upstairs.webp","p:dunk-lab:cover":"images/dunk-lab/01-facade.webp","p:dunk-lab:hero":"images/dunk-lab/01-facade.webp","p:dunk-lab:g0":"images/dunk-lab/02-the-line.webp","p:dunk-lab:g1":"images/dunk-lab/03-receipt.webp","p:dunk-lab:g2":"images/dunk-lab/04-built-by.webp","p:dunk-lab:g3":"images/dunk-lab/05-upstairs.webp","p:dunk-lab:g4":"images/dunk-lab/06-uniform.webp","p:dunk-lab:g5":"images/dunk-lab/07-carrier.webp","p:dunk-lab:g6":"images/dunk-lab/08-bag.webp","p:dunk-lab:g7":"images/dunk-lab/09-instagram.webp","p:dunk-lab:g8":"images/dunk-lab/10-pin-and-label.webp","p:dunk-lab:g9":"images/dunk-lab/11-posters.webp","p:dunk-lab:g10":"images/dunk-lab/12-queso-line.webp","p:dunk-lab:g11":"images/dunk-lab/13-shutter.webp"},"contact":{"addr":"Studio Kwatra\nNew Delhi, India","phone":"+91 9220559585","email":"hello@studiokwatra.com","insta":"@studiokwatra"},"mq":[["Cafés","Restaurants","Bars","Bakeries"],["Jewellers","Boutiques","Concept stores","Salons"],["Pilates studios","Gyms","Clinics","Spas"],["Coffee bars","QSRs","Showrooms","Pop-ups"]],"projects":[{"id":"dunk-lab","t":"Dunk Lab","cat":"QSR","type":"Loaded fries bar","loc":"New Delhi","year":"2026","st":"In progress","feat":true},{"id":"pilates-studio","t":"Pilates studio","cat":"Fitness","type":"Boutique studio","loc":"","year":"","st":"In progress","feat":false,"mood":"dawn"},{"id":"cafe","t":"Café","cat":"Café","type":"About 1,000 sq ft","loc":"","year":"","st":"In progress","feat":false,"mood":"day"},{"id":"store-or-salon","t":"Jewellery store or salon","cat":"Retail","type":"Store or salon","loc":"","year":"","st":"In progress","feat":false,"mood":"dusk"},{"id":"bar","t":"Bar","cat":"Bar","type":"Moody and dark","loc":"","year":"","st":"In progress","feat":false,"mood":"night"}]}</script>
 <script>
 {
 /* the page as it was served, before anything below changes it: the fallback source for publishing edits */
@@ -804,12 +885,10 @@ CONTENT.contact=Object.assign({addr:'Studio Kwatra\nNew Delhi, India',phone:'',e
 if(!Array.isArray(CONTENT.mq))CONTENT.mq=[['Homes'],['Cafés'],['Stores'],['Studios']];
 if(!Array.isArray(CONTENT.projects))CONTENT.projects=[];
 const P=CONTENT.projects;
-const SIDE={res:'Residences',brand:'Brand & Space'};
-const STAGE_N=['Brand','Space','Planning','Build','Live'];
-const STAGE_DO=['Name, identity, signage and the house plaque.','Concept, layout, interiors and materials.','Working drawings, approvals and specifications.','Contractors, site visits and detailing.','Handover, website and launch.'];
-const CHAIN={res:['House name, plaque and stationery','Layout, interiors, furniture and materials','Working drawings, approvals and specifications','Contractor selection, site visits and detailing','Handover pack and care guide'],
-  brand:['Name, logo and identity system','Concept, interiors, signage and lighting','Drawings, services coordination and approvals','Fit-out supervision and snagging','Website, menus and launch']};
-const FIRMS=[['Brand agency',1,1],['Interior designer',2,1],['Architect',3,2],['Web agency',5,1]];
+const STAGE_N=['Brief','Brand','Space','Build','Open'];
+const STAGE_DO=['The business, the guest and the feeling they should leave with.','Name, identity, signage, menus and packaging.','Concept, layout, interiors, materials and lighting.','Working and licence drawings, contractors and site supervision.','Snagging, handover, accounts closed and opening day.'];
+const CHAIN=['The business, the guest and the feeling','Name, identity, signage and menus','Concept, layout, interiors and lighting','Drawings, contractors and site','Snagging, handover and opening day'];
+const FIRMS=[['Brand agency',1,2],['Interior designer',3,1],['Architect',4,1],['Contractor',5,1]];
 const GAL=['Plan','Material board','Identity','Detail','Render'];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t;
@@ -829,7 +908,15 @@ function applyImg(root=document){$$('[data-img]',root).forEach(ph=>{const u=safe
 function hydrate(root=document){applyText(root);applyImg(root);if(editing)decorate(root)}
 
 /* pieces built from content */
-const tile=(p,i)=>`<a class="tile a${i%6} s-${p.side==='brand'?'brand':'res'}" data-hl="${p.side==='brand'?'dusk':'dawn'}" href="#${esc(p.id)}" style="${row(i)}"><div class="fr"><div class="ph" data-img="p:${esc(p.id)}:cover" data-alt="${esc(p.t)}"><span>Your render: ${esc(p.type)}</span></div>${C4}</div><div class="tcap"><span>${SIDE[p.side]||''} / ${esc(p.type)}</span><b>[ ${esc(p.t)} ]</b></div></a>`;
+/* a project is finished once it has a cover picture; until then it's a concept still in the studio, shown but not linked */
+const ready=p=>!!safeUrl(CONTENT.img[`p:${p.id}:cover`]);
+const label=p=>[p.cat,p.type].filter(Boolean).join(' / ');
+const SOON='In the studio now';
+/* each concept's light hints at its brief: a calm studio at dawn, a café by day, a loud store at dusk, a bar at night */
+const MOOD={dawn:['#FAB487','#F29373'],day:['#FE857B','#E7709C'],dusk:['#E8609A','#A64FD6'],night:['#A64FD6','#5A3BB5']};
+const mood=p=>{const m=MOOD[p.mood];return m?`;--g1:${m[0]};--g2:${m[1]}`:''};
+const tile=(p,i)=>{const live=ready(p)||editing,tag=live?'a':'div',at=live?` href="#${esc(p.id)}" data-hl="dusk"`:'';
+  return `<${tag} class="tile a${i%6}${live?'':' soon'}"${at} style="${row(i)}${live?'':mood(p)}"><div class="fr"><div class="ph" data-img="p:${esc(p.id)}:cover" data-alt="${esc(p.t)}"><span>${live?'Cover picture':'<i class="dot"></i>'+SOON}</span></div>${live?C4:''}</div><div class="tcap"><span>${esc(label(p))}</span><b>[ ${esc(p.t)} ]</b></div></${tag}>`};
 function cmpHTML(opt){
   const us=opt.usual?`<div class="cmp-us"><p class="cmp-lab cap" data-k="cmp.us">Usually: four firms, three handoffs</p><div class="cmp-bars">${FIRMS.map((f,k)=>`<span class="bar" style="grid-column:${f[1]}/span ${f[2]}"><i style="transition-delay:${k*.15}s"></i><em data-k="cmp.f${k}" style="transition-delay:${.3+k*.15}s">${f[0]}</em>${k<3?`<span class="ho" style="transition-delay:${.7+k*.15}s">Handoff</span>`:''}</span>`).join('')}</div></div>`:'';
   const we=`<div class="cmp-we">${opt.usual?'<p class="cmp-lab cap" data-k="cmp.we">Studio Kwatra: one studio, no handoffs</p>':''}<div class="cmp-beam"><i></i><span class="cmp-orb"></span></div></div>`;
@@ -837,7 +924,11 @@ function cmpHTML(opt){
   return us+we+`<ol class="cmp-do">${dos}</ol>`;
 }
 function renderCmps(){$$('[data-cmp="std"]').forEach(el=>{el.innerHTML=cmpHTML({usual:true,key:'stage.',lines:STAGE_DO});hydrate(el)})}
-function renderHomeGrid(){const f=P.filter(p=>p.feat),list=(f.length?f:P).slice(0,4);$('#homeGrid').innerHTML=list.map(tile).join('');$('#allCount').textContent=P.length;hydrate($('#homeGrid'))}
+function renderHomeGrid(){
+  const live=P.filter(ready),soon=P.filter(p=>!ready(p)),f=live.filter(p=>p.feat),show=(f.length?f:live).slice(0,4),solo=show.length===1;
+  let h=solo?tile(show[0],0).replace('class="tile a0','class="tile solo'):show.map(tile).join('');
+  if(soon.length)h+=`<div class="soonlist${solo?' side':''}"${solo?' style="grid-row:1"':''}><p class="cap"><i class="dot"></i>${SOON}</p><ul>${soon.map(p=>`<li style="${mood(p).slice(1)}"><b>${esc(p.t)}</b><span>${esc(label(p))}</span></li>`).join('')}</ul></div>`;
+  $('#homeGrid').innerHTML=h;$('#allCount').textContent=P.length;hydrate($('#homeGrid'))}
 const rows=$$('.mq-row');
 function renderMq(){rows.forEach((r,k)=>{const words=(CONTENT.mq[k]||[]).filter(Boolean);const one=words.map(w=>`<span>${esc(w)}</span><i></i>`).join('');r.innerHTML=one+one+one+one})}
 function renderContact(){
@@ -854,37 +945,30 @@ const stmt=$('#stmt');let sw=[];
 function splitStmt(){if(editing){sw=[];return}const v=(CONTENT.text.stmt||stmt.textContent).trim();stmt.innerHTML=v.split(/\s+/).map(w=>`<span>${esc(w)}</span>`).join(' ');sw=$$('span',stmt)}
 
 /* work */
-let filter='all';
-function renderWork(){
-  const list=P.filter(p=>filter==='all'||p.side===filter);
-  $('#workGrid').innerHTML=list.map(tile).join('');$('#count').textContent=list.length;
-  $$('.filters button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===filter)));
-  hydrate($('#workGrid'));
-}
-const F2H={all:'work',res:'residences',brand:'brand-space'};
-$$('.filters button').forEach(b=>b.addEventListener('click',()=>{location.hash=F2H[b.dataset.f]}));
+function renderWork(){$('#workGrid').innerHTML=P.map(tile).join('');$('#count').textContent=P.length;hydrate($('#workGrid'))}
 
 /* project */
 function renderProject(p){
-  const i=P.indexOf(p),n=P[(i+1)%P.length],id=esc(p.id),side=p.side==='brand'?'brand':'res';
+  const R=P.filter(x=>ready(x)||editing),i=R.indexOf(p),n=R.length>1?R[(i+1)%R.length]:null,id=esc(p.id),soon=P.find(x=>!ready(x));
   const pre=`p:${p.id}:g`,have=Object.keys(CONTENT.img).filter(k=>k.startsWith(pre)&&safeUrl(CONTENT.img[k])).map(k=>parseInt(k.slice(pre.length),10)).filter(x=>x>=0),
     gn=have.length?Math.max(...have)+1+(editing?1:0):GAL.length;
   const gal=Array.from({length:gn},(_,k)=>{const g=GAL[k]||'Image',cap=CONTENT.text[`p:${p.id}:cap${k}`];return `<figure class="tile a${k%6}" style="${row(k)}"><div class="fr"><div class="ph" data-img="p:${id}:g${k}" data-alt="${esc(p.t+(cap?': '+cap:''))}"><span>${g}</span></div></div><figcaption data-k="p:${id}:cap${k}">${g}</figcaption></figure>`}).join('');
   const md=(lab,v,ph)=>`<div><dt>${lab}</dt><dd class="${v?'':'empty'}">${esc(v||ph)}</dd></div>`;
   $('#proj').innerHTML=`<a class="back" href="#work">All work</a>
-  <header class="phead"><p class="cap" style="color:var(--ink2)">${SIDE[side]} / ${esc(p.type)}</p><h1 class="ptitle">[ ${esc(p.t)} ]</h1>
-  <dl class="meta">${md('Side',SIDE[side])}${md('Type',p.type,'Add type')}${md('Location',p.loc,'Add city')}${md('Year',p.year,'Add year')}</dl></header>
+  <header class="phead"><p class="cap" style="color:var(--ink2)">${esc(label(p))}</p><h1 class="ptitle">[ ${esc(p.t)} ]</h1>
+  <dl class="meta">${md('Type',p.type,'Add type')}${md('Location',p.loc,'Add city')}${md('Year',p.year,'Add year')}</dl></header>
   <div class="fr big"><div class="ph" data-img="p:${id}:hero" data-alt="${esc(p.t)}"><span>Hero render</span></div>${C4}</div>
   <div class="pintro"><p class="lead" data-k="p:${id}:intro">Add two or three sentences here: the brief, the site, and what changed for the client.</p></div>
-  <section class="chain"><h2>The chain, logo to last drawing</h2><div class="cmp">${cmpHTML({usual:false,key:`p:${id}:c`,lines:CHAIN[side]})}</div></section>
+  <section class="chain"><h2>Brief to opening day</h2><div class="cmp">${cmpHTML({usual:false,key:`p:${id}:c`,lines:CHAIN})}</div></section>
   <section class="gal grid" aria-label="Gallery">${gal}</section>
-  ${n&&n!==p?`<a class="next" href="#${esc(n.id)}"><span class="cap" style="color:var(--ink2)">Next project</span><b>[ ${esc(n.t)} ]</b></a>`:''}`;
+  ${n&&n!==p?`<a class="next" href="#${esc(n.id)}"><span class="cap" style="color:var(--ink2)">Next project</span><b>[ ${esc(n.t)} ]</b></a>`:soon?`<a class="next" href="#work"><span class="cap" style="color:var(--ink2);display:flex;align-items:center;gap:10px"><i class="dot"></i>${SOON}</span><b>[ ${esc(soon.t)} ]</b></a>`:''}`;
   hydrate($('#proj'));
 }
 
 /* approach diagrams draw once when seen */
 const cmpIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');cmpIO.unobserve(e.target)}}),{threshold:.25});
-const watchCmps=()=>$$('.cmp:not(.in)').forEach(el=>{if(el.offsetParent)cmpIO.observe(el)});
+const wayIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');wayIO.unobserve(e.target)}}),{threshold:.6,rootMargin:'0px 0px -8% 0px'});
+const watchCmps=()=>{$$('.cmp:not(.in)').forEach(el=>{if(el.offsetParent)cmpIO.observe(el)});$$('.wrow:not(.wcols):not(.in)').forEach(el=>{if(el.offsetParent)wayIO.observe(el)})};
 const homeSecs=$$('div[data-page=home] > section');
 const sheetNames=[...new Set(homeSecs.map(s=>s.dataset.sheet))];
 function setSheet(n,total,name){$('#sheetN').textContent=String(n).padStart(2,'0')+' / '+String(total).padStart(2,'0');$('#sheetT').textContent=name}
@@ -979,6 +1063,17 @@ function dgFrame(){
   dgArrow.style.setProperty('--d',1-clamp((dp-.85)/.05));
 }
 
+/* purpose: the rings draw out from the light, and the light spreads as you read */
+const giveFig=$('#giveFig'),giveSec=$('#purpose-give'),gRings=[$('#giveFig .gdraw'),...$$('#giveFig mask .gmask')],gLbls=$$('#giveFig .glbl'),gGlow=$('#gGlow');
+function giveFrame(){
+  const r=giveFig.getBoundingClientRect();if(r.bottom<-80||r.top>innerHeight+80)return;
+  const dp=reduce?1:clamp((innerHeight*.9-r.top)/(r.height*.95));
+  gRings.forEach((m,j)=>m.style.setProperty('--d',(1-eout(clamp((dp-j*.16)/.42))).toFixed(4)));
+  gLbls.forEach((l,j)=>{l.style.opacity=clamp((dp-.22-j*.16)/.16).toFixed(3)});
+  gGlow.setAttribute('r',(70+eio(clamp((dp-.1)/.9))*230).toFixed(1));
+  giveSec.classList.toggle('lit',dp>.75&&!reduce);
+}
+
 /* scroll-linked moments */
 const fin=$('#finale'),finIn=$('.fin-in'),finOrb=$('#finOrb'),finH=$('#finH');
 let lastSheet='';
@@ -986,6 +1081,7 @@ function frame(){
   footFrame();
   const pg=document.body.dataset.page;
   if(pg==='work'||pg==='project')workFrame(pg==='work');
+  if(pg==='purpose')giveFrame();
   if(pg!=='home')return;
   heroFrame();stmtFrame();
   const mid=innerHeight/2;
@@ -1024,17 +1120,17 @@ menuBtn.addEventListener('click',()=>setMenu(menu.hidden));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 
 /* router */
-const H2F={work:'all',residences:'res','brand-space':'brand','in-progress':'all'};
+const WORK_H=['work','residences','brand-space','in-progress'];
 function route(){
   const h=decodeURIComponent(location.hash.slice(1))||'home';let page='home',light='day',sheet='Studio',anchor=null;
   const proj=P.find(x=>x.id===h);
-  if(h in H2F){page='work';filter=H2F[h];renderWork();light=filter==='res'?'dawn':filter==='brand'?'dusk':'day';sheet=filter==='all'?'Work':SIDE[filter]}
-  else if(proj){page='project';renderProject(proj);light=proj.side==='brand'?'dusk':'dawn';sheet=proj.t}
+  if(WORK_H.includes(h)||(proj&&!ready(proj)&&!editing)){page='work';renderWork();sheet='Work'}
+  else if(proj){page='project';renderProject(proj);light='dusk';sheet=proj.t}
   else if(h==='contact'){page='contact';sheet='Enquire'}
   else if(h==='purpose'||h.startsWith('purpose-')){page='purpose';sheet='Purpose';if(h!=='purpose')anchor=document.getElementById(h)}
   else if(h==='careers'){page='careers';sheet='Careers'}
   $$('[data-page]').forEach(s=>{if(s!==document.body)s.hidden=s.dataset.page!==page});
-  if(page==='contact')light=kind.dataset.on==='2'?'dusk':'dawn';
+  if(page==='contact'){const v=form.querySelector('input[name=venue]:checked');light=v?v.closest('.chip').dataset.hl2:'day'}
   document.body.dataset.page=page;pageLight=light;setLight(light);
   document.body.classList.toggle('via-fly',page==='home'&&!reduce);
   lastSheet='';
@@ -1048,27 +1144,27 @@ function route(){
 addEventListener('hashchange',route);
 
 /* enquiry */
-const kind=$('#kind');
-function pick(k){const home=k==='home';kind.dataset.on=home?1:2;pageLight=home?'dawn':'dusk';setLight(pageLight);$$('#kind button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k2===k)));$$('#form .h').forEach(l=>l.hidden=!home);$$('#form .b').forEach(l=>l.hidden=home)}
-$$('#kind button').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.k2)));
 const form=$('#form'),fnote=$('#fnote'),fbtn=form.querySelector('button[type=submit]');
+const venue=()=>{const v=form.querySelector('input[name=venue]:checked');return v?v.value:''};
+form.addEventListener('change',e=>{if(e.target.name==='venue'){pageLight=e.target.closest('.chip').dataset.hl2||'day';setLight(pageLight)}});
+form.addEventListener('reset',()=>{pageLight='day';setLight('day')});
 /* Where enquiries go: Web3Forms access keys (web3forms.com). One email per key: hello@studiokwatra.com, then Mohan's Gmail copy. Paste keys exactly as emailed, dashes included. */
 const FORM_KEYS=['91084826-bb7d-4e04-b861-287a278c30df','9e822f60-37ad-487c-b170-a172a8b3b39b'];
 const FORM_WAIT=9000;
 const formTo=()=>(CONTENT.contact&&CONTENT.contact.email)||'hello@studiokwatra.com';
 function formData(){
-  const o={'Planning':kind.dataset.on==='2'?'A brand':'A home'};
-  $$('#form label').forEach(l=>{if(l.hidden||l.classList.contains('hp'))return;const f=l.querySelector('input,select');if(!f||!f.value.trim())return;o[l.firstChild.textContent.trim()]=f.value.trim()});
+  const o={};if(venue())o['What are you opening?']=venue();
+  $$('#form .f').forEach(l=>{if(l.hidden)return;const f=l.querySelector('input,select');if(!f||!f.value.trim())return;o[l.firstChild.textContent.trim()]=f.value.trim()});
   return o}
 async function postJSON(url,data,signal){
   const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data),signal});
   const j=await r.json().catch(()=>({}));return r.ok&&String(j.success)==='true'}
 async function sendEnquiry(d,signal){
-  const subject=`New enquiry: ${d.Planning.toLowerCase()}, ${d['Your name']||''}`;
+  const subject=`New enquiry: ${(d['What are you opening?']||'a new project').toLowerCase()}, ${d['Your name']||''}`;
   const res=await Promise.allSettled(FORM_KEYS.map(k=>postJSON('https://api.web3forms.com/submit',Object.assign({access_key:k,subject,from_name:'Studio Kwatra website'},d),signal)));
   return res.some(x=>x.status==='fulfilled'&&x.value)}
 function fsay(html){fnote.innerHTML=html;fnote.hidden=false}
-function lockForm(on){[...form.elements,...$$('#kind button')].forEach(c=>c.disabled=on);form.toggleAttribute('aria-busy',on)}
+function lockForm(on){[...form.elements].forEach(c=>c.disabled=on);form.toggleAttribute('aria-busy',on)}
 form.addEventListener('submit',async e=>{
   e.preventDefault();if(form.dataset.busy||!form.reportValidity())return;
   const d=formData(),first=String(d['Your name']||'').split(/\s+/)[0],thanks=`Thank you${first?', '+esc(first):''}. We have your enquiry and will be in touch within a day.`;
@@ -1081,7 +1177,7 @@ form.addEventListener('submit',async e=>{
   const c=CONTENT.contact||{},digits=String(c.phone||'').replace(/[^\d]/g,''),
     lines=Object.entries(d).map(([k,v])=>k+': '+v).join('\n'),
     wa=digits?`https://wa.me/${digits}?text=${encodeURIComponent('Hello Studio Kwatra, I\u2019d like to start a project.\n\n'+lines)}`:'',
-    mail=`mailto:${formTo()}?subject=${encodeURIComponent('Enquiry: '+d.Planning.toLowerCase())}&body=${encodeURIComponent(lines)}`;
+    mail=`mailto:${formTo()}?subject=${encodeURIComponent('Enquiry: '+(d['What are you opening?']||'a new project').toLowerCase())}&body=${encodeURIComponent(lines)}`;
   fsay(`That didn't go through. ${wa?`<a href="${esc(wa)}" target="_blank" rel="noopener">Send it on WhatsApp</a> or <a href="${esc(mail)}">email it</a> instead; your details are already filled in.`:`<a href="${esc(mail)}">Email it instead</a>; your details are already filled in.`}`);
 });
 
@@ -1197,7 +1293,7 @@ function field(lab,html){return `<label class="fld">${lab}${html}</label>`}
 function buildDrawer(){
   const c=CONTENT.contact;
   drawer.innerHTML=`<div class="dr-top"><h3>Projects &amp; details</h3><button type="button" class="dr-btn" data-d="close">Close</button></div>
-  <p class="hint">Change project details here. Add pictures by clicking them on the page: covers on Work, the hero and gallery on each project page.</p>
+  <p class="hint">Change project details here. Add pictures by clicking them on the page: covers on Work, the hero and gallery on each project page. A project without a cover shows as "In the studio now" and isn't linked.</p>
   <h4>Projects</h4><div id="drList"></div><div class="acts"><button type="button" class="dr-btn solid" data-d="addp">Add project</button></div>
   <h4>Contact</h4>
   ${field('Studio address',`<textarea data-c="addr">${esc(c.addr)}</textarea>`)}
@@ -1209,9 +1305,9 @@ function buildDrawer(){
   buildList();
 }
 function buildList(openId){
-  $('#drList',drawer).innerHTML=P.map((p,i)=>`<details data-pid="${esc(p.id)}"${p.id===openId?' open':''}><summary><span>${esc(p.t)}</span><small>${SIDE[p.side]||''}</small></summary>
+  $('#drList',drawer).innerHTML=P.map((p,i)=>`<details data-pid="${esc(p.id)}"${p.id===openId?' open':''}><summary><span>${esc(p.t)}</span><small>${esc(label(p))}</small></summary>
     ${field('Title',`<input data-f="t" value="${esc(p.t)}">`)}
-    <div class="row">${field('Side',`<select data-f="side"><option value="res"${p.side!=='brand'?' selected':''}>Residences</option><option value="brand"${p.side==='brand'?' selected':''}>Brand &amp; Space</option></select>`)}${field('Type',`<input data-f="type" value="${esc(p.type)}">`)}</div>
+    <div class="row">${field('Category (QSR, Café, Bar…)',`<input data-f="cat" value="${esc(p.cat||'')}">`)}${field('Type',`<input data-f="type" value="${esc(p.type||'')}">`)}</div>
     <div class="row">${field('Location',`<input data-f="loc" value="${esc(p.loc||'')}">`)}${field('Year',`<input data-f="year" value="${esc(p.year||'')}">`)}</div>
     <div class="row">${field('Status (only you see this)',`<select data-f="st"><option${p.st!=='In progress'?' selected':''}>Complete</option><option${p.st==='In progress'?' selected':''}>In progress</option></select>`)}<label class="fld chk"><input type="checkbox" data-f="feat"${p.feat?' checked':''}>Show on home</label></div>
     <div class="acts"><button type="button" class="dr-btn" data-d="open">Open page</button><button type="button" class="dr-btn" data-d="up"${i===0?' disabled':''}>Move up</button><button type="button" class="dr-btn" data-d="down"${i===P.length-1?' disabled':''}>Move down</button><button type="button" class="dr-btn" data-d="del">Delete</button></div>
@@ -1224,14 +1320,14 @@ function drawerInput(e){
   const d=t.closest('[data-pid]');if(!d||!t.dataset.f)return;
   const p=P.find(x=>x.id===d.dataset.pid);if(!p)return;
   p[t.dataset.f]=t.type==='checkbox'?t.checked:t.value;
-  if(t.dataset.f==='t'||t.dataset.f==='side'){const s=d.querySelector('summary');s.children[0].textContent=p.t;s.children[1].textContent=SIDE[p.side]||''}
+  if(['t','cat','type'].includes(t.dataset.f)){const s=d.querySelector('summary');s.children[0].textContent=p.t;s.children[1].textContent=label(p)}
   markDirty();rerenderAll();
 }
 function drawerClick(e){
   const b=e.target.closest('[data-d]');if(!b)return;
   const a=b.dataset.d,d=b.closest('[data-pid]'),i=d?P.findIndex(x=>x.id===d.dataset.pid):-1;
   if(a==='close'){drawer.hidden=true;return}
-  if(a==='addp'){const id='p'+Date.now().toString(36);P.push({id,t:'New project',side:'res',type:'House',loc:'',year:'',st:'Complete',feat:false});buildList(id);markDirty();rerenderAll();location.hash=id;return}
+  if(a==='addp'){const id='p'+Date.now().toString(36);P.push({id,t:'New project',cat:'',type:'',loc:'',year:'',st:'Complete',feat:false});buildList(id);markDirty();rerenderAll();location.hash=id;return}
   if(i<0)return;
   if(a==='open'){location.hash=P[i].id;return}
   if(a==='up'&&i>0){[P[i-1],P[i]]=[P[i],P[i-1]];buildList(P[i-1].id);markDirty();rerenderAll();return}
