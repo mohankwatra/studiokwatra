@@ -51,7 +51,7 @@ Photo slot names:
 | `home:res`, `home:brand` | The two cards in "Two sides, one studio" |
 | `p:p1:cover` … `p:p8:cover` | Each project's cover on Home and Work |
 | `p:p1:hero` | The big photo at the top of a project page |
-| `p:p1:g0` … `p:p1:g4` | The five gallery photos on a project page |
+| `p:p1:g0`, `p:p1:g1`, `p:p1:g2` … | Gallery photos on a project page, in order. Use as many as you like: the page shows every one and keeps each photo's own shape, so nothing is cropped. Captions go in `text` as `p:p1:cap0`, `p:p1:cap1` … |
 | `pur:main`, `pur:delhi` | The two photos on the Purpose page |
 
 ## Going live on GitHub Pages

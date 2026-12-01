@@ -320,6 +320,7 @@ figure{margin:0}
 .chain .cmp{padding-inline:0}
 .gal{margin-top:clamp(80px,10vw,160px)}
 .gal figure{display:flex;flex-direction:column;gap:16px;padding-inline:14px}
+.gal .ph.ar{aspect-ratio:var(--ar)}
 .gal figcaption{font-size:11.5px;color:var(--ink2);letter-spacing:.07em;text-transform:uppercase;font-weight:600}
 .next{display:flex;flex-direction:column;gap:12px;margin-top:clamp(80px,10vw,160px);padding:clamp(32px,4vw,56px) 0;border-top:2px solid var(--ink)}
 .next b{font-size:clamp(30px,4.6vw,72px);font-weight:750;line-height:1;text-transform:uppercase;letter-spacing:-.02em;transition:letter-spacing .4s var(--ease)}
@@ -504,7 +505,7 @@ footer .u-o{transform-box:fill-box;transform-origin:center}
   .side:first-of-type,.side:last-of-type{grid-column:1/-1;margin-top:0}.sides{row-gap:64px}
   .dg .head,.dg .intro,.dg-fig,.dg-side{grid-column:1/-1}.dg-side{margin-top:24px}
   .dg-fig{margin-inline:calc(-1*var(--gut));padding-inline:4px}.dg-svg text{font-size:23px}
-  .grid .tile{grid-column:1/-1!important;margin-top:0!important;grid-row:auto!important}.grid .tile .ph{aspect-ratio:4/3!important}
+  .grid .tile{grid-column:1/-1!important;margin-top:0!important;grid-row:auto!important}.grid .tile .ph{aspect-ratio:4/3!important}.gal .tile .ph.ar{aspect-ratio:var(--ar)!important}
   .cmp-bars,.cmp-beam{display:none}
   .cmp-us{margin-bottom:10px}
   .cmp-do{grid-template-columns:minmax(0,1fr);row-gap:34px;padding-left:36px;position:relative;margin-top:24px}
@@ -580,7 +581,7 @@ footer .u-o{transform-box:fill-box;transform-origin:center}
     <section class="hero" id="hero" data-sheet="Studio" aria-label="Studio Kwatra">
       <div class="hero-pin">
         <div class="hero-txt" id="heroTxt"><p class="a cap" data-k="hero.a">Architecture, interiors and brand identity
-New Delhi</p><div class="hero-pic fr" id="heroPic"><div class="ph" data-img="hero:main" data-alt="Daylight in a quiet room"><span>Hero photo: daylight in a quiet room</span></div><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div><p class="hb" data-k="hero.b">The name on the door and the room behind it, designed together.</p></div>
+New Delhi</p><div class="hero-pic fr" id="heroPic"><div class="ph" data-img="hero:main" data-alt="A living room in the evening"><span>Hero photo: daylight in a quiet room</span></div><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div><p class="hb" data-k="hero.b">The name on the door and the room behind it, designed together.</p></div>
         <div class="hero-txtB g12" id="heroTxtB"><p class="a cell cap" data-k="heroB.a">Residences
 Brand &amp; Space</p><p class="hb cell" data-k="heroB.b">Quiet homes and bold brands, from the first sketch to the last screen.</p></div>
         <h1 class="hero-mark" id="heroMark" aria-label="Studio Kwatra"><svg class="words" viewBox="0 -9305 8500 9305" aria-hidden="true"><use href="#pK"/><g id="hWall" transform="translate(1490 -1862) rotate(-90)"><use href="#pS"/></g></svg><svg class="orbl" viewBox="0 -9305 8500 9305" aria-hidden="true"><circle cx="3948" cy="-3948" r="5006" fill="url(#g-glow)" id="hGlow"/><circle id="hOrb" cx="3948" cy="-3948" r="2086" fill="url(#g-live)"/></svg></h1>
@@ -597,11 +598,11 @@ Brand &amp; Space</p><p class="hb cell" data-k="heroB.b">Quiet homes and bold br
     <section class="band g12 sides" data-sheet="Two sides" aria-labelledby="h-sides">
       <div class="hd cell"><h2 id="h-sides" data-k="sides.h">Two sides, one studio</h2></div>
       <a class="side cell s-res" href="#residences" data-hl="dawn">
-        <div class="fr"><div class="ph" data-img="home:res" data-alt="A calm living room"><span>Photo: a calm living room</span></div><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div>
+        <div class="fr"><div class="ph" data-img="home:res" data-alt="A living and dining room in daylight"><span>Photo: a calm living room</span></div><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div>
         <h3>Residences</h3><p data-k="sides.res">Quiet, private homes. Interiors and planning for families who want a house that feels made for them.</p>
       </a>
       <a class="side cell s-brand" href="#brand-space" data-hl="dusk">
-        <div class="fr"><div class="ph" data-img="home:brand" data-alt="A restaurant interior"><span>Photo: a restaurant or store</span></div><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div>
+        <div class="fr"><div class="ph" data-img="home:brand" data-alt="The Dunk Lab shopfront at night"><span>Photo: a restaurant or store</span></div><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div>
         <h3>Brand &amp; Space</h3><p data-k="sides.brand">Restaurants, retail and launches. The logo, the space and the website designed together, so the brand you see is the brand you walk into.</p>
       </a>
     </section>
@@ -772,7 +773,7 @@ four disciplines.</h2></div>
   </footer>
 </div>
 
-<script type="application/json" id="sk-content">{"v":1,"text":{},"img":{},"contact":{"addr":"Studio Kwatra\nNew Delhi, India","phone":"+91 9220559585","email":"hello@studiokwatra.com","insta":"@studiokwatra"},"mq":[["Cafés","Homes","Jewellers","Gyms"],["Clinics","Villas","Salons","Bakeries"],["Apartments","Stores","Studios","Bars"],["Builder floors","Boutiques","Kitchens","Hotels"]],"projects":[{"id":"p1","t":"Residence 01","side":"res","type":"House","loc":"","year":"","st":"Complete","feat":true},{"id":"p2","t":"Brand & Space 01","side":"brand","type":"Restaurant","loc":"","year":"","st":"Complete","feat":true},{"id":"p3","t":"Residence 02","side":"res","type":"Apartment interior","loc":"","year":"","st":"Complete","feat":true},{"id":"p4","t":"Brand & Space 02","side":"brand","type":"QSR","loc":"","year":"","st":"Complete","feat":true},{"id":"p5","t":"Residence 03","side":"res","type":"House","loc":"","year":"","st":"In progress","feat":false},{"id":"p6","t":"Brand & Space 03","side":"brand","type":"Jeweller","loc":"","year":"","st":"In progress","feat":false},{"id":"p7","t":"Residence 04","side":"res","type":"Farmhouse","loc":"","year":"","st":"Complete","feat":false},{"id":"p8","t":"Brand & Space 04","side":"brand","type":"Gym","loc":"","year":"","st":"Complete","feat":false}]}</script>
+<script type="application/json" id="sk-content">{"v":1,"text":{"p:dunk-lab:cap0":"The line: fill, load, sauce, shake","p:dunk-lab:cap1":"Weighed at the till, paid by the gram","p:dunk-lab:cap2":"Built by the guest, named on the lid","p:dunk-lab:cap3":"Upstairs seating","p:dunk-lab:cap4":"Uniform: shirt, apron and cap","p:dunk-lab:cap5":"Takeaway carrier","p:dunk-lab:cap6":"Takeaway bag","p:dunk-lab:cap7":"Instagram","p:dunk-lab:cap8":"Pin and woven label","p:dunk-lab:cap9":"Street posters","p:dunk-lab:cap10":"Queso Line tee and tote","p:dunk-lab:cap11":"Shutter, after hours","p:dunk-lab:intro":"Dunk Lab is a loaded fries bar for New Delhi: guests build their own tub along a self-serve line, then pay by the gram. We designed it as one piece, from the name, mascot and single red to the shopfront, the line, the packaging and the uniforms, so the brand on the bag is the brand behind the counter.","p:dunk-lab:c0":"Name, mascot, one red and the voice","p:dunk-lab:c1":"Shopfront, self-serve line, seating and signage","p:dunk-lab:c2":"Store flow: fill, load, sauce, shake, weigh, pay","p:dunk-lab:c3":"Packaging, uniforms and merchandise","p:dunk-lab:c4":"Receipts, posters, Instagram and the shutter"},"img":{"hero:main":"images/home/evening-interior.webp","home:res":"images/home/day-interior.webp","home:brand":"images/home/dunk-lab-night.webp","p:dunk-lab:cover":"images/dunk-lab/01-facade.webp","p:dunk-lab:hero":"images/dunk-lab/01-facade.webp","p:dunk-lab:g0":"images/dunk-lab/02-the-line.webp","p:dunk-lab:g1":"images/dunk-lab/03-receipt.webp","p:dunk-lab:g2":"images/dunk-lab/04-built-by.webp","p:dunk-lab:g3":"images/dunk-lab/05-upstairs.webp","p:dunk-lab:g4":"images/dunk-lab/06-uniform.webp","p:dunk-lab:g5":"images/dunk-lab/07-carrier.webp","p:dunk-lab:g6":"images/dunk-lab/08-bag.webp","p:dunk-lab:g7":"images/dunk-lab/09-instagram.webp","p:dunk-lab:g8":"images/dunk-lab/10-pin-and-label.webp","p:dunk-lab:g9":"images/dunk-lab/11-posters.webp","p:dunk-lab:g10":"images/dunk-lab/12-queso-line.webp","p:dunk-lab:g11":"images/dunk-lab/13-shutter.webp"},"contact":{"addr":"Studio Kwatra\nNew Delhi, India","phone":"+91 9220559585","email":"hello@studiokwatra.com","insta":"@studiokwatra"},"mq":[["Cafés","Homes","Jewellers","Gyms"],["Clinics","Villas","Salons","Bakeries"],["Apartments","Stores","Studios","Bars"],["Builder floors","Boutiques","Kitchens","Hotels"]],"projects":[{"id":"dunk-lab","t":"Dunk Lab","side":"brand","type":"Loaded fries bar","loc":"New Delhi","year":"2026","st":"In progress","feat":true},{"id":"p1","t":"Residence 01","side":"res","type":"House","loc":"","year":"","st":"Complete","feat":true},{"id":"p4","t":"Brand & Space 02","side":"brand","type":"QSR","loc":"","year":"","st":"Complete","feat":true},{"id":"p3","t":"Residence 02","side":"res","type":"Apartment interior","loc":"","year":"","st":"Complete","feat":true},{"id":"p5","t":"Residence 03","side":"res","type":"House","loc":"","year":"","st":"In progress","feat":false},{"id":"p6","t":"Brand & Space 03","side":"brand","type":"Jeweller","loc":"","year":"","st":"In progress","feat":false},{"id":"p7","t":"Residence 04","side":"res","type":"Farmhouse","loc":"","year":"","st":"Complete","feat":false},{"id":"p8","t":"Brand & Space 04","side":"brand","type":"Gym","loc":"","year":"","st":"Complete","feat":false}]}</script>
 <script>
 {
 /* the page as it was served, before anything below changes it: the fallback source for publishing edits */
@@ -806,8 +807,9 @@ let editing=false;
 /* content: text overrides and pictures */
 function applyText(root=document){$$('[data-k]',root).forEach(el=>{const v=CONTENT.text[el.dataset.k];if(typeof v==='string'&&el!==document.activeElement&&el.textContent!==v)el.textContent=v})}
 function applyImg(root=document){$$('[data-img]',root).forEach(ph=>{const u=safeUrl(CONTENT.img[ph.dataset.img]);let im=ph.querySelector(':scope > img');
-  if(u){if(!im){im=document.createElement('img');im.alt=ph.dataset.alt||'';im.decoding='async';ph.prepend(im)}if(im.getAttribute('src')!==u)im.src=u;ph.classList.add('has-img')}
-  else{if(im)im.remove();ph.classList.remove('has-img')}})}
+  if(u){if(!im){im=document.createElement('img');im.alt=ph.dataset.alt||'';im.decoding='async';if(ph.closest('.gal,.grid'))im.loading='lazy';ph.prepend(im)}if(im.getAttribute('src')!==u)im.src=u;ph.classList.add('has-img');
+    if(ph.closest('.gal')){const fit=()=>{if(im.naturalWidth){ph.style.setProperty('--ar',im.naturalWidth+'/'+im.naturalHeight);ph.classList.add('ar')}};im.complete?fit():im.addEventListener('load',fit,{once:true})}}
+  else{if(im)im.remove();ph.classList.remove('has-img','ar');ph.style.removeProperty('--ar')}})}
 function hydrate(root=document){applyText(root);applyImg(root);if(editing)decorate(root)}
 
 /* pieces built from content */
@@ -849,7 +851,9 @@ $$('.filters button').forEach(b=>b.addEventListener('click',()=>{location.hash=F
 /* project */
 function renderProject(p){
   const i=P.indexOf(p),n=P[(i+1)%P.length],id=esc(p.id),side=p.side==='brand'?'brand':'res';
-  const gal=GAL.map((g,k)=>`<figure class="tile a${k%6}" style="${row(k)}"><div class="fr"><div class="ph" data-img="p:${id}:g${k}" data-alt="${esc(p.t)}"><span>${g}</span></div></div><figcaption data-k="p:${id}:cap${k}">${g}</figcaption></figure>`).join('');
+  const pre=`p:${p.id}:g`,have=Object.keys(CONTENT.img).filter(k=>k.startsWith(pre)&&safeUrl(CONTENT.img[k])).map(k=>parseInt(k.slice(pre.length),10)).filter(x=>x>=0),
+    gn=have.length?Math.max(...have)+1+(editing?1:0):GAL.length;
+  const gal=Array.from({length:gn},(_,k)=>{const g=GAL[k]||'Image',cap=CONTENT.text[`p:${p.id}:cap${k}`];return `<figure class="tile a${k%6}" style="${row(k)}"><div class="fr"><div class="ph" data-img="p:${id}:g${k}" data-alt="${esc(p.t+(cap?': '+cap:''))}"><span>${g}</span></div></div><figcaption data-k="p:${id}:cap${k}">${g}</figcaption></figure>`}).join('');
   const md=(lab,v,ph)=>`<div><dt>${lab}</dt><dd class="${v?'':'empty'}">${esc(v||ph)}</dd></div>`;
   $('#proj').innerHTML=`<a class="back" href="#work">All work</a>
   <header class="phead"><p class="cap" style="color:var(--ink2)">${SIDE[side]} / ${esc(p.type)}</p><h1 class="ptitle">[ ${esc(p.t)} ]</h1>
