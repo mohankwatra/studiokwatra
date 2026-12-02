@@ -53,7 +53,16 @@ Photo slot names:
 | `p:<id>:cover` | Each project's cover on Home and Work, for example `p:dunk-lab:cover` |
 | `p:<id>:hero` | The big photo at the top of a project page |
 | `p:<id>:g0`, `p:<id>:g1` … | Gallery photos on a project page, in order. Use as many as you like: the page shows every one and keeps each photo's own shape, so nothing is cropped. Captions go in `text` as `p:<id>:cap0`, `p:<id>:cap1` … |
-| `pur:main`, `pur:delhi` | The two photos on the Purpose page |
+| `room:0`, `room:1` … | The line of rooms on Home, after the statement (captions: `room:cap0` …) |
+| `wall:0`, `wall:1` … | The two sliding rows under "Start a project" on Home (even numbers top row, odd numbers bottom row) |
+| `p:<id>:b0`, `p:<id>:b1` | Case study, Identity sheet: key artwork and the brand in use |
+| `p:<id>:ap0` … | Identity sheet applications (labels: `p:<id>:apl0` …) |
+| `p:<id>:pr0` … | Process: sketch, moodboard, render, site, opening day (labels `p:<id>:prl0` …, notes `p:<id>:prc0` …). The Process section and its link appear once the first photo is added |
+| `p:<id>:pa0` + `p:<id>:pb0` … | From the sheet to the room: a brand piece and the room it lives in (line: `p:<id>:pc0` …) |
+| `pur:main`, `pur:mid`, `pur:delhi` | The Purpose photos |
+| `car:team` | The team photo on Careers |
+
+Photo slots without a picture stay hidden on the live site. Brand colours (`"sw"`, as `[["Red","#D01E18"], …]`) and the voice and notes text (`p:<id>:voice`, `p:<id>:note`) fill the rest of the Identity sheet.
 
 ## Going live on GitHub Pages
 
