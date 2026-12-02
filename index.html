@@ -243,6 +243,27 @@ h2{font-size:clamp(34px,4.6vw,72px);line-height:.98}
 .go i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--sphere);transform:scale(.55);transition:transform .5s var(--spring)}
 .go:hover i,.go:focus-visible i{transform:scale(1.35)}
 
+/* the rooms: a row of doors left ajar. Scrolling opens them one at a time, and the open room comes into colour */
+.rooms{position:relative;height:calc(100svh + (var(--rn,5) - 1)*46svh)}
+.rooms-pin{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:22px;padding:96px var(--gut) 40px;overflow:hidden}
+.rooms-hd{display:flex;justify-content:space-between;align-items:baseline;padding-inline:14px;color:var(--ink2)}
+.rooms-strip{display:flex;gap:10px;height:min(66svh,52vw);padding-inline:14px}
+.room{position:relative;flex:var(--w,1) 1 0;min-width:0;margin:0;display:flex;flex-direction:column;gap:14px}
+.room .ph{flex:1;aspect-ratio:auto;min-height:0;overflow:hidden}
+.room .ph > img{filter:grayscale(var(--g,1)) contrast(1.04);transform:scale(var(--z,1.1));transition:none}
+.room figcaption{flex:none;height:16px;display:flex;gap:12px;align-items:baseline;white-space:nowrap;overflow:hidden;opacity:var(--o,0);font-size:11.5px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.room figcaption b{flex:none;white-space:nowrap;color:var(--ink);font-weight:700}
+@media (hover:hover){.room{cursor:pointer}}
+
+/* the wall under "Start a project": two rows of work sliding past each other as you scroll, brand pieces and rooms mixed */
+.wall{position:relative;background:var(--bg);display:flex;flex-direction:column;gap:10px;padding-block:clamp(56px,7vw,110px);overflow:hidden;--wh:clamp(170px,21vw,330px)}
+.wall[hidden]{display:none}
+.wall::before{content:"";position:absolute;left:0;right:0;top:0;height:200px;transform:translateY(-100%);background:linear-gradient(to bottom,transparent,var(--bg));pointer-events:none}
+.wall{overflow:visible}.wall-row{overflow:hidden}
+.wall-row{overflow:hidden}
+.wall-track{display:flex;gap:10px;width:max-content;will-change:transform}
+.wi{flex:none;margin:0}.wi .ph{height:var(--wh);aspect-ratio:var(--ar,4/3)}
+
 /* three ways to work: one dimension line per way, five stages long. Solid where we do the work, dashed where we supervise, a hairline where it's already yours; every line ends in the light of opening day */
 .wkey{grid-column:8/span 5;padding-inline:14px;margin:0;list-style:none;display:flex;flex-direction:column;gap:12px;align-self:end;color:var(--ink2)}
 .wkey li{display:flex;align-items:center;gap:14px}
@@ -382,6 +403,57 @@ figure{margin:0}
 .gal figure{display:flex;flex-direction:column;gap:16px;padding-inline:14px}
 .gal .ph.ar{aspect-ratio:var(--ar)}
 .gal figcaption{font-size:11.5px;color:var(--ink2);letter-spacing:.07em;text-transform:uppercase;font-weight:600}
+/* case study: identity drawn as a sheet, the interior, the making of it, and each brand piece walked into its room */
+.opt[hidden]{display:none!important}
+.cs{margin-top:clamp(96px,11vw,176px)}
+.cs > h2{margin-bottom:clamp(30px,3.6vw,54px)}
+.vt{display:flex;align-items:center;gap:10px;margin:16px 0 0;font-size:11px;font-weight:650;letter-spacing:.1em;text-transform:uppercase}
+.vt i{flex:none;display:grid;place-items:center;width:24px;height:24px;border:1px solid var(--ink);border-radius:50%;font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:0}
+.vt span{border-bottom:1.5px solid var(--ink);padding-bottom:3px}
+.idsheet{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));border:1.5px solid var(--ink)}
+.idsheet > *{margin:0;min-width:0;padding:clamp(14px,1.7vw,26px);display:flex;flex-direction:column;justify-content:space-between;border:0 solid var(--ink)}
+.ids-a{grid-column:1/span 7;border-right-width:1px!important;border-bottom-width:1px!important}
+.ids-b{grid-column:8/span 5;border-bottom-width:1px!important}
+.ids-a .ph{aspect-ratio:7/5}.ids-b .ph{flex:1;aspect-ratio:auto;min-height:240px}
+.ids-sw{grid-column:1/span 7;border-right-width:1px!important;border-bottom-width:1px!important}
+.ids-v{grid-column:8/span 5;border-bottom-width:1px!important}
+.sws{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.2vw,18px)}
+.sw i{display:block;aspect-ratio:4/3;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.sw b{display:block;margin-top:12px;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.sw span{display:block;margin-top:3px;font-size:11.5px;font-weight:600;color:var(--ink2);letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.voice{white-space:pre-line;margin:0;font-size:clamp(22px,2.4vw,38px);font-weight:820;line-height:1.02;letter-spacing:-.012em;text-transform:uppercase}
+.ids-ap{grid-column:1/-1;border-bottom-width:1px!important}
+.aps{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:clamp(10px,1.2vw,18px)}
+.aps figure{margin:0}.aps .ph{aspect-ratio:1/1}
+.aps figcaption{margin-top:10px;font-size:11px;font-weight:650;letter-spacing:.09em;text-transform:uppercase;color:var(--ink2)}
+.ids-nt{grid-column:1/-1;flex-direction:row!important;justify-content:flex-start!important;gap:clamp(20px,3vw,48px);align-items:baseline;border-bottom-width:1px!important}
+.ids-k{flex:none;width:clamp(90px,10vw,150px);margin:0;font-size:10px;font-weight:650;letter-spacing:.11em;text-transform:uppercase;color:var(--ink2)}
+.ids-note{margin:0;font-size:clamp(16px,1.35vw,20px);line-height:1.45;max-width:62ch}
+.csnav{margin-top:6px}
+.cs .gal{margin-top:0}
+.ids-tb{grid-column:1/-1;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));padding:0!important}
+.ids-tb > div{padding:12px clamp(14px,1.7vw,26px) 14px;border-left:1px solid var(--ink)}.ids-tb > div:first-child{border-left:0}
+.ids-tb dt{font-size:10px;font-weight:650;letter-spacing:.11em;text-transform:uppercase;color:var(--ink2)}
+.ids-tb dd{margin:5px 0 0;font-size:13px;font-weight:720;letter-spacing:.05em;text-transform:uppercase}
+.pair{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:start;row-gap:22px;padding-block:clamp(30px,3.6vw,56px);border-top:1px solid var(--line)}
+.pairs h2 + .pair{border-top:0;padding-top:0}
+.pa,.pb{margin:0}.pa{grid-column:1/span 5}.pb{grid-column:8/span 5}
+.pa .ph,.pb .ph{aspect-ratio:4/3}
+.pair figcaption{margin-top:12px;font-size:11px;font-weight:650;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.pb .ph > img{filter:grayscale(calc(1 - var(--q,0))) contrast(1.03)}
+.plink{grid-column:6/span 2;position:relative;align-self:stretch;margin:0 6px;--lt:calc(50% - 13px)}
+.plink::before,.plink::after{content:"";position:absolute;top:var(--lt);height:16px;margin-top:-8px;border-left:1px solid var(--ink3)}.plink::before{left:0}.plink::after{right:0}
+.plink i{position:absolute;left:0;right:0;top:var(--lt);height:2px;margin-top:-1px;background:repeating-linear-gradient(90deg,var(--ink) 0 8px,transparent 8px 14px);transform:scaleX(var(--q,0));transform-origin:left}
+.plink b{position:absolute;top:var(--lt);left:calc(var(--q,0)*100%);width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--sphere);box-shadow:0 0 22px 5px rgba(254,150,120,.34)}
+.pc{grid-column:1/span 7;margin:0;font-size:clamp(18px,1.6vw,23px);line-height:1.35;font-weight:520;max-width:42ch}
+.prs{list-style:none;margin:0;padding:30px 0 0;display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:clamp(12px,1.4vw,22px);position:relative}
+.prs::before{content:"";position:absolute;left:0;right:12px;top:0;height:3px;background:var(--ink)}
+.prs::after{content:"";position:absolute;right:0;top:-10px;width:23px;height:23px;border-radius:50%;background:var(--sphere);box-shadow:0 0 22px 5px rgba(254,150,120,.34)}
+.prs li{position:relative;display:flex;flex-direction:column;gap:10px}
+.prs li::before{content:"";position:absolute;left:0;top:-30px;height:14px;border-left:1px solid var(--ink)}
+.prs .ph{aspect-ratio:3/4}
+.prl{margin:4px 0 0;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.prc{margin:0;font-size:14px;line-height:1.45;color:var(--ink2)}.prc:empty{display:none}
 .next{display:flex;flex-direction:column;gap:12px;margin-top:clamp(80px,10vw,160px);padding:clamp(32px,4vw,56px) 0;border-top:2px solid var(--ink)}
 .next b{font-size:clamp(30px,4.6vw,72px);font-weight:750;line-height:1;text-transform:uppercase;letter-spacing:-.02em;transition:letter-spacing .4s var(--ease)}
 .next:hover b{letter-spacing:.01em}
@@ -391,6 +463,7 @@ figure{margin:0}
 .pnav{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;color:var(--ink3);margin-top:clamp(28px,3vw,40px)}
 .pnav a{padding:12px 0;color:var(--ink)}.pnav a:hover{color:var(--ink2)}
 .pimg{grid-column:1/-1;margin-top:clamp(56px,7vw,100px)}.pimg .ph{aspect-ratio:21/9}
+.pmid{margin-top:0}.pmid .ph{aspect-ratio:16/7}
 .values{grid-column:1/-1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:clamp(44px,5vw,76px)}
 .values li{padding-inline:14px;display:flex;flex-direction:column;gap:12px}
 .values li::before{content:"";height:2px;background:var(--ink);margin-bottom:8px}
@@ -589,6 +662,16 @@ footer .u-o{transform-box:fill-box;transform-origin:center}
   .dg .head,.dg .intro,.dg-fig,.dg-side{grid-column:1/-1}.dg-side{margin-top:24px}
   .dg-fig{margin-inline:calc(-1*var(--gut));padding-inline:4px}.dg-svg text{font-size:23px}
   .wkey{grid-column:1/-1;margin-top:26px}
+  .wall{--wh:150px;gap:6px}.wall-track{gap:6px}
+  .ids-a,.ids-b,.ids-sw,.ids-v{grid-column:1/-1;border-right-width:0!important}.ids-b .ph{flex:none;aspect-ratio:4/5}
+  .ids-tb{grid-template-columns:repeat(2,minmax(0,1fr))}.ids-tb > div{border-left:0;border-top:1px solid var(--ink)}.ids-tb > div:nth-child(even){border-left:1px solid var(--ink)}.ids-tb > div:first-child{border-top:0}.ids-tb > div:nth-child(2){border-top:0}
+  .aps{grid-template-columns:repeat(2,minmax(0,1fr))}.ids-nt{flex-direction:column!important;gap:8px}
+  .pa,.pb,.pc{grid-column:1/-1}.plink{grid-column:1/-1;justify-self:center;align-self:auto;width:30px;height:64px;margin:-6px 0;--lt:0px}
+  .plink::before,.plink::after{left:50%;width:16px;height:0;margin:0 0 0 -8px;border-left:0;border-top:1px solid var(--ink3)}.plink::before{top:0}.plink::after{top:auto;bottom:0}
+  .plink i{left:50%;right:auto;top:0;bottom:0;width:2px;height:auto;margin:0 0 0 -1px;background:repeating-linear-gradient(180deg,var(--ink) 0 8px,transparent 8px 14px);transform:scaleY(var(--q,0));transform-origin:top}
+  .plink b{left:50%;top:calc(var(--q,0)*100%);margin:-11px 0 0 -11px}
+  .prs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:64%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.prs li{scroll-snap-align:start}.prs::before{right:0}.prs::after{display:none}
+  .rooms{height:calc(100svh + (var(--rn,5) - 1)*38svh)}.rooms-pin{padding:88px var(--gut) 34px}.rooms-strip{height:58svh;gap:6px}.room figcaption{font-size:10.5px}
   .wrow.wcols{display:none}
   .wtx{grid-column:1/-1}
   .wtrack,.wlabs{grid-column:1/-1;margin:30px 20px 0 14px}
@@ -626,6 +709,10 @@ footer .u-o{transform-box:fill-box;transform-origin:center}
   .soon .ph::before{opacity:.8}
   .hero{height:auto;margin-bottom:0}.hero-pin{position:relative}
   .bar > i,.cmp-beam > i,.cmp-orb,.cmp-do::before{transform:none!important}.cmp-do li{opacity:1!important;transform:none!important}.bar em,.bar .ho{opacity:1!important}
+  .wall-row{overflow-x:auto}.wall-track{transform:none!important}
+  .rooms{height:auto}.rooms-pin{position:relative;height:auto;padding-block:clamp(70px,9vw,140px)}
+  .rooms-strip{height:auto;overflow-x:auto;scroll-snap-type:x mandatory}.room{flex:0 0 min(78%,720px);scroll-snap-align:start}.room .ph{flex:none;aspect-ratio:4/3}
+  .room .ph > img{filter:none;transform:none}.room figcaption{opacity:1}
   .sg i,.wend{transform:none!important}.sg em{opacity:1!important}
   .dg-svg .draw,.dg-svg .mdraw,.give-svg .gdraw,.give-svg .gmask{stroke-dashoffset:0!important}.give-svg .glbl{opacity:1!important}.dg-svg .dlbl,.dg-svg .dsig{opacity:1!important}.fin-h{opacity:1!important}
   .finale{height:auto}.fin-in{position:relative;--fm:18vh}.fin-orb{top:50%!important;transform:translate(-50%,-50%) scale(30)!important}
@@ -687,6 +774,13 @@ and studios</p><p class="hb cell" data-k="heroB.b">From the brief to opening day
       <p class="sv cell lead" data-k="stmt.sv">Most of our clients are opening something: a first café, a new salon, a flagship store. We design the name on the door and the room behind it, then see it built, so the brand you see is the brand you walk into.</p>
     </section>
 
+    <section class="rooms" id="rooms" data-sheet="Rooms" aria-labelledby="h-rooms">
+      <div class="rooms-pin">
+        <div class="rooms-hd"><p class="cap" id="h-rooms" data-k="rooms.h">The kind of rooms we make</p></div>
+        <div class="rooms-strip" id="roomStrip"></div>
+      </div>
+    </section>
+
     <section class="band g12 dg" id="disciplines" data-sheet="Disciplines" aria-label="What the studio does">
       <div class="head cell"><h2 data-k="dg.h">One studio,
 four disciplines.</h2></div>
@@ -736,6 +830,10 @@ four disciplines.</h2></div>
     <section class="finale" id="finale" data-sheet="Contact" aria-label="Start a project">
       <div class="fin-in"><div class="fin-orb" id="finOrb"></div><div class="fin-h" id="finH"><h2 data-k="fin.h">Start a project.</h2><a class="btn cap" href="#contact">Enquire</a></div></div>
     </section>
+    <section class="wall" id="wall" data-sheet="Contact" aria-label="More from the studio">
+      <div class="wall-row"><div class="wall-track" id="wallA"></div></div>
+      <div class="wall-row"><div class="wall-track" id="wallB"></div></div>
+    </section>
   </div>
 
   <!-- side names: Work and every case study -->
@@ -762,7 +860,7 @@ four disciplines.</h2></div>
     <div class="g12">
       <header class="phero cell"><h1 class="ptitle">Purpose</h1><p class="big2" data-k="pur.big">People forget the menu. They remember how a place made them feel. We design that feeling, and everything it takes to build it.</p></header>
       <nav class="pnav cell cap" aria-label="On this page"><a href="#purpose-approach">Approach</a><span aria-hidden="true">/</span><a href="#purpose-values">Values</a><span aria-hidden="true">/</span><a href="#purpose-sustainability">Sustainability</a><span aria-hidden="true">/</span><a href="#purpose-delhi">Rooted in Delhi</a></nav>
-      <div class="fr pimg cell"><div class="ph" data-img="pur:main"><span>Studio photo</span></div></div>
+      <div class="fr pimg cell opt"><div class="ph" data-img="pur:main"><span>Studio photo</span></div></div>
     </div>
     <section class="band g12" id="purpose-approach" aria-labelledby="h-appr">
       <div class="hd split"><h2 id="h-appr">Approach</h2><p class="lead" data-k="appr.lead">You've signed the lease and the rent-free months have started. Usually your idea now passes through four firms: brand, interiors, drawings and build, and something is lost at every handoff. We keep the whole chain in one studio. It starts with the brief, because the brief decides the feeling: a bar can be electric, or as calm as a living room. Then we design every surface to carry that feeling, and stay until the doors open.</p></div>
@@ -783,6 +881,7 @@ four disciplines.</h2></div>
         <li><h3 data-k="val.5.h">Bold where it counts</h3><p data-k="val.5.p">Calm where a space needs calm, loud where a brand needs to be seen.</p></li>
       </ul>
     </section>
+    <div class="g12 opt"><div class="fr pimg pmid cell"><div class="ph" data-img="pur:mid" data-alt="A room by Studio Kwatra"><span>Photo</span></div></div></div>
     <section class="band g12" id="purpose-sustainability" aria-labelledby="h-sus">
       <div class="hd split"><h2 id="h-sus">A practice with principles</h2><p class="lead" data-k="sus.lead">What we hold ourselves to on every project, from a 400 sq ft coffee bar to a flagship store.</p></div>
       <ol class="princ">
@@ -794,7 +893,7 @@ four disciplines.</h2></div>
     </section>
     <section class="band g12 delhi" id="purpose-delhi" aria-labelledby="h-del">
       <div class="dtxt cell"><h2 id="h-del">Rooted in Delhi</h2><p class="lead" data-k="delhi.lead">We design for this city's heat, dust and monsoon, and for the karigars, stone yards and workshops that build it. Jaali, lime plaster, kota and terrazzo are not a style for us; they are how a building stays cool and gets repaired.</p></div>
-      <div class="dimg"><div class="fr"><div class="ph" data-img="pur:delhi"><span>Site or workshop photo</span></div></div></div>
+      <div class="dimg opt"><div class="fr"><div class="ph" data-img="pur:delhi"><span>Site or workshop photo</span></div></div></div>
     </section>
   </div>
 
@@ -802,6 +901,7 @@ four disciplines.</h2></div>
   <div data-page="careers" hidden>
     <div class="g12">
       <header class="phero cell"><h1 class="ptitle" data-k="car.h">Join the studio.</h1><p class="big2" data-k="car.big">We are a boutique studio in New Delhi designing restaurants, cafés, stores and studios, from the brand to the build. We look for people who care about a door handle as much as a logo.</p></header>
+      <div class="fr pimg cell opt"><div class="ph" data-img="car:team" data-alt="The Studio Kwatra team"><span>Team photo</span></div></div>
     </div>
     <section class="band g12" aria-labelledby="h-why">
       <div class="hd cell"><h2 id="h-why" data-k="car.why">Working here</h2></div>
@@ -870,7 +970,7 @@ four disciplines.</h2></div>
   </footer>
 </div>
 
-<script type="application/json" id="sk-content">{"v":1,"text":{"p:dunk-lab:cap0":"The line: fill, load, sauce, shake","p:dunk-lab:cap1":"Weighed at the till, paid by the gram","p:dunk-lab:cap2":"Built by the guest, named on the lid","p:dunk-lab:cap3":"Upstairs seating","p:dunk-lab:cap4":"Uniform: shirt, apron and cap","p:dunk-lab:cap5":"Takeaway carrier","p:dunk-lab:cap6":"Takeaway bag","p:dunk-lab:cap7":"Instagram","p:dunk-lab:cap8":"Pin and woven label","p:dunk-lab:cap9":"Street posters","p:dunk-lab:cap10":"Queso Line tee and tote","p:dunk-lab:cap11":"Shutter, after hours","p:dunk-lab:intro":"Dunk Lab is a loaded fries bar for New Delhi: guests build their own tub along a self-serve line, then pay by the gram. We designed it as one piece, from the name, mascot and single red to the shopfront, the line, the packaging and the uniforms, so the brand on the bag is the brand behind the counter.","p:dunk-lab:c0":"A loaded fries bar where guests build their own tub and pay by the gram","p:dunk-lab:c1":"Name, mascot, one red and the voice","p:dunk-lab:c2":"Shopfront, self-serve line, seating and signage","p:dunk-lab:c3":"Store flow, packaging, uniforms and merchandise","p:dunk-lab:c4":"Receipts, posters, Instagram and the shutter"},"img":{"hero:main":"images/dunk-lab/05-upstairs.webp","p:dunk-lab:cover":"images/dunk-lab/01-facade.webp","p:dunk-lab:hero":"images/dunk-lab/01-facade.webp","p:dunk-lab:g0":"images/dunk-lab/02-the-line.webp","p:dunk-lab:g1":"images/dunk-lab/03-receipt.webp","p:dunk-lab:g2":"images/dunk-lab/04-built-by.webp","p:dunk-lab:g3":"images/dunk-lab/05-upstairs.webp","p:dunk-lab:g4":"images/dunk-lab/06-uniform.webp","p:dunk-lab:g5":"images/dunk-lab/07-carrier.webp","p:dunk-lab:g6":"images/dunk-lab/08-bag.webp","p:dunk-lab:g7":"images/dunk-lab/09-instagram.webp","p:dunk-lab:g8":"images/dunk-lab/10-pin-and-label.webp","p:dunk-lab:g9":"images/dunk-lab/11-posters.webp","p:dunk-lab:g10":"images/dunk-lab/12-queso-line.webp","p:dunk-lab:g11":"images/dunk-lab/13-shutter.webp"},"contact":{"addr":"Studio Kwatra\nNew Delhi, India","phone":"+91 9220559585","email":"hello@studiokwatra.com","insta":"@studiokwatra"},"mq":[["Cafés","Restaurants","Bars","Bakeries"],["Jewellers","Boutiques","Concept stores","Salons"],["Pilates studios","Gyms","Clinics","Spas"],["Coffee bars","QSRs","Showrooms","Pop-ups"]],"projects":[{"id":"dunk-lab","t":"Dunk Lab","cat":"QSR","type":"Loaded fries bar","loc":"New Delhi","year":"2026","st":"In progress","feat":true},{"id":"pilates-studio","t":"Pilates studio","cat":"Fitness","type":"Boutique studio","loc":"","year":"","st":"In progress","feat":false,"mood":"dawn"},{"id":"cafe","t":"Café","cat":"Café","type":"About 1,000 sq ft","loc":"","year":"","st":"In progress","feat":false,"mood":"day"},{"id":"store-or-salon","t":"Jewellery store or salon","cat":"Retail","type":"Store or salon","loc":"","year":"","st":"In progress","feat":false,"mood":"dusk"},{"id":"bar","t":"Bar","cat":"Bar","type":"Moody and dark","loc":"","year":"","st":"In progress","feat":false,"mood":"night"}]}</script>
+<script type="application/json" id="sk-content">{"v":1,"text":{"p:dunk-lab:intro":"Dunk Lab is a loaded fries bar for New Delhi: guests build their own tub along a self-serve line, then pay by the gram. We designed it as one piece, from the name, mascot and single red to the shopfront, the line, the packaging and the uniforms, so the brand on the bag is the brand behind the counter.","p:dunk-lab:c0":"A loaded fries bar where guests build their own tub and pay by the gram","p:dunk-lab:c1":"Name, mascot, one red and the voice","p:dunk-lab:c2":"Shopfront, self-serve line, seating and signage","p:dunk-lab:c3":"Store flow, packaging, uniforms and merchandise","p:dunk-lab:c4":"Receipts, posters, Instagram and the shutter","room:cap0":"Dunk Lab, the shopfront","room:cap1":"Dunk Lab, the self-serve line","room:cap2":"Dunk Lab, upstairs","room:cap3":"Dunk Lab, after dark","room:cap4":"Dunk Lab, after hours","p:dunk-lab:voice":"Handle with greed.\nNo surprises.\nKitchen closed. Fries resting.","p:dunk-lab:pc0":"The mascot leaves the street posters and takes over the wall upstairs.","p:dunk-lab:pc1":"Paid by the gram: the receipt was designed with the line that fills the tub.","p:dunk-lab:pc2":"The face on the cap pin is the same one lit up on the shopfront at night.","p:dunk-lab:cap0":"The self-serve line: fill, load, sauce, shake","p:dunk-lab:cap1":"Upstairs seating","p:dunk-lab:cap2":"The shopfront after dark","p:dunk-lab:cap3":"Shutter, after hours","p:dunk-lab:apl0":"Packaging","p:dunk-lab:apl1":"Named lid","p:dunk-lab:apl2":"Uniform","p:dunk-lab:apl3":"Merchandise","p:dunk-lab:note":"A fries bar run like a lab: guests build their own tub, weigh it, pay by the gram and find their name on the lid. The identity keeps to one red, one mascot and a loud voice.","wall:cap0":"Dunk Lab","wall:cap1":"Dunk Lab","wall:cap2":"Dunk Lab","wall:cap3":"Dunk Lab","wall:cap4":"Dunk Lab","wall:cap5":"Dunk Lab","wall:cap6":"Dunk Lab","wall:cap7":"Dunk Lab","wall:cap8":"Dunk Lab","wall:cap9":"Dunk Lab","wall:cap10":"Dunk Lab","wall:cap11":"Dunk Lab","wall:cap12":"Dunk Lab","wall:cap13":"Dunk Lab"},"img":{"hero:main":"images/dunk-lab/05-upstairs.webp","p:dunk-lab:cover":"images/dunk-lab/01-facade.webp","p:dunk-lab:hero":"images/dunk-lab/01-facade.webp","room:0":"images/dunk-lab/01-facade.webp","room:1":"images/dunk-lab/02-the-line.webp","room:2":"images/dunk-lab/05-upstairs.webp","room:3":"images/home/dunk-lab-night.webp","room:4":"images/dunk-lab/13-shutter.webp","pur:main":"images/home/dunk-lab-night.webp","p:dunk-lab:b0":"images/dunk-lab/08-bag.webp","p:dunk-lab:b1":"images/dunk-lab/09-instagram.webp","p:dunk-lab:pa0":"images/dunk-lab/11-posters.webp","p:dunk-lab:pb0":"images/dunk-lab/05-upstairs.webp","p:dunk-lab:pa1":"images/dunk-lab/03-receipt.webp","p:dunk-lab:pb1":"images/dunk-lab/02-the-line.webp","p:dunk-lab:pa2":"images/dunk-lab/10-pin-and-label.webp","p:dunk-lab:pb2":"images/home/dunk-lab-night.webp","p:dunk-lab:g0":"images/dunk-lab/02-the-line.webp","p:dunk-lab:g1":"images/dunk-lab/05-upstairs.webp","p:dunk-lab:g2":"images/home/dunk-lab-night.webp","p:dunk-lab:g3":"images/dunk-lab/13-shutter.webp","p:dunk-lab:ap0":"images/dunk-lab/07-carrier.webp","p:dunk-lab:ap1":"images/dunk-lab/04-built-by.webp","p:dunk-lab:ap2":"images/dunk-lab/06-uniform.webp","p:dunk-lab:ap3":"images/dunk-lab/12-queso-line.webp","wall:0":"images/dunk-lab/01-facade.webp","wall:1":"images/dunk-lab/09-instagram.webp","wall:2":"images/dunk-lab/08-bag.webp","wall:3":"images/home/dunk-lab-night.webp","wall:4":"images/dunk-lab/05-upstairs.webp","wall:5":"images/dunk-lab/06-uniform.webp","wall:6":"images/dunk-lab/11-posters.webp","wall:7":"images/dunk-lab/03-receipt.webp","wall:8":"images/dunk-lab/13-shutter.webp","wall:9":"images/dunk-lab/12-queso-line.webp","wall:10":"images/dunk-lab/07-carrier.webp","wall:11":"images/dunk-lab/04-built-by.webp","wall:12":"images/dunk-lab/02-the-line.webp","wall:13":"images/dunk-lab/10-pin-and-label.webp"},"contact":{"addr":"Studio Kwatra\nNew Delhi, India","phone":"+91 9220559585","email":"hello@studiokwatra.com","insta":"@studiokwatra"},"mq":[["Cafés","Restaurants","Bars","Bakeries"],["Jewellers","Boutiques","Concept stores","Salons"],["Pilates studios","Gyms","Clinics","Spas"],["Coffee bars","QSRs","Showrooms","Pop-ups"]],"projects":[{"id":"dunk-lab","t":"Dunk Lab","cat":"QSR","type":"Loaded fries bar","loc":"New Delhi","year":"2026","st":"In progress","feat":true,"sw":[["Red","#D01E18"],["Cream","#EFE0CC"],["Black","#1C1918"]]},{"id":"pilates-studio","t":"Pilates studio","cat":"Fitness","type":"Boutique studio","loc":"","year":"","st":"In progress","feat":false,"mood":"dawn"},{"id":"cafe","t":"Café","cat":"Café","type":"About 1,000 sq ft","loc":"","year":"","st":"In progress","feat":false,"mood":"day"},{"id":"store-or-salon","t":"Jewellery store or salon","cat":"Retail","type":"Store or salon","loc":"","year":"","st":"In progress","feat":false,"mood":"dusk"},{"id":"bar","t":"Bar","cat":"Bar","type":"Moody and dark","loc":"","year":"","st":"In progress","feat":false,"mood":"night"}]}</script>
 <script>
 {
 /* the page as it was served, before anything below changes it: the fallback source for publishing edits */
@@ -889,7 +989,7 @@ const STAGE_N=['Brief','Brand','Space','Build','Open'];
 const STAGE_DO=['The business, the guest and the feeling they should leave with.','Name, identity, signage, menus and packaging.','Concept, layout, interiors, materials and lighting.','Working and licence drawings, contractors and site supervision.','Snagging, handover, accounts closed and opening day.'];
 const CHAIN=['The business, the guest and the feeling','Name, identity, signage and menus','Concept, layout, interiors and lighting','Drawings, contractors and site','Snagging, handover and opening day'];
 const FIRMS=[['Brand agency',1,2],['Interior designer',3,1],['Architect',4,1],['Contractor',5,1]];
-const GAL=['Plan','Material board','Identity','Detail','Render'];
+const GAL=['Render','Render','Detail','Material board','Plan'];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t;
 const eout=t=>1-Math.pow(1-t,3),eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
@@ -898,13 +998,17 @@ const safeUrl=u=>typeof u==='string'&&(u.startsWith('/_blob/')||u.startsWith('ht
 const C4='<i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>';
 const row=i=>'grid-row:'+(Math.floor(i/2)+1);
 let editing=false;
+/* draft builds show every empty picture slot so the layout can be judged; the live site hides them */
+const SHOWALL=false;
 
 /* content: text overrides and pictures */
 function applyText(root=document){$$('[data-k]',root).forEach(el=>{const v=CONTENT.text[el.dataset.k];if(typeof v==='string'&&el!==document.activeElement&&el.textContent!==v)el.textContent=v})}
 function applyImg(root=document){$$('[data-img]',root).forEach(ph=>{const u=safeUrl(CONTENT.img[ph.dataset.img]);let im=ph.querySelector(':scope > img');
   if(u){if(!im){im=document.createElement('img');im.alt=ph.dataset.alt||'';im.decoding='async';if(ph.closest('.gal,.grid'))im.loading='lazy';ph.prepend(im)}if(im.getAttribute('src')!==u)im.src=u;ph.classList.add('has-img');
-    if(ph.closest('.gal')){const fit=()=>{if(im.naturalWidth){ph.style.setProperty('--ar',im.naturalWidth+'/'+im.naturalHeight);ph.classList.add('ar')}};im.complete?fit():im.addEventListener('load',fit,{once:true})}}
-  else{if(im)im.remove();ph.classList.remove('has-img','ar');ph.style.removeProperty('--ar')}})}
+    if(ph.closest('.gal,.wall')){const fit=()=>{if(im.naturalWidth){ph.style.setProperty('--ar',im.naturalWidth+'/'+im.naturalHeight);ph.classList.add('ar')}};im.complete?fit():im.addEventListener('load',fit,{once:true})}}
+  else{if(im)im.remove();ph.classList.remove('has-img','ar');ph.style.removeProperty('--ar')}});
+  /* photo slots marked opt only show once they have a picture (always while editing) */
+  $$('.opt',root).forEach(o=>{o.hidden=!editing&&!SHOWALL&&!o.querySelector('.ph.has-img')})}
 function hydrate(root=document){applyText(root);applyImg(root);if(editing)decorate(root)}
 
 /* pieces built from content */
@@ -948,19 +1052,59 @@ function splitStmt(){if(editing){sw=[];return}const v=(CONTENT.text.stmt||stmt.t
 function renderWork(){$('#workGrid').innerHTML=P.map(tile).join('');$('#count').textContent=P.length;hydrate($('#workGrid'))}
 
 /* project */
+/* case study: brand and space on one page. Every piece is optional: the live site shows only what has pictures or words */
+const PROC=['Sketch','Moodboard','Render','Site','Opening day'];
+const APPS=['Packaging','Uniform','Merchandise','Print'];
+const imgIdx=pre=>Object.keys(CONTENT.img).filter(k=>k.startsWith(pre)&&/^\d+$/.test(k.slice(pre.length))&&safeUrl(CONTENT.img[k])).map(k=>+k.slice(pre.length));
+const slots=(pre,min)=>{const h=imgIdx(pre);return h.length?Math.max(...h)+1+(editing?1:0):(editing||SHOWALL?min:0)};
+const hasImg=k=>!!safeUrl(CONTENT.img[k]);
+const vt=(n,s)=>`<p class="vt"><i>${n}</i><span>${s}</span></p>`;
+const swOf=p=>(p.sw||[]).filter(s=>Array.isArray(s)&&/^#[0-9a-f]{3,8}$/i.test(s[1]||''));
+function sheetHTML(p,id){
+  const sw=swOf(p),voice=CONTENT.text[`p:${p.id}:voice`],note=CONTENT.text[`p:${p.id}:note`],an=slots(`p:${p.id}:ap`,4);
+  if(!(hasImg(`p:${p.id}:b0`)||hasImg(`p:${p.id}:b1`)||sw.length||voice||an||editing||SHOWALL))return '';
+  const aps=an?`<div class="ids-ap"><div class="aps" style="--n:${Math.min(an,4)}">${Array.from({length:an},(_,k)=>`<figure><div class="ph" data-img="p:${id}:ap${k}" data-alt="${esc(p.t)}: ${esc(CONTENT.text[`p:${p.id}:apl${k}`]||APPS[k]||'application')}"><span>${APPS[k]||'Application'}</span></div><figcaption data-k="p:${id}:apl${k}">${APPS[k]||'Application'}</figcaption></figure>`).join('')}</div>${vt(5,'Applications')}</div>`:'';
+  const nt=(note||editing||SHOWALL)?`<div class="ids-nt"><p class="ids-k">Notes</p><p class="ids-note" data-k="p:${id}:note">One or two lines on the idea behind the brand.</p></div>`:'';
+  const sws=(sw.length?sw:[['Colour','#D9D6D2'],['Colour','#BDB9B4'],['Colour','#8E8A86']]).map(([n,h])=>`<div class="sw"><i style="background:${h}"></i><b>${esc(n)}</b><span>${esc(h.toUpperCase())}</span></div>`).join('');
+  return `<section class="cs" id="cs-identity"><h2>Identity</h2><div class="idsheet">
+    <figure class="ids-a"><div class="ph" data-img="p:${id}:b0" data-alt="${esc(p.t)}: key artwork"><span>Logo or key artwork</span></div>${vt(1,'Key artwork')}</figure>
+    <figure class="ids-b"><div class="ph" data-img="p:${id}:b1" data-alt="${esc(p.t)}: the brand in use"><span>Mascot, pattern or brand in use</span></div>${vt(2,'In use')}</figure>
+    <div class="ids-sw"><div class="sws">${sws}</div>${vt(3,'Colour')}</div>
+    <div class="ids-v"><p class="voice" data-k="p:${id}:voice"${sw[0]?` style="color:${sw[0][1]}"`:''}>Three lines in the brand's own voice</p>${vt(4,'Voice')}</div>
+    ${aps}${nt}
+    <dl class="ids-tb">${[['Project',p.t],['Drawing','Identity'],['Sheet','B-01'],['Scale','1:1'],['Drawn by','Studio Kwatra']].map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
+  </div></section>`}
+function pairsHTML(p,id){
+  const n=Math.max(slots(`p:${p.id}:pa`,2),slots(`p:${p.id}:pb`,2));if(!n)return '';
+  return `<section class="cs pairs" id="cs-pairs"><h2>From the sheet to the room</h2>${Array.from({length:n},(_,k)=>{const c=CONTENT.text[`p:${p.id}:pc${k}`]||'';return `<div class="pair">
+    <figure class="pa"><div class="ph" data-img="p:${id}:pa${k}" data-alt="${esc(c||p.t+': brand piece')}"><span>Brand piece</span></div><figcaption>On the sheet</figcaption></figure>
+    <div class="plink" aria-hidden="true"><i></i><b></b></div>
+    <figure class="pb"><div class="ph" data-img="p:${id}:pb${k}" data-alt="${esc(c||p.t+': in the space')}"><span>The same idea in the space</span></div><figcaption>In the room</figcaption></figure>
+    <p class="pc" data-k="p:${id}:pc${k}">What carried over from the sheet to the room, in one line</p></div>`}).join('')}</section>`}
+function procHTML(p,id){
+  const n=slots(`p:${p.id}:pr`,5);if(!n)return '';
+  return `<section class="cs proc" id="cs-process"><h2>Process</h2><ol class="prs" style="--n:${n}">${Array.from({length:n},(_,k)=>`<li><div class="ph" data-img="p:${id}:pr${k}" data-alt="${esc(p.t)}: ${PROC[k]||'process'}"><span>${PROC[k]||'Process'}</span></div><p class="prl" data-k="p:${id}:prl${k}">${PROC[k]||'Stage'}</p><p class="prc" data-k="p:${id}:prc${k}"></p></li>`).join('')}</ol></section>`}
+$('#proj').addEventListener('click',e=>{const a=e.target.closest('a[data-go]');if(!a)return;e.preventDefault();const s=document.getElementById(a.dataset.go);if(s)scrollTo({top:s.getBoundingClientRect().top+scrollY-100,behavior:reduce?'auto':'smooth'})});
+/* project scroll: the light walks from each brand piece to its room */
+function projFrame(){
+  $$('#proj .pair').forEach(el=>{const r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;el.style.setProperty('--q',(reduce?1:eio(clamp((innerHeight*.8-r.top)/(r.height*.8)))).toFixed(3))});
+}
+
 function renderProject(p){
   const R=P.filter(x=>ready(x)||editing),i=R.indexOf(p),n=R.length>1?R[(i+1)%R.length]:null,id=esc(p.id),soon=P.find(x=>!ready(x));
   const pre=`p:${p.id}:g`,have=Object.keys(CONTENT.img).filter(k=>k.startsWith(pre)&&safeUrl(CONTENT.img[k])).map(k=>parseInt(k.slice(pre.length),10)).filter(x=>x>=0),
-    gn=have.length?Math.max(...have)+1+(editing?1:0):GAL.length;
+    gn=have.length?Math.max(...have)+1+(editing?1:0):(editing||SHOWALL?GAL.length:0);
   const gal=Array.from({length:gn},(_,k)=>{const g=GAL[k]||'Image',cap=CONTENT.text[`p:${p.id}:cap${k}`];return `<figure class="tile a${k%6}" style="${row(k)}"><div class="fr"><div class="ph" data-img="p:${id}:g${k}" data-alt="${esc(p.t+(cap?': '+cap:''))}"><span>${g}</span></div></div><figcaption data-k="p:${id}:cap${k}">${g}</figcaption></figure>`}).join('');
   const md=(lab,v,ph)=>`<div><dt>${lab}</dt><dd class="${v?'':'empty'}">${esc(v||ph)}</dd></div>`;
+  const S={identity:sheetHTML(p,id),interior:gn?`<section class="cs" id="cs-interior"><h2>Interior</h2><div class="gal grid">${gal}</div></section>`:'',process:procHTML(p,id),pairs:pairsHTML(p,id)};
+  const nav=[['identity','Identity'],['interior','Interior'],['process','Process']].filter(([k])=>S[k]).map(([k,l])=>`<a href="#${id}" data-go="cs-${k}">${l}</a>`).join('<span aria-hidden="true">/</span>');
   $('#proj').innerHTML=`<a class="back" href="#work">All work</a>
   <header class="phead"><p class="cap" style="color:var(--ink2)">${esc(label(p))}</p><h1 class="ptitle">[ ${esc(p.t)} ]</h1>
-  <dl class="meta">${md('Type',p.type,'Add type')}${md('Location',p.loc,'Add city')}${md('Year',p.year,'Add year')}</dl></header>
+  <dl class="meta">${md('Type',p.type,'Add type')}${md('Location',p.loc,'Add city')}${md('Year',p.year,'Add year')}</dl>
+  ${nav?`<nav class="pnav csnav cap" aria-label="On this page">${nav}</nav>`:''}</header>
   <div class="fr big"><div class="ph" data-img="p:${id}:hero" data-alt="${esc(p.t)}"><span>Hero render</span></div>${C4}</div>
   <div class="pintro"><p class="lead" data-k="p:${id}:intro">Add two or three sentences here: the brief, the site, and what changed for the client.</p></div>
-  <section class="chain"><h2>Brief to opening day</h2><div class="cmp">${cmpHTML({usual:false,key:`p:${id}:c`,lines:CHAIN})}</div></section>
-  <section class="gal grid" aria-label="Gallery">${gal}</section>
+  ${S.identity}${S.interior}${S.process}${S.pairs}
   ${n&&n!==p?`<a class="next" href="#${esc(n.id)}"><span class="cap" style="color:var(--ink2)">Next project</span><b>[ ${esc(n.t)} ]</b></a>`:soon?`<a class="next" href="#work"><span class="cap" style="color:var(--ink2);display:flex;align-items:center;gap:10px"><i class="dot"></i>${SOON}</span><b>[ ${esc(soon.t)} ]</b></a>`:''}`;
   hydrate($('#proj'));
 }
@@ -1074,6 +1218,43 @@ function giveFrame(){
   giveSec.classList.toggle('lit',dp>.75&&!reduce);
 }
 
+/* the rooms line: any number of photos (room:0, room:1 ...) with captions (room:cap0 ...) */
+const roomSec=$('#rooms'),roomStrip=$('#roomStrip');let rooms=[],roomF=0,roomHover=null,roomAnim=0;
+function renderRooms(){
+  const have=Object.keys(CONTENT.img).filter(k=>/^room:\d+$/.test(k)&&safeUrl(CONTENT.img[k])).map(k=>+k.slice(5));
+  const n=have.length?Math.max(...have)+1+(editing?1:0):(editing||SHOWALL?5:0);
+  roomSec.hidden=!n;roomSec.style.setProperty('--rn',n);
+  roomStrip.innerHTML=Array.from({length:n},(_,k)=>{const cap=CONTENT.text['room:cap'+k]||'';return `<figure class="room"><div class="ph" data-img="room:${k}" data-alt="${esc(cap||'A room by Studio Kwatra')}"><span>Render</span></div><figcaption><b data-k="room:cap${k}">${esc(cap||'Caption')}</b></figcaption></figure>`}).join('');
+  hydrate(roomStrip);rooms=$$('.room',roomStrip);
+  rooms.forEach((r,k)=>{r.addEventListener('pointerenter',()=>{if(matchMedia('(hover:hover)').matches){roomHover=k;roomKick()}})});
+  roomStrip.onpointerleave=()=>{roomHover=null;roomKick()};
+}
+function roomTarget(){
+  const n=rooms.length;if(n<2)return 0;if(roomHover!=null)return roomHover;
+  const r=roomSec.getBoundingClientRect(),p=clamp(-r.top/Math.max(1,r.height-innerHeight))*(n-1),k=Math.min(n-2,Math.floor(p)),t=p-k;
+  return k+eio(clamp((t-.22)/.56));
+}
+function roomPaint(){
+  rooms.forEach((el,k)=>{const o=reduce?1:clamp(1-Math.abs(k-roomF)),e=eio(o);el.style.setProperty('--w',(1+6.5*e).toFixed(3));el.style.setProperty('--g',(1-e).toFixed(3));el.style.setProperty('--z',(1.1-.1*e).toFixed(3));el.style.setProperty('--o',clamp((e-.55)/.45).toFixed(3))});
+}
+function roomKick(){if(roomAnim)return;const step=()=>{const tg=roomTarget(),d=tg-roomF;roomF=Math.abs(d)<.002?tg:roomF+d*.14;roomPaint();roomAnim=Math.abs(tg-roomF)>.002?requestAnimationFrame(step):0};roomAnim=requestAnimationFrame(step)}
+function roomFrame(){if(!rooms.length||reduce)return;const r=roomSec.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+  if(roomHover==null&&!roomAnim){roomF=roomTarget();roomPaint()}else roomKick()}
+
+/* the wall: wall:0, wall:1 ... alternate between the two rows */
+const wallSec=$('#wall'),wallA=$('#wallA'),wallB=$('#wallB');
+function renderWall(){
+  const have=Object.keys(CONTENT.img).filter(k=>/^wall:\d+$/.test(k)&&safeUrl(CONTENT.img[k])).map(k=>+k.slice(5));
+  const n=have.length?Math.max(...have)+1+(editing?1:0):(editing||SHOWALL?8:0);wallSec.hidden=!n;
+  const fig=k=>`<figure class="wi"><div class="ph" data-img="wall:${k}" data-alt="${esc(CONTENT.text['wall:cap'+k]||'Work by Studio Kwatra')}"><span>Photo</span></div></figure>`;
+  const ks=Array.from({length:n},(_,k)=>k);
+  wallA.innerHTML=ks.filter(k=>k%2===0).map(fig).join('');wallB.innerHTML=ks.filter(k=>k%2===1).map(fig).join('');
+  hydrate(wallSec);
+}
+function wallFrame(){if(reduce||wallSec.hidden)return;const r=wallSec.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+  const p=clamp((innerHeight-r.top)/(innerHeight+r.height)),vw=wallSec.clientWidth;
+  [[wallA,p],[wallB,1-p]].forEach(([tr,q])=>{const m=Math.max(0,tr.scrollWidth-vw);tr.style.transform=`translate3d(${(-q*m).toFixed(1)}px,0,0)`})}
+
 /* scroll-linked moments */
 const fin=$('#finale'),finIn=$('.fin-in'),finOrb=$('#finOrb'),finH=$('#finH');
 let lastSheet='';
@@ -1081,9 +1262,10 @@ function frame(){
   footFrame();
   const pg=document.body.dataset.page;
   if(pg==='work'||pg==='project')workFrame(pg==='work');
+  if(pg==='project')projFrame();
   if(pg==='purpose')giveFrame();
   if(pg!=='home')return;
-  heroFrame();stmtFrame();
+  heroFrame();stmtFrame();roomFrame();wallFrame();
   const mid=innerHeight/2;
   for(const s of homeSecs){const r=s.getBoundingClientRect();if(r.top<=mid&&r.bottom>mid){if(s.dataset.sheet!==lastSheet){lastSheet=s.dataset.sheet;setSheet(sheetNames.indexOf(lastSheet)+1,sheetNames.length,lastSheet)}break}}
   dgFrame();
@@ -1284,7 +1466,7 @@ async function publish(){
     setSt(/conflict/i.test(c)?'A newer version was published from somewhere else. The page will reload; redo your last change.':/not_(granted|writer)/i.test(c)?"You don't have permission to publish this page.":"Couldn't publish. Check your connection and try again.")}
 }
 function rerenderAll(){
-  renderHomeGrid();renderMq();renderContact();setTimeout(watchCmps,0);
+  renderHomeGrid();renderRooms();renderWall();renderMq();renderContact();setTimeout(watchCmps,0);
   const h=decodeURIComponent(location.hash.slice(1)),proj=P.find(x=>x.id===h);
   if(document.body.dataset.page==='work')renderWork();
   if(proj)renderProject(proj);
@@ -1309,6 +1491,8 @@ function buildList(openId){
     ${field('Title',`<input data-f="t" value="${esc(p.t)}">`)}
     <div class="row">${field('Category (QSR, Café, Bar…)',`<input data-f="cat" value="${esc(p.cat||'')}">`)}${field('Type',`<input data-f="type" value="${esc(p.type||'')}">`)}</div>
     <div class="row">${field('Location',`<input data-f="loc" value="${esc(p.loc||'')}">`)}${field('Year',`<input data-f="year" value="${esc(p.year||'')}">`)}</div>
+    ${field('Brand colours (name #hex, comma between)',`<input data-f="sw" value="${esc(swOf(p).map(s=>s[0]+' '+s[1]).join(', '))}" placeholder="Red #D7261E, Cream #F3EADB">`)}
+
     <div class="row">${field('Status (only you see this)',`<select data-f="st"><option${p.st!=='In progress'?' selected':''}>Complete</option><option${p.st==='In progress'?' selected':''}>In progress</option></select>`)}<label class="fld chk"><input type="checkbox" data-f="feat"${p.feat?' checked':''}>Show on home</label></div>
     <div class="acts"><button type="button" class="dr-btn" data-d="open">Open page</button><button type="button" class="dr-btn" data-d="up"${i===0?' disabled':''}>Move up</button><button type="button" class="dr-btn" data-d="down"${i===P.length-1?' disabled':''}>Move down</button><button type="button" class="dr-btn" data-d="del">Delete</button></div>
   </details>`).join('');
@@ -1319,7 +1503,8 @@ function drawerInput(e){
   if(t.dataset.mq!==undefined){CONTENT.mq=t.value.split('\n').slice(0,4).map(l=>l.split(',').map(w=>w.trim()).filter(Boolean));while(CONTENT.mq.length<4)CONTENT.mq.push([]);renderMq();markDirty();return}
   const d=t.closest('[data-pid]');if(!d||!t.dataset.f)return;
   const p=P.find(x=>x.id===d.dataset.pid);if(!p)return;
-  p[t.dataset.f]=t.type==='checkbox'?t.checked:t.value;
+  if(t.dataset.f==='sw')p.sw=t.value.split(',').map(s=>{const m=s.trim().match(/^(.*?)\s*(#[0-9a-f]{3,8})$/i);return m?[m[1]||'Colour',m[2]]:null}).filter(Boolean);
+  else p[t.dataset.f]=t.type==='checkbox'?t.checked:t.value;
   if(['t','cat','type'].includes(t.dataset.f)){const s=d.querySelector('summary');s.children[0].textContent=p.t;s.children[1].textContent=label(p)}
   markDirty();rerenderAll();
 }
@@ -1343,7 +1528,7 @@ function drawerClick(e){
 function enterEdit(){
   editing=true;document.body.classList.add('editing');
   stmt.textContent=CONTENT.text.stmt||stmt.textContent;sw=[];
-  decorate();edpill.hidden=true;edbar.hidden=false;
+  rerenderAll();applyImg();decorate();edpill.hidden=true;edbar.hidden=false;
   setSt(dirty?'Unsaved changes. Publish to put them live.':'Click any text to change it, or a picture to add an image.');
 }
 let edpill=null;
@@ -1359,7 +1544,7 @@ function setupEditor(){
   edpill.addEventListener('click',enterEdit);
   edbar.addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(!b)return;
     if(b.dataset.e==='drawer'){if(drawer.hidden){buildDrawer();drawer.hidden=false}else drawer.hidden=true}
-    if(b.dataset.e==='done'){editing=false;document.body.classList.remove('editing');undecorate();drawer.hidden=true;edbar.hidden=true;edpill.hidden=false;edpill.textContent=dirty?'Edit site (unsaved)':'Edit site';splitStmt();frame()}
+    if(b.dataset.e==='done'){editing=false;document.body.classList.remove('editing');undecorate();drawer.hidden=true;edbar.hidden=true;edpill.hidden=false;edpill.textContent=dirty?'Edit site (unsaved)':'Edit site';rerenderAll();applyImg();splitStmt();frame()}
     if(b.dataset.e==='publish')publish();
     if(b.dataset.e==='discard'){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Discard all unpublished edits?';return}dirty=false;clearDraft();location.reload()}});
   document.addEventListener('input',editInput);
@@ -1380,7 +1565,7 @@ function setupEditor(){
 })();
 
 /* first paint */
-applyText();applyImg();renderCmps();renderHomeGrid();renderMq();renderContact();splitStmt();
+applyText();applyImg();renderCmps();renderHomeGrid();renderRooms();renderWall();renderMq();renderContact();splitStmt();
 route();loader();
 }
 </script>
