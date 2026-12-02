@@ -76,3 +76,14 @@ For your own domain, enter it under Settings > Pages > Custom domain, then at yo
 - The careers roles are samples; the note under them says so until they're replaced.
 - The enquiry form sends through Web3Forms (web3forms.com): one email to hello@studiokwatra.com and a copy to Mohan's Gmail. The two access keys are near the bottom of `index.html` (search for `FORM_KEYS`; paste keys exactly as Web3Forms emails them, dashes included). The free plan covers 250 submissions a month. If nothing answers within 9 seconds, the visitor gets a WhatsApp link and an email link with their details already filled in, so no enquiry is lost.
 - Use your own renders and photos, not stock images.
+
+## Addresses and search
+
+Every page has its own address: `/`, `/work/`, `/purpose/`, `/careers/`, `/contact/`, and one per finished project (`/dunk-lab/`). Each address is its own copy of the page with its own title, description and share image, so search engines can list them separately. Old `#careers` style links still work and move to the new address.
+
+- `sitemap.xml` and `robots.txt` tell search engines what to read.
+- `og.jpg` is the picture shown when the site is shared on WhatsApp, LinkedIn and the like.
+- `favicon.ico`, `favicon.svg`, `favicon-96.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` and `site.webmanifest` are the browser and home-screen icons.
+- `404.html` catches any other address and shows the right page if it can.
+
+These files are generated together. If you change `index.html` by hand, change the copies in the page folders the same way.
