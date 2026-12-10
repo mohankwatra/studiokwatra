@@ -74,7 +74,7 @@ body{--l0:#FFE3C4;--l1:#FCB486;--l2:#FE857B;--l3:#E7709C;--l4:#9F7DFA;
   transition:--l0 1.2s var(--ease),--l1 1.2s var(--ease),--l2 1.2s var(--ease),--l3 1.2s var(--ease),--l4 1.2s var(--ease)}
 body[data-light=dawn]{--l0:#FFF1E2;--l1:#FFD8B0;--l2:#FAB487;--l3:#F29373;--l4:#E0786A}
 body[data-light=dusk]{--l0:#FFD0B0;--l1:#FF8E7E;--l2:#E8609A;--l3:#A64FD6;--l4:#5A3BB5}
-@media (min-width:901px){body[data-page=work],body[data-page=project]{--gut:clamp(64px,8vw,132px)}}
+@media (min-width:901px){body[data-page=work],body[data-page=project]{--gut:clamp(56px,6vw,104px)}}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-padding-top:100px;background:var(--bg)}
@@ -171,10 +171,10 @@ a:hover .c,a:focus-visible .c{transform:none;border-color:var(--ink);opacity:1}
 .ph.has-img > span{display:none}
 .ph::after{content:"";position:absolute;inset:0;background:var(--day);opacity:0;transition:opacity .6s;pointer-events:none}
 .tile .ph::after{background:var(--dusk)}
-a:hover .ph::after,a:focus-visible .ph::after{opacity:.78}
+a:hover .ph:not(.has-img)::after,a:focus-visible .ph:not(.has-img)::after{opacity:.78}
 /* selected photo: drops to near-monochrome and its side's gradient (Dawn or Dusk) colours it */
-@media (hover:hover){a:hover .ph.has-img > img{filter:grayscale(.9) contrast(1.05)}a:hover .ph.has-img::after{opacity:1}}
-a:focus-visible .ph.has-img > img{filter:grayscale(.9) contrast(1.05)}a:focus-visible .ph.has-img::after{opacity:1}
+@media (hover:hover){a:hover .ph.has-img > img{filter:grayscale(.35) contrast(1.03)}a:hover .ph.has-img::after{opacity:.3}}
+a:focus-visible .ph.has-img > img{filter:grayscale(.35) contrast(1.03)}a:focus-visible .ph.has-img::after{opacity:.3}
 
 /* layout helpers */
 .g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));padding-inline:var(--gut)}
@@ -259,9 +259,9 @@ h2{font-size:clamp(34px,4.6vw,72px);line-height:.98}
 .go i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--sphere);transform:scale(.55);transition:transform .5s var(--spring)}
 .go:hover i,.go:focus-visible i{transform:scale(1.35)}
 
-/* the rooms: a row of doors left ajar. Scrolling opens them one at a time, and the open room comes into colour */
-.rooms{position:relative;height:calc(100svh + (var(--rn,5) - 1)*46svh)}
-.rooms-pin{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:22px;padding:96px var(--gut) 40px;overflow:hidden}
+/* the rooms: a row of doors left ajar. The page scrolls past freely; pointing at a room opens it and brings it into colour */
+.rooms{position:relative}
+.rooms-pin{position:relative;display:flex;flex-direction:column;justify-content:center;gap:22px;padding:clamp(70px,9vw,140px) var(--gut);overflow:hidden}
 .rooms-hd{display:flex;justify-content:space-between;align-items:baseline;padding-inline:14px;color:var(--ink2)}
 .rooms-strip{display:flex;gap:10px;height:min(66svh,52vw);padding-inline:14px}
 .room{position:relative;flex:var(--w,1) 1 0;min-width:0;margin:0;display:flex;flex-direction:column;gap:14px}
@@ -347,9 +347,9 @@ h2{font-size:clamp(34px,4.6vw,72px);line-height:.98}
 /* staggered work grid */
 .grid{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));row-gap:clamp(48px,6vw,104px);align-items:start}
 .tile{display:flex;flex-direction:column;gap:28px;padding-inline:14px}
-.a0{grid-column:1/span 5}.a1{grid-column:8/span 4;margin-top:clamp(48px,9vw,170px)}.a1 .ph{aspect-ratio:3/4}
-.a2{grid-column:2/span 4}.a2 .ph{aspect-ratio:1}.a3{grid-column:7/span 6;margin-top:clamp(24px,5vw,96px)}.a3 .ph{aspect-ratio:16/10}
-.a4{grid-column:1/span 4}.a4 .ph{aspect-ratio:3/4}.a5{grid-column:6/span 5;margin-top:clamp(48px,10vw,190px)}
+.a0{grid-column:1/span 6}.a1{grid-column:8/span 5;margin-top:clamp(48px,9vw,170px)}.a1 .ph{aspect-ratio:3/4}
+.a2{grid-column:1/span 5}.a2 .ph{aspect-ratio:1}.a3{grid-column:7/span 6;margin-top:clamp(24px,5vw,96px)}.a3 .ph{aspect-ratio:16/10}
+.a4{grid-column:1/span 5}.a4 .ph{aspect-ratio:3/4}.a5{grid-column:7/span 6;margin-top:clamp(48px,10vw,190px)}
 .tcap{display:flex;flex-direction:column;gap:5px}.tcap span{color:var(--ink2);font-size:11.5px}.tcap b{font-size:15px;font-weight:700}
 /* one finished project on home: it takes the room, and the concepts still being drawn wait beside it */
 .tile.solo{grid-column:1/span 7}.tile.solo .ph{aspect-ratio:16/10}
@@ -479,7 +479,7 @@ figure{margin:0}
 .phero{grid-column:1/-1;padding-top:150px;display:flex;flex-direction:column;gap:clamp(28px,3vw,44px)}
 .pnav{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;color:var(--ink3);margin-top:clamp(28px,3vw,40px)}
 .pnav a{padding:12px 0;color:var(--ink)}.pnav a:hover{color:var(--ink2)}
-.pimg{grid-column:1/-1;margin-top:clamp(56px,7vw,100px)}.pimg .ph{aspect-ratio:21/9}
+.pimg{grid-column:1/-1;margin-top:clamp(56px,7vw,100px)}.pimg .ph{aspect-ratio:21/9}.pimg .ph > img{object-position:50% 22%}
 .pmid{margin-top:0}.pmid .ph{aspect-ratio:16/7}
 .values{grid-column:1/-1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:clamp(44px,5vw,76px)}
 .values li{padding-inline:14px;display:flex;flex-direction:column;gap:12px}
@@ -515,7 +515,7 @@ figure{margin:0}
 .role[open] .px{transform:rotate(45deg)}
 .role summary:hover .rt{color:var(--ink2)}
 .rb{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));padding-bottom:34px}
-.rb div{grid-column:7/span 5;padding-inline:14px;display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.rb > div{grid-column:7/span 5;padding-inline:14px;display:flex;flex-direction:column;align-items:flex-start;gap:20px}
 .rb p{color:var(--ink2)}
 .ask{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));margin-top:clamp(60px,7vw,110px)}
 .ask h3{grid-column:1/span 5;padding-inline:14px;font-size:clamp(22px,2.4vw,38px);line-height:1}
@@ -688,7 +688,9 @@ footer .u-o{transform-box:fill-box;transform-origin:center}
   .plink i{left:50%;right:auto;top:0;bottom:0;width:2px;height:auto;margin:0 0 0 -1px;background:repeating-linear-gradient(180deg,var(--ink) 0 8px,transparent 8px 14px);transform:scaleY(var(--q,0));transform-origin:top}
   .plink b{left:50%;top:calc(var(--q,0)*100%);margin:-11px 0 0 -11px}
   .prs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:64%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.prs li{scroll-snap-align:start}.prs::before{right:0}.prs::after{display:none}
-  .rooms{height:calc(100svh + (var(--rn,5) - 1)*38svh)}.rooms-pin{padding:88px var(--gut) 34px}.rooms-strip{height:58svh;gap:6px}.room figcaption{font-size:10.5px}
+  .rooms{height:auto}.rooms-pin{position:relative;height:auto;padding:72px 0 30px;gap:18px}.rooms-hd{padding-inline:calc(var(--gut) + 14px)}
+  .rooms-strip{height:auto;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:calc(var(--gut) + 14px);scroll-padding-inline:calc(var(--gut) + 14px)}.rooms-strip::-webkit-scrollbar{display:none}
+  .room{flex:0 0 84%;scroll-snap-align:start}.room .ph{flex:none;aspect-ratio:4/5}.room .ph > img{filter:none;transform:none}.room figcaption{opacity:1;font-size:10.5px}
   .wrow.wcols{display:none}
   .wtx{grid-column:1/-1}
   .wtrack,.wlabs{grid-column:1/-1;margin:30px 20px 0 14px}
@@ -710,7 +712,7 @@ footer .u-o{transform-box:fill-box;transform-origin:center}
   .delhi .dtxt,.delhi .dimg{grid-column:1/-1}.delhi .dimg{margin-top:36px}
   .give .gtxt,.give .gfig{grid-column:1/-1;grid-row:auto}.give .gfig{margin-top:44px;padding-inline:0}.give-svg .glbl{font-size:19px}
   .role .rt{grid-column:1/span 10}.role .rm{grid-column:1/span 10;grid-row:2;margin-top:8px}.role .px{grid-row:1/span 2}
-  .rb div{grid-column:1/-1}
+  .rb > div{grid-column:1/-1}
   .ask h3,.ask p{grid-column:1/-1}.ask p{margin-top:14px}
   #form{grid-template-columns:minmax(0,1fr)}
   .hd.row{flex-direction:column;align-items:flex-start}
@@ -748,6 +750,32 @@ footer .u-o{transform-box:fill-box;transform-origin:center}
 .dwreg li i{font-style:normal;color:var(--ink2);min-width:3.2em}
 .dwreg p{margin:0;color:var(--ink2);font-size:13px;line-height:1.5}
 @media (max-width:900px){.dws{grid-template-columns:minmax(0,1fr)}.dw.tall{grid-row:auto}}
+
+/* 10 Dec: photos lead. Work tiles are large and alternate sides */
+#workGrid .tile,#homeGrid .tile:not(.solo){grid-row:auto!important;margin-top:0!important}
+#workGrid .tile:nth-child(odd),#homeGrid .tile:not(.solo):nth-child(odd){grid-column:1/span 8}
+#workGrid .tile:nth-child(even),#homeGrid .tile:not(.solo):nth-child(even){grid-column:5/span 8}
+#workGrid .tile .ph,#homeGrid .tile .ph{aspect-ratio:16/10}
+#workGrid .soonlist{grid-column:1/-1}
+/* interior gallery: one wide picture, then two side by side */
+.igal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));row-gap:clamp(36px,4.4vw,72px)}
+.igal .tile{gap:14px}.igal .tile.wide{grid-column:1/-1}
+.igal .tile .ph,.igal .tile .ph.ar{aspect-ratio:4/3}.igal .tile.wide .ph,.igal .tile.wide .ph.ar{aspect-ratio:16/9}
+/* drawings: shown as large as the renders, each sheet framed on white. One wide, then two side by side */
+#cs-drawings .dws{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:0;row-gap:clamp(36px,4.4vw,72px)}
+#cs-drawings .dw{gap:14px;padding-inline:14px}#cs-drawings .dwreg{margin-inline:14px}#cs-drawings .dw.tall{grid-row:auto}#cs-drawings .dw.wide{grid-column:1/-1}
+#cs-drawings .dw a{position:relative;aspect-ratio:4/3;overflow:hidden}
+#cs-drawings .dw.wide a{aspect-ratio:16/9}
+#cs-drawings .dw img{position:absolute;inset:0;width:100%;height:100%;box-sizing:border-box;padding:clamp(14px,2.2vw,40px);object-fit:contain}
+#cs-drawings .dwreg{grid-column:1/-1}
+#cs-drawings .dwreg ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));column-gap:28px}
+/* careers: short job descriptions */
+.rb .jd{gap:10px!important}.jd h4{margin:0;font-size:12px;color:var(--ink)}
+.jd ul{margin:0;padding-left:1.1em;color:var(--ink2);display:flex;flex-direction:column;gap:6px}
+@media (max-width:900px){
+  .igal{grid-template-columns:minmax(0,1fr)}.igal .tile .ph.ar,.igal .tile.wide .ph.ar{aspect-ratio:var(--ar)}
+  #cs-drawings .dws{grid-template-columns:minmax(0,1fr)}#cs-drawings .dw a,#cs-drawings .dw.wide a{aspect-ratio:4/3}#cs-drawings .dw img{padding:10px}
+}
 </style>
 </head>
 <body data-light="day" data-page="purpose">
@@ -782,7 +810,6 @@ footer .u-o{transform-box:fill-box;transform-origin:center}
   <a href="/purpose/" data-r="purpose">Purpose</a><a href="/careers/" data-r="careers">Careers</a><a href="/contact/" data-r="contact">Enquire</a>
   <button class="tgl-m" type="button" aria-pressed="false"><i></i><span>Night mode</span></button>
 </div>
-<div class="sheet glass pill" aria-hidden="true"><b id="sheetN">01 / 07</b><span id="sheetT">Studio</span></div>
 <svg class="fly" id="flyOrb" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="url(#g-live)"/></svg>
 
 <main id="top">
@@ -791,7 +818,7 @@ footer .u-o{transform-box:fill-box;transform-origin:center}
     <section class="hero" id="hero" data-sheet="Studio" aria-label="Studio Kwatra">
       <div class="hero-pin">
         <div class="hero-txt" id="heroTxt"><p class="a cap" data-k="hero.a">Architecture, interiors and brand identity
-New Delhi</p><div class="hero-pic fr" id="heroPic"><div class="ph" data-img="hero:main" data-alt="Upstairs seating at Dunk Lab, New Delhi"><span>Hero photo</span></div><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div><p class="hb" data-k="hero.b">The name on the door and the room behind it, designed together.</p></div>
+New Delhi</p><div class="hero-pic fr" id="heroPic"><div class="ph" data-img="hero:main" data-alt="The Overhead shopfront, a Pilates studio by Studio Kwatra"><span>Hero photo</span></div><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div><p class="hb" data-k="hero.b">The name on the door and the room behind it, designed together.</p></div>
         <div class="hero-txtB g12" id="heroTxtB"><p class="a cell cap" data-k="heroB.a">Restaurants, stores
 and studios</p><p class="hb cell" data-k="heroB.b">From the brief to opening day, under one roof.</p></div>
         <h1 class="hero-mark" id="heroMark"><span class="vh">Studio Kwatra, architecture, interiors and brand studio in New Delhi</span><svg class="words" viewBox="0 -9305 8500 9305" aria-hidden="true"><use href="#pK"/><g id="hWall" transform="translate(1490 -1862) rotate(-90)"><use href="#pS"/></g></svg><svg class="orbl" viewBox="0 -9305 8500 9305" aria-hidden="true"><circle cx="3948" cy="-3948" r="5006" fill="url(#g-glow)" id="hGlow"/><circle id="hOrb" cx="3948" cy="-3948" r="2086" fill="url(#g-live)"/></svg></h1>
@@ -812,6 +839,13 @@ and studios</p><p class="hb cell" data-k="heroB.b">From the brief to opening day
       </div>
     </section>
 
+
+
+    <section class="band g12" data-sheet="Work" aria-labelledby="h-sel">
+      <div class="hd row cell"><h2 id="h-sel" data-k="sel.h">Selected work</h2><a class="more" href="/work/" data-r="work">All work (<span id="allCount">3</span>)</a></div>
+      <div class="grid" id="homeGrid"></div>
+    </section>
+
     <section class="band g12 dg" id="disciplines" data-sheet="Disciplines" aria-label="What the studio does">
       <div class="head cell"><h2 data-k="dg.h">One studio,
 four disciplines.</h2></div>
@@ -820,43 +854,11 @@ four disciplines.</h2></div>
       <div class="dg-side cell"><p data-k="dg.side">Architecture, interiors, brand identity and the build, overlapping where your project lives.</p><a class="cap go" href="/contact/" data-r="contact">Start a project<i aria-hidden="true"></i></a></div>
     </section>
 
-    <section class="band g12 ways" id="ways" data-sheet="Ways to work" aria-labelledby="h-ways">
-      <div class="hd split"><h2 id="h-ways" data-k="ways.h">Three ways to work with us</h2>
-        <ul class="wkey cap" aria-label="How to read the lines"><li><i class="k-do"></i><span data-k="ways.k0">We do it</span></li><li><i class="k-sup"></i><span data-k="ways.k1">We supervise your contractor</span></li><li><i class="k-own"></i><span data-k="ways.k2">You already have it</span></li></ul></div>
-      <div class="ways-t">
-        <div class="wrow wcols" aria-hidden="true"><div class="wtx"></div><div class="wlabs"><span>Brief</span><span>Brand</span><span>Space</span><span>Build</span><span>Open</span></div></div>
-        <article class="wrow">
-          <div class="wtx"><h3 data-k="ways.0.h">Brand and space</h3><p data-k="ways.0.p">We design the identity and the interiors, and supervise your contractor on site.</p></div>
-          <div class="wtrack" role="img" aria-label="Brief, brand and space: we do it. Build and opening: we supervise your contractor."><span class="sg do" style="--k:0"><i></i></span><span class="sg do" style="--k:1"><i></i></span><span class="sg do" style="--k:2"><i></i></span><span class="sg sup" style="--k:3"><i></i></span><span class="sg sup" style="--k:4"><i></i></span><b class="wend"></b></div>
-          <div class="wlabs" aria-hidden="true"><span>Brief</span><span>Brand</span><span>Space</span><span>Build</span><span>Open</span></div>
-        </article>
-        <article class="wrow">
-          <div class="wtx"><h3 data-k="ways.1.h">Space only</h3><p data-k="ways.1.p">For brands that already have an identity: concept, interiors, drawings and site supervision.</p></div>
-          <div class="wtrack" role="img" aria-label="Brief and space: we do it. Brand: you already have it. Build and opening: we supervise your contractor."><span class="sg do" style="--k:0"><i></i></span><span class="sg own" style="--k:1"><i></i><em>Yours</em></span><span class="sg do" style="--k:2"><i></i></span><span class="sg sup" style="--k:3"><i></i></span><span class="sg sup" style="--k:4"><i></i></span><b class="wend"></b></div>
-          <div class="wlabs" aria-hidden="true"><span>Brief</span><span>Brand</span><span>Space</span><span>Build</span><span>Open</span></div>
-        </article>
-        <article class="wrow">
-          <div class="wtx"><h3 data-k="ways.2.h">Turnkey</h3><p data-k="ways.2.p">Design and build under one contract, with our contractors and one point of contact.</p></div>
-          <div class="wtrack" role="img" aria-label="Brief to opening day: we do all of it, with our own contractors."><span class="sg do" style="--k:0"><i></i></span><span class="sg do" style="--k:1"><i></i></span><span class="sg do" style="--k:2"><i></i></span><span class="sg do" style="--k:3"><i></i></span><span class="sg do" style="--k:4"><i></i></span><b class="wend"></b></div>
-          <div class="wlabs" aria-hidden="true"><span>Brief</span><span>Brand</span><span>Space</span><span>Build</span><span>Open</span></div>
-        </article>
-      </div>
-    </section>
-
-    <section class="band g12" data-sheet="Work" aria-labelledby="h-sel">
-      <div class="hd row cell"><h2 id="h-sel" data-k="sel.h">Selected work</h2><a class="more" href="/work/" data-r="work">All work (<span id="allCount">5</span>)</a></div>
-      <div class="grid" id="homeGrid"></div>
-    </section>
-
     <section class="mq" data-sheet="For" aria-label="Who we design for">
       <p class="label cap" data-k="mq.label">Built for anything with a front door</p>
       <div class="mq-row" data-d="-1"></div><div class="mq-row" data-d="1"></div><div class="mq-row" data-d="-1"></div><div class="mq-row" data-d="1"></div>
     </section>
 
-    <section class="band g12" data-sheet="Process" aria-labelledby="h-beam">
-      <div class="hd split"><h2 id="h-beam" data-k="proc.h">One studio from brief to opening day</h2><p class="lead" data-k="proc.lead">An opening usually passes through four firms and three handoffs, and something is lost at each one. We carry it from the brief to the last fitting, and the paperwork in between.</p></div>
-      <div class="cmp" data-cmp="std"></div>
-    </section>
 
     <section class="finale" id="finale" data-sheet="Contact" aria-label="Start a project">
       <div class="fin-in"><div class="fin-orb" id="finOrb"></div><div class="fin-h" id="finH"><h2 data-k="fin.h">Start a project.</h2><a class="btn cap" href="/contact/" data-r="contact">Enquire</a></div></div>
@@ -877,7 +879,7 @@ four disciplines.</h2></div>
     <div class="g12">
       <div class="whead cell">
         <h1 class="ptitle">Work</h1>
-        <div class="filters cap"><span class="count"><span id="count">5</span> projects</span><p class="note" data-k="work.note">Concept projects. Built work follows.</p></div>
+        <div class="filters cap"><span class="count"><span id="count">3</span> projects</span><p class="note" data-k="work.note">Concept projects. Built work follows.</p></div>
       </div>
       <div class="grid" id="workGrid"></div>
     </div>
@@ -891,7 +893,7 @@ four disciplines.</h2></div>
     <div class="g12">
       <header class="phero cell"><h1 class="ptitle">Purpose</h1><p class="big2" data-k="pur.big">People forget the menu. They remember how a place made them feel. We design that feeling, and everything it takes to build it.</p></header>
       <nav class="pnav cell cap" aria-label="On this page"><a href="/purpose/#approach" data-r="purpose-approach">Approach</a><span aria-hidden="true">/</span><a href="/purpose/#values" data-r="purpose-values">Values</a><span aria-hidden="true">/</span><a href="/purpose/#sustainability" data-r="purpose-sustainability">Sustainability</a><span aria-hidden="true">/</span><a href="/purpose/#delhi" data-r="purpose-delhi">Rooted in Delhi</a></nav>
-      <div class="fr pimg cell opt"><div class="ph" data-img="pur:main"><span>Studio photo</span></div></div>
+      <div class="fr pimg cell opt"><div class="ph" data-img="pur:main" data-alt="The Soft Pour shopfront, a coffee and matcha bar by Studio Kwatra"><span>Studio photo</span></div></div>
     </div>
     <section class="band g12" id="purpose-approach" aria-labelledby="h-appr">
       <div class="hd split"><h2 id="h-appr">Approach</h2><p class="lead" data-k="appr.lead">You've signed the lease and the rent-free months have started. Usually your idea now passes through four firms: brand, interiors, drawings and build, and something is lost at every handoff. We keep the whole chain in one studio. It starts with the brief, because the brief decides the feeling: a bar can be electric, or as calm as a living room. Then we design every surface to carry that feeling, and stay until the doors open.</p></div>
@@ -945,17 +947,23 @@ four disciplines.</h2></div>
     <section class="band g12" aria-labelledby="h-roles">
       <div class="hd cell"><h2 id="h-roles">Open roles</h2></div>
       <div class="roles">
-        <details class="role"><summary><span class="rt" data-k="role.0.t">Junior Architect</span><span class="rm cap" data-k="role.0.m">Full time / New Delhi</span><span class="px" aria-hidden="true">+</span></summary>
-          <div class="rb"><div><p data-k="role.0.p">Two to four years of experience. Working drawings, licence drawings and site coordination for restaurant and retail fit-outs.</p><a class="btn solid cap" href="mailto:hello@studiokwatra.com?subject=Portfolio%3A%20Junior%20Architect">Send your portfolio</a></div></div></details>
+        <details class="role"><summary><span class="rt" data-k="role.0.t">Senior Interior Designer</span><span class="rm cap" data-k="role.0.m">Full time / New Delhi</span><span class="px" aria-hidden="true">+</span></summary>
+          <div class="rb"><div><p data-k="role.0.p">Six or more years in commercial interiors. You lead projects from the first concept to handover and guide a small team.</p><div class="jd"><h4 class="cap">What you'll do</h4><ul><li>Lead concepts, layouts and material palettes for restaurants, cafés, stores and studios</li><li>Turn concepts into detailed drawings and BOQs with the team</li><li>Present to clients and hold the design together through budgets and value engineering</li><li>Visit site regularly and resolve details with contractors and vendors</li></ul></div><div class="jd"><h4 class="cap">What we look for</h4><ul><li>A portfolio of built hospitality or retail interiors</li><li>Fluent in AutoCAD and one 3D tool: SketchUp, Rhino or 3ds Max</li><li>Calm with clients, contractors and deadlines</li></ul></div><a class="btn solid cap" href="mailto:hello@studiokwatra.com?subject=Application%3A%20Senior%20Interior%20Designer&amp;body=Please%20attach%20your%20CV%20and%20portfolio%20%28PDF%2C%20under%2010%20MB%29%2C%20or%20add%20a%20link%20to%20them.%0A%0AName%3A%0APhone%3A%0ACurrent%20city%3A%0AYears%20of%20experience%3A%0ANotice%20period%3A%0A">Apply with CV and portfolio</a></div></div></details>
         <details class="role"><summary><span class="rt" data-k="role.1.t">Interior Designer</span><span class="rm cap" data-k="role.1.m">Full time / New Delhi</span><span class="px" aria-hidden="true">+</span></summary>
-          <div class="rb"><div><p data-k="role.1.p">Concepts, material boards and detailed interior drawings for restaurants, stores and studios.</p><a class="btn solid cap" href="mailto:hello@studiokwatra.com?subject=Portfolio%3A%20Interior%20Designer">Send your portfolio</a></div></div></details>
-        <details class="role"><summary><span class="rt" data-k="role.2.t">Brand Designer</span><span class="rm cap" data-k="role.2.m">Full time / New Delhi</span><span class="px" aria-hidden="true">+</span></summary>
-          <div class="rb"><div><p data-k="role.2.p">Identity systems, signage and print that work in a building as well as on a screen.</p><a class="btn solid cap" href="mailto:hello@studiokwatra.com?subject=Portfolio%3A%20Brand%20Designer">Send your portfolio</a></div></div></details>
-        <details class="role"><summary><span class="rt" data-k="role.3.t">Design Intern</span><span class="rm cap" data-k="role.3.m">Six months / New Delhi</span><span class="px" aria-hidden="true">+</span></summary>
-          <div class="rb"><div><p data-k="role.3.p">For architecture or communication design students in their final years.</p><a class="btn solid cap" href="mailto:hello@studiokwatra.com?subject=Portfolio%3A%20Design%20Internship">Send your portfolio</a></div></div></details>
+          <div class="rb"><div><p data-k="role.1.p">Two to five years of experience. You develop the design and draw it so it can be built.</p><div class="jd"><h4 class="cap">What you'll do</h4><ul><li>Develop layouts, mood boards and material boards</li><li>Draw plans, elevations, sections and joinery details</li><li>Source samples, finishes and lighting with vendors</li><li>Join site visits and keep snag lists</li></ul></div><div class="jd"><h4 class="cap">What we look for</h4><ul><li>Quick in AutoCAD and SketchUp</li><li>A good eye for material, light and proportion</li><li>A real interest in restaurants, cafés and retail</li></ul></div><a class="btn solid cap" href="mailto:hello@studiokwatra.com?subject=Application%3A%20Interior%20Designer&amp;body=Please%20attach%20your%20CV%20and%20portfolio%20%28PDF%2C%20under%2010%20MB%29%2C%20or%20add%20a%20link%20to%20them.%0A%0AName%3A%0APhone%3A%0ACurrent%20city%3A%0AYears%20of%20experience%3A%0ANotice%20period%3A%0A">Apply with CV and portfolio</a></div></div></details>
+        <details class="role"><summary><span class="rt" data-k="role.2.t">Junior Architect</span><span class="rm cap" data-k="role.2.m">Full time / New Delhi</span><span class="px" aria-hidden="true">+</span></summary>
+          <div class="rb"><div><p data-k="role.2.p">Up to three years of experience. Registered with the Council of Architecture, or eligible.</p><div class="jd"><h4 class="cap">What you'll do</h4><ul><li>Prepare working drawings and good-for-construction sets for fit-outs</li><li>Prepare mall, landlord and licence drawings</li><li>Coordinate lighting, HVAC and services drawings with consultants</li><li>Measure sites and record as-built changes</li></ul></div><div class="jd"><h4 class="cap">What we look for</h4><ul><li>B.Arch, with careful and precise drawings</li><li>AutoCAD essential; Revit is a plus</li><li>Happy to spend time on site</li></ul></div><a class="btn solid cap" href="mailto:hello@studiokwatra.com?subject=Application%3A%20Junior%20Architect&amp;body=Please%20attach%20your%20CV%20and%20portfolio%20%28PDF%2C%20under%2010%20MB%29%2C%20or%20add%20a%20link%20to%20them.%0A%0AName%3A%0APhone%3A%0ACurrent%20city%3A%0AYears%20of%20experience%3A%0ANotice%20period%3A%0A">Apply with CV and portfolio</a></div></div></details>
+        <details class="role"><summary><span class="rt" data-k="role.3.t">3D Visualiser</span><span class="rm cap" data-k="role.3.m">Full time or freelance / New Delhi</span><span class="px" aria-hidden="true">+</span></summary>
+          <div class="rb"><div><p data-k="role.3.p">You turn our drawings into renders that clients believe.</p><div class="jd"><h4 class="cap">What you'll do</h4><ul><li>Model and render interiors from our drawings and material boards</li><li>Produce presentation stills and short walkthroughs</li><li>Build and keep a library of materials, furniture and lighting</li></ul></div><div class="jd"><h4 class="cap">What we look for</h4><ul><li>3ds Max with Corona or V-Ray, or Blender or D5</li><li>A portfolio of interior renders that read as photographs</li><li>Quick to take feedback and turn a revision around</li></ul></div><a class="btn solid cap" href="mailto:hello@studiokwatra.com?subject=Application%3A%203D%20Visualiser&amp;body=Please%20attach%20your%20CV%20and%20portfolio%20%28PDF%2C%20under%2010%20MB%29%2C%20or%20add%20a%20link%20to%20them.%0A%0AName%3A%0APhone%3A%0ACurrent%20city%3A%0AYears%20of%20experience%3A%0ANotice%20period%3A%0A">Apply with CV and portfolio</a></div></div></details>
+        <details class="role"><summary><span class="rt" data-k="role.4.t">Site Supervisor</span><span class="rm cap" data-k="role.4.m">Full time / Delhi NCR</span><span class="px" aria-hidden="true">+</span></summary>
+          <div class="rb"><div><p data-k="role.4.p">Three or more years running interior fit-outs on site.</p><div class="jd"><h4 class="cap">What you'll do</h4><ul><li>Run sites day to day against the drawings and the programme</li><li>Check the quality of civil, carpentry, finishes and services work</li><li>Send daily progress reports with photos</li><li>Coordinate contractors, vendors and mall or landlord teams</li></ul></div><div class="jd"><h4 class="cap">What we look for</h4><ul><li>A diploma or degree in civil engineering or interior design</li><li>Reads drawings confidently</li><li>Knows Delhi's markets, vendors and workshops</li></ul></div><a class="btn solid cap" href="mailto:hello@studiokwatra.com?subject=Application%3A%20Site%20Supervisor&amp;body=Please%20attach%20your%20CV%20and%20portfolio%20%28PDF%2C%20under%2010%20MB%29%2C%20or%20add%20a%20link%20to%20them.%0A%0AName%3A%0APhone%3A%0ACurrent%20city%3A%0AYears%20of%20experience%3A%0ANotice%20period%3A%0A">Apply with CV and portfolio</a></div></div></details>
+        <details class="role"><summary><span class="rt" data-k="role.5.t">Brand Designer</span><span class="rm cap" data-k="role.5.m">Full time or freelance / New Delhi</span><span class="px" aria-hidden="true">+</span></summary>
+          <div class="rb"><div><p data-k="role.5.p">Identity systems that work in a building as well as on a screen.</p><div class="jd"><h4 class="cap">What you'll do</h4><ul><li>Design identities, signage, menus and packaging</li><li>Work with the interiors team so the brand belongs in the room</li><li>Prepare print and fabrication files</li></ul></div><div class="jd"><h4 class="cap">What we look for</h4><ul><li>Illustrator, InDesign and Figma</li><li>Strong typography</li><li>Signage or print experience is a plus</li></ul></div><a class="btn solid cap" href="mailto:hello@studiokwatra.com?subject=Application%3A%20Brand%20Designer&amp;body=Please%20attach%20your%20CV%20and%20portfolio%20%28PDF%2C%20under%2010%20MB%29%2C%20or%20add%20a%20link%20to%20them.%0A%0AName%3A%0APhone%3A%0ACurrent%20city%3A%0AYears%20of%20experience%3A%0ANotice%20period%3A%0A">Apply with CV and portfolio</a></div></div></details>
+        <details class="role"><summary><span class="rt" data-k="role.6.t">Design Intern</span><span class="rm cap" data-k="role.6.m">Six months / New Delhi</span><span class="px" aria-hidden="true">+</span></summary>
+          <div class="rb"><div><p data-k="role.6.p">For architecture and interior design students in their final years.</p><div class="jd"><h4 class="cap">What you'll do</h4><ul><li>Help with drawings, models and material boards</li><li>Join site visits and vendor meetings</li><li>Research materials, products and references</li></ul></div><div class="jd"><h4 class="cap">What we look for</h4><ul><li>Clear, careful drawings</li><li>Curiosity about how things are built</li><li>A portfolio of college work</li></ul></div><a class="btn solid cap" href="mailto:hello@studiokwatra.com?subject=Application%3A%20Design%20Intern&amp;body=Please%20attach%20your%20CV%20and%20portfolio%20%28PDF%2C%20under%2010%20MB%29%2C%20or%20add%20a%20link%20to%20them.%0A%0AName%3A%0APhone%3A%0ACurrent%20city%3A%0AYears%20of%20experience%3A%0ANotice%20period%3A%0A">Apply with CV and portfolio</a></div></div></details>
       </div>
-      <p class="note after-note cell" data-k="car.note">Sample roles. Replace before launch.</p>
-      <div class="ask"><h3 data-k="ask.h">Don't see your role?</h3><p class="lead" data-k="ask.p">Send your portfolio to hello@studiokwatra.com and tell us what you would like to work on.</p></div>
+      <p class="note after-note cell" data-k="car.note">Every application needs a CV and a portfolio: PDFs under 10 MB, or a link to them.</p>
+      <div class="ask"><h3 data-k="ask.h">Don't see your role?</h3><p class="lead" data-k="ask.p">Send your CV and portfolio to hello@studiokwatra.com and tell us what you would like to work on.</p></div>
     </section>
   </div>
 
@@ -1001,7 +1009,7 @@ four disciplines.</h2></div>
   </footer>
 </div>
 
-<script type="application/json" id="sk-content">{"v":1,"text":{"p:dunk-lab:intro":"Dunk Lab is a loaded fries bar for New Delhi: guests build their own tub along a self-serve line, then pay by the gram. We designed it as one piece, from the name, mascot and single red to the shopfront, the line, the packaging and the uniforms, so the brand on the bag is the brand behind the counter.","p:dunk-lab:c0":"A loaded fries bar where guests build their own tub and pay by the gram","p:dunk-lab:c1":"Name, mascot, one red and the voice","p:dunk-lab:c2":"Shopfront, self-serve line, seating and signage","p:dunk-lab:c3":"Store flow, packaging, uniforms and merchandise","p:dunk-lab:c4":"Receipts, posters, Instagram and the shutter","p:dunk-lab:voice":"Handle with greed.\nNo surprises.\nKitchen closed. Fries resting.","p:dunk-lab:pc0":"The mascot leaves the street posters and takes over the wall upstairs.","p:dunk-lab:pc1":"Paid by the gram: the receipt was designed with the line that fills the tub.","p:dunk-lab:pc2":"The face on the cap pin is the same one lit up on the shopfront at night.","p:dunk-lab:cap0":"The self-serve line: fill, load, sauce, shake","p:dunk-lab:cap1":"Upstairs seating","p:dunk-lab:cap2":"The shopfront after dark","p:dunk-lab:cap3":"Shutter, after hours","p:dunk-lab:apl0":"Packaging","p:dunk-lab:apl1":"Named lid","p:dunk-lab:apl2":"Uniform","p:dunk-lab:apl3":"Merchandise","p:dunk-lab:note":"A fries bar run like a lab: guests build their own tub, weigh it, pay by the gram and find their name on the lid. The identity keeps to one red, one mascot and a loud voice.","p:overhead:intro":"Overhead is a boutique Pilates studio for New Delhi. We designed it as one piece, from the name and its soft, rounded wordmark to the bronze sign, the sage linen behind ribbed glass and the warm, quiet rooms inside. The street stays outside; the light comes in.","p:overhead:voice":"Move with control.\nLook up.\nBreathe in. Hold. Lift.","p:overhead:note":"A studio that slows you down before the class begins. The wordmark is soft and round like the body in motion; the palette keeps to sage, bronze and stone.","p:overhead:pc0":"The wordmark on the door reads from the street and again, reversed, from the bench inside.","p:overhead:pc1":"One bronze sign and one lamp above it: the shopfront by day becomes a lantern at night.","p:overhead:cap0":"Reception: one rounded oak desk and a view through to the studio","p:overhead:cap1":"The reformer room","p:overhead:cap2":"The shopfront from the street","p:overhead:cap3":"Lockers","p:overhead:cap4":"Changing room","p:overhead:cap5":"Store room","p:overhead:dwl0":"Ground floor plan","p:overhead:dwl1":"External elevation","p:overhead:dwl2":"Hall, north wall","p:overhead:dwl3":"Changing room, north wall","p:overhead:dwtall":"0","p:soft-pour:intro":"Soft Pour is a coffee and matcha bar. We designed it as one piece, from the name and its hourglass wordmark to the glowing pill-shaped sign, the oak-lined rooms, the cognac leather and the linen ceiling that falls in soft waves over the whole café.","p:soft-pour:voice":"Slow down.\nPour softly.\nStay a while.","p:soft-pour:note":"A café that takes its time. The O in each word becomes an hourglass filling with coffee; the room keeps to oak, cognac leather and warm linen light.","p:soft-pour:pc0":"The pill-shaped sign by day becomes a lantern over the street at dusk.","p:soft-pour:pc1":"The linen waves above the bench run the length of the front room.","p:soft-pour:cap0":"The front room: bench, bar and the linen ceiling","p:soft-pour:cap1":"The pour-over and matcha counter","p:soft-pour:cap2":"The bench by the window","p:soft-pour:cap3":"Side seating, along the slatted screen","p:soft-pour:cap4":"Two armchairs at the window","p:soft-pour:cap5":"The bench wall","p:soft-pour:dwl0":"Ground floor plan","p:soft-pour:dwl1":"External elevation","p:soft-pour:dwl2":"Front room, bench wall","p:soft-pour:dwl3":"Front room, counter wall","p:soft-pour:dwl4":"Side seating, east wall","p:soft-pour:dwtall":"0","room:cap0":"Soft Pour, the front room","room:cap1":"Overhead, reception","room:cap2":"Dunk Lab, the shopfront","room:cap3":"Soft Pour, at dusk","room:cap4":"Overhead, the reformer room","room:cap5":"Dunk Lab, the self-serve line","room:cap6":"Soft Pour, side seating","room:cap7":"Overhead, after dark","room:cap8":"Dunk Lab, upstairs","room:cap9":"Soft Pour, the counter","room:cap10":"Overhead, the way in","room:cap11":"Dunk Lab, after dark","wall:cap0":"Soft Pour","wall:cap1":"Overhead","wall:cap2":"Dunk Lab","wall:cap3":"Soft Pour","wall:cap4":"Overhead","wall:cap5":"Dunk Lab","wall:cap6":"Soft Pour","wall:cap7":"Overhead","wall:cap8":"Dunk Lab","wall:cap9":"Soft Pour","wall:cap10":"Overhead","wall:cap11":"Dunk Lab","wall:cap12":"Soft Pour","wall:cap13":"Overhead","wall:cap14":"Dunk Lab","wall:cap15":"Soft Pour","wall:cap16":"Overhead","wall:cap17":"Dunk Lab","wall:cap18":"Soft Pour","wall:cap19":"Overhead","wall:cap20":"Dunk Lab","wall:cap21":"Soft Pour","wall:cap22":"Overhead","wall:cap23":"Dunk Lab","wall:cap24":"Soft Pour","wall:cap25":"Overhead","wall:cap26":"Dunk Lab","wall:cap27":"Overhead","wall:cap28":"Dunk Lab","wall:cap29":"Overhead","wall:cap30":"Dunk Lab"},"img":{"hero:main":"images/overhead/01-shopfront.webp","p:dunk-lab:cover":"images/dunk-lab/01-facade.webp","p:dunk-lab:hero":"images/dunk-lab/01-facade.webp","pur:main":"images/home/dunk-lab-night.webp","p:dunk-lab:b0":"images/dunk-lab/08-bag.webp","p:dunk-lab:b1":"images/dunk-lab/09-instagram.webp","p:dunk-lab:pa0":"images/dunk-lab/11-posters.webp","p:dunk-lab:pb0":"images/dunk-lab/05-upstairs.webp","p:dunk-lab:pa1":"images/dunk-lab/03-receipt.webp","p:dunk-lab:pb1":"images/dunk-lab/02-the-line.webp","p:dunk-lab:pa2":"images/dunk-lab/10-pin-and-label.webp","p:dunk-lab:pb2":"images/home/dunk-lab-night.webp","p:dunk-lab:g0":"images/dunk-lab/02-the-line.webp","p:dunk-lab:g1":"images/dunk-lab/05-upstairs.webp","p:dunk-lab:g2":"images/home/dunk-lab-night.webp","p:dunk-lab:g3":"images/dunk-lab/13-shutter.webp","p:dunk-lab:ap0":"images/dunk-lab/07-carrier.webp","p:dunk-lab:ap1":"images/dunk-lab/04-built-by.webp","p:dunk-lab:ap2":"images/dunk-lab/06-uniform.webp","p:dunk-lab:ap3":"images/dunk-lab/12-queso-line.webp","p:overhead:cover":"images/overhead/05-door.webp","p:overhead:hero":"images/overhead/01-shopfront.webp","p:overhead:b0":"images/overhead/04-sign.webp","p:overhead:b1":"images/overhead/05-door.webp","p:overhead:pa0":"images/overhead/05-door.webp","p:overhead:pb0":"images/overhead/06-entry.webp","p:overhead:pa1":"images/overhead/04-sign.webp","p:overhead:pb1":"images/overhead/03-shopfront-night.webp","p:overhead:g0":"images/overhead/07-reception.webp","p:overhead:g1":"images/overhead/08-reformer-room.webp","p:overhead:g2":"images/overhead/02-shopfront-street.webp","p:overhead:g3":"images/overhead/09-lockers.webp","p:overhead:g4":"images/overhead/10-changing.webp","p:overhead:g5":"images/overhead/11-store-room.webp","p:overhead:dw0":"images/overhead/drawings/a01-ground-floor-plan.png","p:overhead:dw1":"images/overhead/drawings/a02-external-elevation.png","p:overhead:dw2":"images/overhead/drawings/a03-hall-north-wall.png","p:overhead:dw3":"images/overhead/drawings/a04-changing-room-north-wall.png","p:soft-pour:cover":"images/soft-pour/09-side-seating.webp","p:soft-pour:hero":"images/soft-pour/01-shopfront-dusk.webp","p:soft-pour:b0":"images/soft-pour/06-shopfront.webp","p:soft-pour:b1":"images/soft-pour/05-shopfront-street.webp","p:soft-pour:pa0":"images/soft-pour/05-shopfront-street.webp","p:soft-pour:pb0":"images/soft-pour/01-shopfront-dusk.webp","p:soft-pour:pa1":"images/soft-pour/03-bench-wall.webp","p:soft-pour:pb1":"images/soft-pour/02-front-room.webp","p:soft-pour:g0":"images/soft-pour/02-front-room.webp","p:soft-pour:g1":"images/soft-pour/08-counter.webp","p:soft-pour:g2":"images/soft-pour/04-window-bench.webp","p:soft-pour:g3":"images/soft-pour/09-side-seating.webp","p:soft-pour:g4":"images/soft-pour/07-armchairs.webp","p:soft-pour:g5":"images/soft-pour/03-bench-wall.webp","p:soft-pour:dw0":"images/soft-pour/drawings/a01-ground-floor-plan.webp","p:soft-pour:dw1":"images/soft-pour/drawings/a02-external-elevation.webp","p:soft-pour:dw2":"images/soft-pour/drawings/a03-front-room-bench-wall.webp","p:soft-pour:dw3":"images/soft-pour/drawings/a04-front-room-counter-wall.webp","p:soft-pour:dw4":"images/soft-pour/drawings/a05-side-seating-east-wall.webp","room:0":"images/soft-pour/02-front-room.webp","room:1":"images/overhead/07-reception.webp","room:2":"images/dunk-lab/01-facade.webp","room:3":"images/soft-pour/01-shopfront-dusk.webp","room:4":"images/overhead/08-reformer-room.webp","room:5":"images/dunk-lab/02-the-line.webp","room:6":"images/soft-pour/09-side-seating.webp","room:7":"images/overhead/03-shopfront-night.webp","room:8":"images/dunk-lab/05-upstairs.webp","room:9":"images/soft-pour/08-counter.webp","room:10":"images/overhead/06-entry.webp","room:11":"images/home/dunk-lab-night.webp","wall:0":"images/soft-pour/06-shopfront.webp","wall:1":"images/overhead/01-shopfront.webp","wall:2":"images/dunk-lab/09-instagram.webp","wall:3":"images/soft-pour/02-front-room.webp","wall:4":"images/overhead/04-sign.webp","wall:5":"images/dunk-lab/08-bag.webp","wall:6":"images/soft-pour/08-counter.webp","wall:7":"images/overhead/07-reception.webp","wall:8":"images/home/dunk-lab-night.webp","wall:9":"images/soft-pour/01-shopfront-dusk.webp","wall:10":"images/overhead/05-door.webp","wall:11":"images/dunk-lab/05-upstairs.webp","wall:12":"images/soft-pour/07-armchairs.webp","wall:13":"images/overhead/08-reformer-room.webp","wall:14":"images/dunk-lab/06-uniform.webp","wall:15":"images/soft-pour/04-window-bench.webp","wall:16":"images/overhead/03-shopfront-night.webp","wall:17":"images/dunk-lab/11-posters.webp","wall:18":"images/soft-pour/09-side-seating.webp","wall:19":"images/overhead/06-entry.webp","wall:20":"images/dunk-lab/03-receipt.webp","wall:21":"images/soft-pour/03-bench-wall.webp","wall:22":"images/overhead/09-lockers.webp","wall:23":"images/dunk-lab/12-queso-line.webp","wall:24":"images/soft-pour/05-shopfront-street.webp","wall:25":"images/overhead/02-shopfront-street.webp","wall:26":"images/dunk-lab/07-carrier.webp","wall:27":"images/overhead/10-changing.webp","wall:28":"images/dunk-lab/02-the-line.webp","wall:29":"images/overhead/11-store-room.webp","wall:30":"images/dunk-lab/01-facade.webp"},"contact":{"addr":"Studio Kwatra\nNew Delhi, India","phone":"+91 9220559585","email":"hello@studiokwatra.com","insta":"@studiokwatra"},"mq":[["Cafés","Restaurants","Bars","Bakeries"],["Jewellers","Boutiques","Concept stores","Salons"],["Pilates studios","Gyms","Clinics","Spas"],["Coffee bars","QSRs","Showrooms","Pop-ups"]],"projects":[{"id":"dunk-lab","t":"Dunk Lab","cat":"QSR","type":"Loaded fries bar","loc":"New Delhi","year":"2026","st":"In progress","feat":true,"sw":[["Red","#D01E18"],["Cream","#EFE0CC"],["Black","#1C1918"]]},{"id":"overhead","t":"Overhead","cat":"Fitness","type":"Pilates studio","loc":"New Delhi","year":"2026","st":"In progress","feat":true,"sw":[["Sage","#A4AD8F"],["Bronze","#7A5A3C"],["Stone","#E7DDCF"],["Ink","#2B241E"]]},{"id":"soft-pour","t":"Soft Pour","cat":"Café","type":"Coffee & matcha bar","loc":"New Delhi","year":"2026","st":"In progress","feat":true,"sw":[["Oak","#C9A27A"],["Cognac","#A65A30"],["Linen","#F2EADC"],["Espresso","#3B2A22"]]},{"id":"store-or-salon","t":"Jewellery store or salon","cat":"Retail","type":"Store or salon","loc":"","year":"","st":"In progress","feat":false,"mood":"dusk"},{"id":"bar","t":"Bar","cat":"Bar","type":"Moody and dark","loc":"","year":"","st":"In progress","feat":false,"mood":"night"}]}</script>
+<script type="application/json" id="sk-content">{"v":1,"text":{"p:dunk-lab:intro":"Dunk Lab is a loaded fries bar for New Delhi: guests build their own tub along a self-serve line, then pay by the gram. We designed it as one piece, from the name, mascot and single red to the shopfront, the line, the packaging and the uniforms, so the brand on the bag is the brand behind the counter.","p:dunk-lab:c0":"A loaded fries bar where guests build their own tub and pay by the gram","p:dunk-lab:c1":"Name, mascot, one red and the voice","p:dunk-lab:c2":"Shopfront, self-serve line, seating and signage","p:dunk-lab:c3":"Store flow, packaging, uniforms and merchandise","p:dunk-lab:c4":"Receipts, posters, Instagram and the shutter","p:dunk-lab:voice":"Handle with greed.\nNo surprises.\nKitchen closed. Fries resting.","p:dunk-lab:pc0":"The mascot leaves the street posters and takes over the wall upstairs.","p:dunk-lab:pc1":"Paid by the gram: the receipt was designed with the line that fills the tub.","p:dunk-lab:pc2":"The face on the cap pin is the same one lit up on the shopfront at night.","p:dunk-lab:cap0":"The self-serve line: fill, load, sauce, shake","p:dunk-lab:cap1":"Upstairs seating","p:dunk-lab:cap2":"The shopfront after dark","p:dunk-lab:cap3":"Shutter, after hours","p:dunk-lab:apl0":"Packaging","p:dunk-lab:apl1":"Named lid","p:dunk-lab:apl2":"Uniform","p:dunk-lab:apl3":"Merchandise","p:dunk-lab:note":"A fries bar run like a lab: guests build their own tub, weigh it, pay by the gram and find their name on the lid. The identity keeps to one red, one mascot and a loud voice.","p:overhead:intro":"Overhead is a boutique Pilates studio for New Delhi. We designed it as one piece, from the name and its soft, rounded wordmark to the bronze sign, the sage linen behind ribbed glass and the warm, quiet rooms inside. The street stays outside; the light comes in.","p:overhead:voice":"Move with control.\nLook up.\nBreathe in. Hold. Lift.","p:overhead:note":"A studio that slows you down before the class begins. The wordmark is soft and round like the body in motion; the palette keeps to sage, bronze and stone.","p:overhead:pc0":"The wordmark on the door reads from the street and again, reversed, from the bench inside.","p:overhead:pc1":"One bronze sign and one lamp above it: the shopfront by day becomes a lantern at night.","p:overhead:cap0":"Reception: one rounded oak desk and a view through to the studio","p:overhead:cap1":"The reformer room","p:overhead:cap2":"The shopfront from the street","p:overhead:cap3":"Lockers","p:overhead:cap4":"Changing room","p:overhead:cap5":"Store room","p:overhead:dwl0":"Ground floor plan","p:overhead:dwl1":"External elevation","p:overhead:dwl2":"Hall, north wall","p:overhead:dwl3":"Changing room, north wall","p:overhead:dwtall":"0","p:soft-pour:intro":"Soft Pour is a coffee and matcha bar. We designed it as one piece, from the name and its hourglass wordmark to the glowing pill-shaped sign, the oak-lined rooms, the cognac leather and the linen ceiling that falls in soft waves over the whole café.","p:soft-pour:voice":"Slow down.\nPour softly.\nStay a while.","p:soft-pour:note":"A café that takes its time. The O in each word becomes an hourglass filling with coffee; the room keeps to oak, cognac leather and warm linen light.","p:soft-pour:pc0":"The pill-shaped sign by day becomes a lantern over the street at dusk.","p:soft-pour:pc1":"The linen waves above the bench run the length of the front room.","p:soft-pour:cap0":"The front room: bench, bar and the linen ceiling","p:soft-pour:cap1":"The pour-over and matcha counter","p:soft-pour:cap2":"The bench by the window","p:soft-pour:cap3":"Side seating, along the slatted screen","p:soft-pour:cap4":"Two armchairs at the window","p:soft-pour:cap5":"The bench wall","p:soft-pour:dwl0":"Ground floor plan","p:soft-pour:dwl1":"External elevation","p:soft-pour:dwl2":"Front room, bench wall","p:soft-pour:dwl3":"Front room, counter wall","p:soft-pour:dwl4":"Side seating, east wall","p:soft-pour:dwtall":"0","room:cap0":"Soft Pour, the front room","room:cap1":"Overhead, reception","room:cap2":"Dunk Lab, the shopfront","room:cap3":"Soft Pour, at dusk","room:cap4":"Overhead, the reformer room","room:cap5":"Dunk Lab, the self-serve line","room:cap6":"Soft Pour, side seating","room:cap7":"Overhead, after dark","room:cap8":"Dunk Lab, upstairs","room:cap9":"Soft Pour, the counter","room:cap10":"Overhead, the way in","room:cap11":"Dunk Lab, after dark","wall:cap0":"Soft Pour","wall:cap1":"Overhead","wall:cap2":"Dunk Lab","wall:cap3":"Soft Pour","wall:cap4":"Overhead","wall:cap5":"Dunk Lab","wall:cap6":"Soft Pour","wall:cap7":"Overhead","wall:cap8":"Dunk Lab","wall:cap9":"Soft Pour","wall:cap10":"Overhead","wall:cap11":"Dunk Lab","wall:cap12":"Soft Pour","wall:cap13":"Overhead","wall:cap14":"Dunk Lab","wall:cap15":"Soft Pour","wall:cap16":"Overhead","wall:cap17":"Dunk Lab","wall:cap18":"Soft Pour","wall:cap19":"Overhead","wall:cap20":"Dunk Lab","wall:cap21":"Soft Pour","wall:cap22":"Overhead","wall:cap23":"Dunk Lab","wall:cap24":"Soft Pour","wall:cap25":"Overhead","wall:cap26":"Dunk Lab","wall:cap27":"Overhead","wall:cap28":"Dunk Lab","wall:cap29":"Overhead","wall:cap30":"Dunk Lab"},"img":{"hero:main":"images/overhead/01-shopfront.webp","p:dunk-lab:cover":"images/dunk-lab/05-upstairs.webp","p:dunk-lab:hero":"images/dunk-lab/01-facade.webp","pur:main":"images/soft-pour/06-shopfront.webp","p:dunk-lab:b0":"images/dunk-lab/08-bag.webp","p:dunk-lab:b1":"images/dunk-lab/09-instagram.webp","p:dunk-lab:pa0":"images/dunk-lab/11-posters.webp","p:dunk-lab:pb0":"images/dunk-lab/05-upstairs.webp","p:dunk-lab:pa1":"images/dunk-lab/03-receipt.webp","p:dunk-lab:pb1":"images/dunk-lab/02-the-line.webp","p:dunk-lab:pa2":"images/dunk-lab/10-pin-and-label.webp","p:dunk-lab:pb2":"images/home/dunk-lab-night.webp","p:dunk-lab:g0":"images/dunk-lab/02-the-line.webp","p:dunk-lab:g1":"images/dunk-lab/05-upstairs.webp","p:dunk-lab:g2":"images/home/dunk-lab-night.webp","p:dunk-lab:g3":"images/dunk-lab/13-shutter.webp","p:dunk-lab:ap0":"images/dunk-lab/07-carrier.webp","p:dunk-lab:ap1":"images/dunk-lab/04-built-by.webp","p:dunk-lab:ap2":"images/dunk-lab/06-uniform.webp","p:dunk-lab:ap3":"images/dunk-lab/12-queso-line.webp","p:overhead:cover":"images/overhead/07-reception.webp","p:overhead:hero":"images/overhead/01-shopfront.webp","p:overhead:b0":"images/overhead/04-sign.webp","p:overhead:b1":"images/overhead/05-door.webp","p:overhead:pa0":"images/overhead/05-door.webp","p:overhead:pb0":"images/overhead/06-entry.webp","p:overhead:pa1":"images/overhead/04-sign.webp","p:overhead:pb1":"images/overhead/03-shopfront-night.webp","p:overhead:g0":"images/overhead/07-reception.webp","p:overhead:g1":"images/overhead/08-reformer-room.webp","p:overhead:g2":"images/overhead/02-shopfront-street.webp","p:overhead:g3":"images/overhead/09-lockers.webp","p:overhead:g4":"images/overhead/10-changing.webp","p:overhead:g5":"images/overhead/11-store-room.webp","p:overhead:dw0":"images/overhead/drawings/a01-ground-floor-plan.png","p:overhead:dw1":"images/overhead/drawings/a02-external-elevation.png","p:overhead:dw2":"images/overhead/drawings/a03-hall-north-wall.png","p:overhead:dw3":"images/overhead/drawings/a04-changing-room-north-wall.png","p:soft-pour:cover":"images/soft-pour/09-side-seating.webp","p:soft-pour:hero":"images/soft-pour/01-shopfront-dusk.webp","p:soft-pour:b0":"images/soft-pour/06-shopfront.webp","p:soft-pour:b1":"images/soft-pour/05-shopfront-street.webp","p:soft-pour:pa0":"images/soft-pour/05-shopfront-street.webp","p:soft-pour:pb0":"images/soft-pour/01-shopfront-dusk.webp","p:soft-pour:pa1":"images/soft-pour/03-bench-wall.webp","p:soft-pour:pb1":"images/soft-pour/02-front-room.webp","p:soft-pour:g0":"images/soft-pour/02-front-room.webp","p:soft-pour:g1":"images/soft-pour/08-counter.webp","p:soft-pour:g2":"images/soft-pour/04-window-bench.webp","p:soft-pour:g3":"images/soft-pour/09-side-seating.webp","p:soft-pour:g4":"images/soft-pour/07-armchairs.webp","p:soft-pour:g5":"images/soft-pour/03-bench-wall.webp","p:soft-pour:dw0":"images/soft-pour/drawings/a01-ground-floor-plan.webp","p:soft-pour:dw1":"images/soft-pour/drawings/a02-external-elevation.webp","p:soft-pour:dw2":"images/soft-pour/drawings/a03-front-room-bench-wall.webp","p:soft-pour:dw3":"images/soft-pour/drawings/a04-front-room-counter-wall.webp","p:soft-pour:dw4":"images/soft-pour/drawings/a05-side-seating-east-wall.webp","room:0":"images/soft-pour/02-front-room.webp","room:1":"images/overhead/07-reception.webp","room:2":"images/dunk-lab/01-facade.webp","room:3":"images/soft-pour/01-shopfront-dusk.webp","room:4":"images/overhead/08-reformer-room.webp","room:5":"images/dunk-lab/02-the-line.webp","room:6":"images/soft-pour/09-side-seating.webp","room:7":"images/overhead/03-shopfront-night.webp","room:8":"images/dunk-lab/05-upstairs.webp","room:9":"images/soft-pour/08-counter.webp","room:10":"images/overhead/06-entry.webp","room:11":"images/home/dunk-lab-night.webp","wall:0":"images/soft-pour/06-shopfront.webp","wall:1":"images/overhead/01-shopfront.webp","wall:2":"images/dunk-lab/09-instagram.webp","wall:3":"images/soft-pour/02-front-room.webp","wall:4":"images/overhead/04-sign.webp","wall:5":"images/dunk-lab/08-bag.webp","wall:6":"images/soft-pour/08-counter.webp","wall:7":"images/overhead/07-reception.webp","wall:8":"images/home/dunk-lab-night.webp","wall:9":"images/soft-pour/01-shopfront-dusk.webp","wall:10":"images/overhead/05-door.webp","wall:11":"images/dunk-lab/05-upstairs.webp","wall:12":"images/soft-pour/07-armchairs.webp","wall:13":"images/overhead/08-reformer-room.webp","wall:14":"images/dunk-lab/06-uniform.webp","wall:15":"images/soft-pour/04-window-bench.webp","wall:16":"images/overhead/03-shopfront-night.webp","wall:17":"images/dunk-lab/11-posters.webp","wall:18":"images/soft-pour/09-side-seating.webp","wall:19":"images/overhead/06-entry.webp","wall:20":"images/dunk-lab/03-receipt.webp","wall:21":"images/soft-pour/03-bench-wall.webp","wall:22":"images/overhead/09-lockers.webp","wall:23":"images/dunk-lab/12-queso-line.webp","wall:24":"images/soft-pour/05-shopfront-street.webp","wall:25":"images/overhead/02-shopfront-street.webp","wall:26":"images/dunk-lab/07-carrier.webp","wall:27":"images/overhead/10-changing.webp","wall:28":"images/dunk-lab/02-the-line.webp","wall:29":"images/overhead/11-store-room.webp","wall:30":"images/dunk-lab/01-facade.webp"},"contact":{"addr":"Studio Kwatra\nNew Delhi, India","phone":"+91 9220559585","email":"hello@studiokwatra.com","insta":"@studiokwatra"},"mq":[["Cafés","Restaurants","Bars","Bakeries"],["Jewellers","Boutiques","Concept stores","Salons"],["Pilates studios","Gyms","Clinics","Spas"],["Coffee bars","QSRs","Showrooms","Pop-ups"]],"projects":[{"id":"dunk-lab","t":"Dunk Lab","cat":"QSR","type":"Loaded fries bar","loc":"New Delhi","year":"2026","st":"In progress","feat":true,"sw":[["Red","#D01E18"],["Cream","#EFE0CC"],["Black","#1C1918"]]},{"id":"overhead","t":"Overhead","cat":"Fitness","type":"Pilates studio","loc":"New Delhi","year":"2026","st":"In progress","feat":true,"sw":[["Sage","#A4AD8F"],["Bronze","#7A5A3C"],["Stone","#E7DDCF"],["Ink","#2B241E"]]},{"id":"soft-pour","t":"Soft Pour","cat":"Café","type":"Coffee & matcha bar","loc":"New Delhi","year":"2026","st":"In progress","feat":true,"sw":[["Oak","#C9A27A"],["Cognac","#A65A30"],["Linen","#F2EADC"],["Espresso","#3B2A22"]]},{"id":"store-or-salon","t":"Jewellery store or salon","cat":"Retail","type":"Store or salon","loc":"","year":"","st":"In progress","feat":false,"mood":"dusk"},{"id":"bar","t":"Bar","cat":"Bar","type":"Moody and dark","loc":"","year":"","st":"In progress","feat":false,"mood":"night"}]}</script>
 <script>
 {
 /* the page as it was served, before anything below changes it: the fallback source for publishing edits */
@@ -1073,7 +1081,7 @@ function renderHomeGrid(){
   const live=P.filter(ready),soon=P.filter(p=>!ready(p)),f=live.filter(p=>p.feat),show=(f.length?f:live).slice(0,4),solo=show.length===1;
   let h=solo?tile(show[0],0).replace('class="tile a0','class="tile solo'):show.map(tile).join('');
   if(soon.length)h+=`<div class="soonlist${solo?' side':''}"${solo?' style="grid-row:1"':''}><p class="cap"><i class="dot"></i>${SOON}</p><ul>${soon.map(p=>`<li style="${mood(p).slice(1)}"><b>${esc(p.t)}</b><span>${esc(label(p))}</span></li>`).join('')}</ul></div>`;
-  $('#homeGrid').innerHTML=h;$('#allCount').textContent=P.length;hydrate($('#homeGrid'))}
+  $('#homeGrid').innerHTML=h;$('#allCount').textContent=live.length;hydrate($('#homeGrid'))}
 const rows=$$('.mq-row');
 function renderMq(){rows.forEach((r,k)=>{const words=(CONTENT.mq[k]||[]).filter(Boolean);const one=words.map(w=>`<span>${esc(w)}</span><i></i>`).join('');r.innerHTML=one+one+one+one})}
 function renderContact(){
@@ -1090,7 +1098,7 @@ const stmt=$('#stmt');let sw=[];
 function splitStmt(){if(editing){sw=[];return}const v=(CONTENT.text.stmt||stmt.textContent).trim();stmt.innerHTML=v.split(/\s+/).map(w=>`<span>${esc(w)}</span>`).join(' ');sw=$$('span',stmt)}
 
 /* work */
-function renderWork(){$('#workGrid').innerHTML=P.map(tile).join('');$('#count').textContent=P.length;hydrate($('#workGrid'))}
+function renderWork(){const live=P.filter(p=>ready(p)||editing),soon=P.filter(p=>!(ready(p)||editing));let h=live.map(tile).join('');if(soon.length)h+=`<div class="soonlist"><p class="cap"><i class="dot"></i>${SOON}</p><ul>${soon.map(p=>`<li style="${mood(p).slice(1)}"><b>${esc(p.t)}</b><span>${esc(label(p))}</span></li>`).join('')}</ul></div>`;$('#workGrid').innerHTML=h;$('#count').textContent=live.length;hydrate($('#workGrid'))}
 
 /* project */
 /* case study: brand and space on one page. Every piece is optional: the live site shows only what has pictures or words */
@@ -1136,7 +1144,7 @@ function drawHTML(p,id){
   const ks=imgIdx(`p:${p.id}:dw`).sort((a,b)=>a-b);if(!ks.length)return '';
   const src=u=>PATHS&&u.startsWith('images/')?'/'+u:u,tall=CONTENT.text[`p:${p.id}:dwtall`]||'';
   const items=ks.map((k,j)=>{const u=src(safeUrl(CONTENT.img[`p:${p.id}:dw${k}`])),l=CONTENT.text[`p:${p.id}:dwl${k}`]||'Drawing',n='A-'+String(j+1).padStart(2,'0');
-    return {n,l,h:`<figure class="dw${tall.split(',').includes(String(k))?' tall':''}"><a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="${esc(p.t+': '+l)}" loading="lazy" decoding="async"></a><figcaption><i>${n}</i><span data-k="p:${id}:dwl${k}">${esc(l)}</span></figcaption></figure>`}});
+    return {n,l,h:`<figure class="dw${tall.split(',').includes(String(k))?' tall':''}${(j%3===0||(j===ks.length-1&&j%3===1))?' wide':''}"><a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="${esc(p.t+': '+l)}" loading="lazy" decoding="async"></a><figcaption><i>${n}</i><span data-k="p:${id}:dwl${k}">${esc(l)}</span></figcaption></figure>`}});
   const note=CONTENT.text[`p:${p.id}:dwnote`];
   const reg=`<div class="dwreg"><p class="ids-k">Drawing register</p><ol>${items.map(x=>`<li><i>${x.n}</i><span>${esc(x.l)}</span></li>`).join('')}</ol>${note?`<p data-k="p:${id}:dwnote">${esc(note)}</p>`:''}</div>`;
   return `<section class="cs" id="cs-drawings"><h2>Drawings</h2><div class="dws">${items.map(x=>x.h).join('')}${reg}</div></section>`}
@@ -1144,17 +1152,17 @@ function renderProject(p){
   const R=P.filter(x=>ready(x)||editing),i=R.indexOf(p),n=R.length>1?R[(i+1)%R.length]:null,id=esc(p.id),soon=P.find(x=>!ready(x));
   const pre=`p:${p.id}:g`,have=Object.keys(CONTENT.img).filter(k=>k.startsWith(pre)&&safeUrl(CONTENT.img[k])).map(k=>parseInt(k.slice(pre.length),10)).filter(x=>x>=0),
     gn=have.length?Math.max(...have)+1+(editing?1:0):(editing||SHOWALL?GAL.length:0);
-  const gal=Array.from({length:gn},(_,k)=>{const g=GAL[k]||'Image',cap=CONTENT.text[`p:${p.id}:cap${k}`];return `<figure class="tile a${k%6}" style="${row(k)}"><div class="fr"><div class="ph" data-img="p:${id}:g${k}" data-alt="${esc(p.t+(cap?': '+cap:''))}"><span>${g}</span></div></div><figcaption data-k="p:${id}:cap${k}">${g}</figcaption></figure>`}).join('');
+  const gal=Array.from({length:gn},(_,k)=>{const g=GAL[k]||'Image',cap=CONTENT.text[`p:${p.id}:cap${k}`];const wide=k%3===0||(k===gn-1&&k%3===1);return `<figure class="tile${wide?' wide':''}"><div class="fr"><div class="ph" data-img="p:${id}:g${k}" data-alt="${esc(p.t+(cap?': '+cap:''))}"><span>${g}</span></div></div><figcaption data-k="p:${id}:cap${k}">${g}</figcaption></figure>`}).join('');
   const md=(lab,v,ph)=>`<div><dt>${lab}</dt><dd class="${v?'':'empty'}">${esc(v||ph)}</dd></div>`;
-  const S={identity:sheetHTML(p,id),interior:gn?`<section class="cs" id="cs-interior"><h2>Interior</h2><div class="gal grid">${gal}</div></section>`:'',drawings:drawHTML(p,id),process:procHTML(p,id),pairs:pairsHTML(p,id)};
-  const nav=[['identity','Identity'],['interior','Interior'],['drawings','Drawings'],['process','Process']].filter(([k])=>S[k]).map(([k,l])=>`<a href="#${id}" data-go="cs-${k}">${l}</a>`).join('<span aria-hidden="true">/</span>');
+  const S={identity:sheetHTML(p,id),interior:gn?`<section class="cs" id="cs-interior"><h2>Interior</h2><div class="gal igal">${gal}</div></section>`:'',drawings:drawHTML(p,id),process:procHTML(p,id),pairs:pairsHTML(p,id)};
+  const nav=[['interior','Interior'],['drawings','Drawings'],['identity','Identity'],['process','Process']].filter(([k])=>S[k]).map(([k,l])=>`<a href="#${id}" data-go="cs-${k}">${l}</a>`).join('<span aria-hidden="true">/</span>');
   $('#proj').innerHTML=`<a class="back" href="/work/" data-r="work">All work</a>
   <header class="phead"><p class="cap" style="color:var(--ink2)">${esc(label(p))}</p><h1 class="ptitle">[ ${esc(p.t)} ]</h1>
   <dl class="meta">${md('Type',p.type,'Add type')}${md('Location',p.loc,'Add city')}${md('Year',p.year,'Add year')}</dl>
   ${nav?`<nav class="pnav csnav cap" aria-label="On this page">${nav}</nav>`:''}</header>
   <div class="fr big"><div class="ph" data-img="p:${id}:hero" data-alt="${esc(p.t)}"><span>Hero render</span></div>${C4}</div>
   <div class="pintro"><p class="lead" data-k="p:${id}:intro">Add two or three sentences here: the brief, the site, and what changed for the client.</p></div>
-  ${S.identity}${S.interior}${S.drawings}${S.process}${S.pairs}
+  ${S.interior}${S.drawings}${S.identity}${S.process}
   ${n&&n!==p?`<a class="next" href="#${esc(n.id)}"><span class="cap" style="color:var(--ink2)">Next project</span><b>[ ${esc(n.t)} ]</b></a>`:soon?`<a class="next" href="/work/" data-r="work"><span class="cap" style="color:var(--ink2);display:flex;align-items:center;gap:10px"><i class="dot"></i>${SOON}</span><b>[ ${esc(soon.t)} ]</b></a>`:''}`;
   hydrate($('#proj'));
 }
@@ -1165,7 +1173,7 @@ const wayIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.t
 const watchCmps=()=>{$$('.cmp:not(.in)').forEach(el=>{if(el.offsetParent)cmpIO.observe(el)});$$('.wrow:not(.wcols):not(.in)').forEach(el=>{if(el.offsetParent)wayIO.observe(el)})};
 const homeSecs=$$('div[data-page=home] > section');
 const sheetNames=[...new Set(homeSecs.map(s=>s.dataset.sheet))];
-function setSheet(n,total,name){$('#sheetN').textContent=String(n).padStart(2,'0')+' / '+String(total).padStart(2,'0');$('#sheetT').textContent=name}
+function setSheet(n,total,name){if(!$('#sheetN'))return;$('#sheetN').textContent=String(n).padStart(2,'0')+' / '+String(total).padStart(2,'0');$('#sheetT').textContent=name}
 
 /* hero: corner -> folded big name -> its light flies to the menu bar */
 const hero=$('#hero'),pin=$('.hero-pin'),mark=$('#heroMark'),words=$('#heroMark .words'),orbl=$('#heroMark .orbl'),wall=$('#hWall'),hOrb=$('#hOrb'),hGlow=$('#hGlow');
@@ -1276,21 +1284,25 @@ function renderRooms(){
   roomSec.hidden=!n;roomSec.style.setProperty('--rn',n);
   roomStrip.innerHTML=Array.from({length:n},(_,k)=>{const cap=CONTENT.text['room:cap'+k]||'';return `<figure class="room"><div class="ph" data-img="room:${k}" data-alt="${esc(cap||'A room by Studio Kwatra')}"><span>Render</span></div><figcaption><b data-k="room:cap${k}">${esc(cap||'Caption')}</b></figcaption></figure>`}).join('');
   hydrate(roomStrip);rooms=$$('.room',roomStrip);
-  rooms.forEach((r,k)=>{r.addEventListener('pointerenter',()=>{if(matchMedia('(hover:hover)').matches){roomHover=k;roomKick()}})});
-  roomStrip.onpointerleave=()=>{roomHover=null;roomKick()};
+  rooms.forEach((r,k)=>r.addEventListener('click',()=>{if(!roomMob.matches){roomHover=k;roomKick()}}));
+  /* only a real mouse move picks a room, so the strip settling under a still pointer can't set off a chain */
+  roomStrip.onpointermove=e=>{if(e.pointerType!=='mouse'||roomMob.matches||(!e.movementX&&!e.movementY))return;const k=rooms.indexOf(e.target.closest('.room'));if(k>=0&&k!==roomHover){roomHover=k;roomKick()}};
 }
 function roomTarget(){
-  const n=rooms.length;if(n<2)return 0;if(roomHover!=null)return roomHover;
-  const r=roomSec.getBoundingClientRect(),p=clamp(-r.top/Math.max(1,r.height-innerHeight))*(n-1),k=Math.min(n-2,Math.floor(p)),t=p-k;
-  return k+eio(clamp((t-.22)/.56));
+  return rooms.length<2||roomHover==null?0:roomHover;
 }
 function roomPaint(){
   rooms.forEach((el,k)=>{const o=reduce?1:clamp(1-Math.abs(k-roomF)),e=eio(o);el.style.setProperty('--w',(1+6.5*e).toFixed(3));el.style.setProperty('--g',(1-e).toFixed(3));el.style.setProperty('--z',(1.1-.1*e).toFixed(3));el.style.setProperty('--o',clamp((e-.55)/.45).toFixed(3))});
 }
 function roomKick(){if(roomAnim)return;const step=()=>{const tg=roomTarget(),d=tg-roomF;roomF=Math.abs(d)<.002?tg:roomF+d*.14;roomPaint();roomAnim=Math.abs(tg-roomF)>.002?requestAnimationFrame(step):0};roomAnim=requestAnimationFrame(step)}
-function roomFrame(){if(!rooms.length||reduce)return;const r=roomSec.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+const roomMob=matchMedia('(max-width:900px)');
+function roomFrame(){if(!rooms.length||reduce||roomMob.matches)return;const r=roomSec.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
   if(roomHover==null&&!roomAnim){roomF=roomTarget();roomPaint()}else roomKick()}
 
+/* phone: the rooms line moves on by itself, one room every few seconds, and waits while a finger is on it */
+let roomIdle=0;['pointerdown','touchstart','wheel'].forEach(ev=>roomStrip.addEventListener(ev,()=>{roomIdle=Date.now()+8000},{passive:true}));
+setInterval(()=>{if(!roomMob.matches||reduce||editing||rooms.length<2||document.hidden||Date.now()<roomIdle)return;const r=roomSec.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+  const st=roomStrip,step=rooms[1].offsetLeft-rooms[0].offsetLeft,end=st.scrollLeft+st.clientWidth>=st.scrollWidth-4;st.scrollTo({left:end?0:st.scrollLeft+step,behavior:'smooth'})},3400);
 /* the wall: wall:0, wall:1 ... alternate between the two rows */
 const wallSec=$('#wall'),wallA=$('#wallA'),wallB=$('#wallB');
 function renderWall(){
@@ -1315,10 +1327,9 @@ function frame(){
   if(pg==='project')projFrame();
   if(pg==='purpose')giveFrame();
   if(pg!=='home')return;
-  heroFrame();stmtFrame();roomFrame();wallFrame();
+  heroFrame();stmtFrame();roomFrame();wallFrame();dgFrame();
   const mid=innerHeight/2;
   for(const s of homeSecs){const r=s.getBoundingClientRect();if(r.top<=mid&&r.bottom>mid){if(s.dataset.sheet!==lastSheet){lastSheet=s.dataset.sheet;setSheet(sheetNames.indexOf(lastSheet)+1,sheetNames.length,lastSheet)}break}}
-  dgFrame();
   if(!reduce){const y=scrollY;rows.forEach((r,k)=>{const w=r.scrollWidth/4;if(!w)return;const d=+r.dataset.d,x=((y*.35*d+k*180)%w+w)%w;r.style.transform=`translateX(${-x}px)`})}
   /* the burst starts the moment the whole ball is in view, with a little room under it */
   const fr=fin.getBoundingClientRect(),r0=finOrb.offsetWidth*.375,start=innerHeight*.7-r0-56;
