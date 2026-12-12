@@ -49,7 +49,8 @@ Photo slot names:
 
 | Slot | Where it shows |
 |---|---|
-| `hero:main` | The framed photo on the first screen (black and white until you point at it) |
+| `hero:main` | The framed photo on the first screen: the night view |
+| `hero:day` | The same view by day. It fades in when you point at the photo, or tap it on a phone, so render both from the same camera |
 | `p:<id>:cover` | Each project's cover on Home and Work, for example `p:dunk-lab:cover` |
 | `p:<id>:hero` | The big photo at the top of a project page |
 | `p:<id>:g0`, `p:<id>:g1` … | Gallery photos on a project page, in order. Use as many as you like: the page shows every one and keeps each photo's own shape, so nothing is cropped. Captions go in `text` as `p:<id>:cap0`, `p:<id>:cap1` … |
