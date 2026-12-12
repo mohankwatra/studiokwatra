@@ -1056,11 +1056,9 @@ const SHOWALL=false;
 
 /* content: text overrides and pictures */
 function applyText(root=document){$$('[data-k]',root).forEach(el=>{const v=CONTENT.text[el.dataset.k];if(typeof v==='string'&&el!==document.activeElement&&el.textContent!==v)el.textContent=v})}
-/* studio mark: work photos carry the corner logo (not the drawings, Purpose or Careers photos).
-   Renders that still have the logo baked in are listed in WM_SKIP until their clean versions arrive. */
-const WM_SKIP=/^images\/overhead\/0\d-/;
+/* studio mark: every photo slot carries the corner logo, so photos go up without it (drawings keep their own title blocks) */
 const WM='<svg class="wm" viewBox="0 -9305.5 8500 9305.5" aria-hidden="true" focusable="false"><use href="#skCorner"/></svg>';
-function wmark(ph,im,u){const on=!!u&&!/^(pur|car):/.test(ph.dataset.img)&&!WM_SKIP.test(u);let w=ph.querySelector(':scope > .wm');
+function wmark(ph,im,u){const on=!!u;let w=ph.querySelector(':scope > .wm');
   if(!on){if(w){w.remove();ph.classList.remove('wmk')}return}
   if(!w){ph.insertAdjacentHTML('beforeend',WM);w=ph.lastElementChild;ph.classList.add('wmk')}
   const t=()=>wmTone(ph,im,w);im.complete&&im.naturalWidth?t():im.addEventListener('load',t,{once:true})}
