@@ -1390,7 +1390,8 @@ else addEventListener('hashchange',route);
 const SITE='https://studiokwatra.com',TAG='Studio Kwatra';
 function setHead(page,p){
   const T={home:'Studio Kwatra | Architecture, interiors and brand studio in New Delhi',work:'Work | '+TAG,purpose:'Purpose | '+TAG,careers:'Careers | '+TAG,contact:'Start a project | '+TAG};
-  document.title=p?`${p.t}${p.type?', '+p.type.toLowerCase():''}${p.loc?' in '+p.loc:''} | ${TAG}`:(T[page]||TAG);
+  const ty=(p&&p.type||'').replace(/ & /g,' and '),tyl=/^(Pilates|QSR)\b/.test(ty)?ty:ty.charAt(0).toLowerCase()+ty.slice(1);
+  document.title=p?`${p.t}${ty?', '+tyl:''}${p.loc?' in '+p.loc:''} | ${TAG}`:(T[page]||TAG);
   if(!PATHS)return;const url=SITE+(page==='project'&&p?toURL(p.id):toURL(page==='home'?'home':page));
   const c=document.querySelector('link[rel=canonical]');if(c)c.href=url;const o=document.querySelector('meta[property="og:url"]');if(o)o.content=url}
 
