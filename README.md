@@ -63,7 +63,7 @@ Photo slot names:
 | `pur:main`, `pur:mid`, `pur:delhi` | The Purpose photos |
 | `car:team` | The team photo on Careers |
 
-**The corner logo.** The site puts the Studio Kwatra corner logo (vertical STUDIO, the orb, KWATRA) on the bottom-left of every photo slot, at about 9% of the frame's width, so no crop or screen size can cut it. It's white, and turns ink on photos with a bright corner. Drawings keep their own title blocks instead. So always upload photos **without** the logo baked in.
+**The corner logo.** The site puts the Studio Kwatra corner logo (vertical STUDIO, the orb, KWATRA) on the bottom-left of every photo slot, at about a tenth of the frame's width (a little more on tall frames), so no crop or screen size can cut it. It's white, and turns ink on photos with a bright corner. Drawings keep their own title blocks instead. So always upload photos **without** the logo baked in.
 
 Photo slots without a picture stay hidden on the live site. Brand colours (`"sw"`, as `[["Red","#D01E18"], …]`) and the voice and notes text (`p:<id>:voice`, `p:<id>:note`) fill the rest of the Identity sheet.
 

@@ -783,9 +783,10 @@ footer .u-o{transform-box:fill-box;transform-origin:center}
 }
 
 /* studio mark: every work photo carries the Studio Kwatra corner logo. The site draws it on top of the frame,
-   so whatever the crop or screen, it sits in the bottom-left corner at about 9% of the frame's width */
-.ph.wmk{container-type:inline-size}
-.wm{position:absolute;left:clamp(8px,2.6cqw,24px);bottom:clamp(8px,2.6cqw,24px);z-index:2;width:clamp(24px,8.5cqw,96px);height:auto;aspect-ratio:8500/9305.5;color:#fff;pointer-events:none;filter:drop-shadow(0 0 10px rgba(0,0,0,.16));transition:color .4s,opacity .4s}
+   so whatever the crop or screen, it sits in the bottom-left corner at about a tenth of the frame's width
+   (more on tall frames, where width alone would make it look small) */
+.ph.wmk{container-type:size}
+.wm{position:absolute;left:clamp(8px,max(2.8cqw,2.2cqh),28px);bottom:clamp(8px,max(2.8cqw,2.2cqh),28px);z-index:2;width:clamp(32px,max(10.5cqw,8cqh),120px);height:auto;aspect-ratio:8500/9305.5;color:#fff;pointer-events:none;filter:drop-shadow(0 0 10px rgba(0,0,0,.16));transition:color .4s,opacity .4s}
 .wm.ink{color:#1A0F12;filter:none}
 .room .ph .wm{opacity:var(--o,0)}
 @media (max-width:900px),(prefers-reduced-motion:reduce){.room .ph .wm{opacity:1}}
