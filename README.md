@@ -34,7 +34,7 @@ Everything you can change lives in that line:
 - `"mq"`: the moving "front door" words.
 - `"projects"`: the project list, in the order it shows on Work. Each has a title (`"t"`), a category and a type (`"cat"` and `"type"`, shown as "QSR / Loaded fries bar"), a location and a year. `"mood"` (`dawn`, `day`, `dusk` or `night`) tints the light on a concept that is still in the studio. `"st"` is the private status; it never shows on the site.
 
-A project with no cover photo shows as "In the studio now": a placeholder tile on Work, and a name in the list beside the selected work on Home, with no link. Give it a cover (`p:<id>:cover`) and it becomes a full project with its own page.
+A project with no cover photo stays off the live site; it only appears while editing. Give it a cover (`p:<id>:cover`) and it becomes a full project with its own page.
 
 ### Adding photos on GitHub
 
