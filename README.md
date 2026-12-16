@@ -54,6 +54,7 @@ Photo slot names:
 | `p:<id>:cover` | Each project's cover on Home and Work, for example `p:dunk-lab:cover` |
 | `p:<id>:hero` | The big photo at the top of a project page |
 | `p:<id>:g0`, `p:<id>:g1` … | Gallery photos on a project page, in order. Use as many as you like: the page shows every one and keeps each photo's own shape, so nothing is cropped. Captions go in `text` as `p:<id>:cap0`, `p:<id>:cap1` … |
+| `p:<id>:glay` (in `text`) | Optional editorial layout for that gallery, a list of rows read in order, e.g. `duo-l,side-r,duo-r,side-l`. `duo-l`: a large photo with a narrow one beside it. `duo-r`: a tall photo with a landscape offset beside it. `side-r` / `side-l`: one large photo with its caption beside it, right or left. `mid`: one photo, centred. `full`: one photo, full width. Photos left over after the list each get a `mid` row. Leave it out for the standard rhythm. Soft Pour uses it. |
 | `room:0`, `room:1` … | The line of rooms on Home, after the statement (captions: `room:cap0` …) |
 | `wall:0`, `wall:1` … | The two sliding rows under "Start a project" on Home (even numbers top row, odd numbers bottom row) |
 | `p:<id>:b0`, `p:<id>:b1` | Case study, Identity sheet: key artwork and the brand in use |
