@@ -83,7 +83,7 @@ For your own domain, enter it under Settings > Pages > Custom domain, then at yo
 
 ## Addresses and search
 
-Every page has its own address: `/`, `/work/`, `/purpose/`, `/careers/`, `/contact/`, and one per finished project (`/dunk-lab/`). Each address is its own copy of the page with its own title, description and share image, so search engines can list them separately. Old `#careers` style links still work and move to the new address.
+Every page has its own address: `/`, `/work/`, `/purpose/`, `/careers/`, `/contact/`, and one per finished project (`/soft-pour/`, `/fifth-bay/`, `/dunk-lab/`, `/overhead/`). A new project needs its own folder: copy one project's `index.html` into a folder named after the project's id and change the title, description, canonical and share lines at the top. Each address is its own copy of the page with its own title, description and share image, so search engines can list them separately. Old `#careers` style links still work and move to the new address.
 
 - `sitemap.xml` and `robots.txt` tell search engines what to read.
 - `og.jpg` is the picture shown when the site is shared on WhatsApp, LinkedIn and the like.
