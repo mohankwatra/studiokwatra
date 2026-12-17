@@ -30,7 +30,7 @@ Everything you can change lives in that line:
 
 - `"text"`: replacements for any text on the site. A key such as `"hero.b"` replaces the hero tagline.
 - `"img"`: photos for each frame.
-- `"contact"`: address, phone, email and Instagram.
+- `"contact"`: address, phone, email and Instagram. The address and Instagram are empty for now, so the site hides them; fill them in edit mode and they come back.
 - `"mq"`: the moving "front door" words.
 - `"projects"`: the project list, in the order it shows on Work. Each has a title (`"t"`), a category and a type (`"cat"` and `"type"`, shown as "QSR / Loaded fries bar"), a location and a year. `"mood"` (`dawn`, `day`, `dusk` or `night`) tints the light on a concept that is still in the studio. `"st"` is the private status; it never shows on the site.
 
@@ -77,7 +77,6 @@ For your own domain, enter it under Settings > Pages > Custom domain, then at yo
 
 ## Before launch
 
-- Replace the sample Instagram handle if it isn't yours (the phone number and hello@studiokwatra.com are real).
 - The careers roles are samples; the note under them says so until they're replaced.
 - The enquiry form sends through Web3Forms (web3forms.com): one email to hello@studiokwatra.com and a copy to Mohan's Gmail. The two access keys are near the bottom of `index.html` (search for `FORM_KEYS`; paste keys exactly as Web3Forms emails them, dashes included). The free plan covers 250 submissions a month. If nothing answers within 9 seconds, the visitor gets a WhatsApp link and an email link with their details already filled in, so no enquiry is lost.
 - Use your own renders and photos, not stock images.
