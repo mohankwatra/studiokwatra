@@ -13,10 +13,10 @@
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex">
 <script>try{if(localStorage.getItem('sk-theme')==='night')document.documentElement.dataset.theme='night'}catch(e){}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* Inter, served from this site (fonts/inter.woff2, variable weight and optical size, Latin; licence in fonts/OFL.txt) */
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /* VOICE: the studio, always "we"; calm, exact, architectural.
    IDEA: a drawing sheet. White paper, a 12-column drafting grid, the work held in bracketed frames.
    PICTURE: the corner logo builds, folds down into the big name as you scroll, then its light flies up and the name unfolds from it in the menu bar.
@@ -593,24 +593,24 @@ footer .u-o{transform-box:fill-box;transform-origin:center}
 .fine b{color:var(--fink);font-variant-numeric:tabular-nums;margin-right:6px}
 
 /* loader */
-#ld{position:fixed;inset:0;z-index:100;display:grid;place-items:center;cursor:pointer;background:var(--bg);transition:background-color .8s}
+#ld{position:fixed;inset:0;z-index:100;display:grid;place-items:center;cursor:pointer;background:var(--bg);transition:background-color .5s}
 #ld.s7{background-color:transparent}
-.ldf{position:absolute;width:min(70vmin,600px);height:min(70vmin,600px);transition:width .8s var(--ease),height .8s var(--ease),opacity .5s}
+.ldf{position:absolute;width:min(70vmin,600px);height:min(70vmin,600px);transition:width .45s var(--ease),height .45s var(--ease),opacity .3s}
 .s1 .ldf{width:180px;height:180px}
-.ldf i{position:absolute;width:42px;height:42px;border:0 solid var(--ink);transition:transform .6s var(--ease),opacity .5s}
+.ldf i{position:absolute;width:42px;height:42px;border:0 solid var(--ink);transition:transform .35s var(--ease),opacity .3s}
 .ldf .tl{top:0;left:0;border-top-width:8px;border-left-width:8px}.ldf .tr{top:0;right:0;border-top-width:8px;border-right-width:8px}
 .ldf .bl{bottom:0;left:0;border-bottom-width:8px;border-left-width:8px}.ldf .br{bottom:0;right:0;border-bottom-width:8px;border-right-width:8px}
 .s3 .ldf .tl{transform:translate(-40px,-40px);opacity:0}.s3 .ldf .tr{transform:translate(40px,-40px);opacity:0}.s3 .ldf .br{transform:translate(40px,40px);opacity:0}
-.ldo{position:absolute;width:112px;height:112px;border-radius:50%;background:var(--sphere);transform:scale(0);transition:transform .7s var(--ease),opacity .5s}
+.ldo{position:absolute;width:112px;height:112px;border-radius:50%;background:var(--sphere);transform:scale(0);transition:transform .4s var(--ease),opacity .3s}
 .s2 .ldo{transform:scale(1)}.s3 .ldo{transform:translate(-18px,18px) scale(1)}
 .s4 .ldf,.s4 .ldo{opacity:0}
-.ldlogo{position:absolute;width:min(46vmin,330px);opacity:0;transition:opacity .6s;transform-origin:0 0;color:var(--ink)}
+.ldlogo{position:absolute;width:min(46vmin,330px);opacity:0;transition:opacity .35s;transform-origin:0 0;color:var(--ink)}
 .s4 .ldlogo{opacity:1}
-.ldlogo .wall{transform:translateY(1400px);transition:transform .9s var(--ease)}
-.ldlogo .floor{transform:translateX(-1600px);transition:transform .9s .1s var(--ease)}
+.ldlogo .wall{transform:translateY(1400px);transition:transform .5s var(--ease)}
+.ldlogo .floor{transform:translateX(-1600px);transition:transform .5s .06s var(--ease)}
 .s4 .ldlogo .wall,.s4 .ldlogo .floor{transform:none}
-.ldglow{opacity:0;transition:opacity 1s var(--ease)}#ld.s7 .ldglow{opacity:1}
-#ld.s7 .ldlogo{transition:transform 1s var(--ease)}
+.ldglow{opacity:0;transition:opacity .6s var(--ease)}#ld.s7 .ldglow{opacity:1}
+#ld.s7 .ldlogo{transition:transform .6s var(--ease)}
 .skip{position:absolute;bottom:28px;right:32px;color:var(--ink2)}
 #ld.s7 .skip{opacity:0}
 
@@ -830,7 +830,7 @@ footer .u-o{transform-box:fill-box;transform-origin:center}
     <a class="nk" href="/work/" data-r="work">Work</a>
     <span class="sep" aria-hidden="true">/</span>
     <div class="dd"><a class="nk" href="/purpose/" data-r="purpose">Purpose</a>
-      <div class="sub glass"><a href="/purpose/#approach" data-r="purpose-approach">Approach</a><a href="/purpose/#values" data-r="purpose-values">Values</a><a href="/purpose/#sustainability" data-r="purpose-sustainability">Sustainability</a><a href="/purpose/#delhi" data-r="purpose-delhi">Rooted in Delhi</a></div></div>
+      <div class="sub glass"><a href="/purpose/#approach" data-r="purpose-approach">Approach</a><a href="/purpose/#values" data-r="purpose-values">Values</a><a href="/purpose/#sustainability" data-r="purpose-sustainability">Sustainability</a><a href="/purpose/#delhi" data-r="purpose-delhi">Melbourne and Delhi</a></div></div>
     <span class="sep" aria-hidden="true">/</span>
     <a class="nk" href="/careers/" data-r="careers">Careers</a>
   </div>
@@ -925,7 +925,7 @@ four disciplines.</h2></div>
   <div data-page="purpose" hidden>
     <div class="g12">
       <header class="phero cell"><h1 class="ptitle">Purpose</h1><p class="big2" data-k="pur.big">People forget the menu. They remember how a place made them feel. We design that feeling, and everything it takes to build it.</p></header>
-      <nav class="pnav cell cap" aria-label="On this page"><a href="/purpose/#approach" data-r="purpose-approach">Approach</a><span aria-hidden="true">/</span><a href="/purpose/#values" data-r="purpose-values">Values</a><span aria-hidden="true">/</span><a href="/purpose/#sustainability" data-r="purpose-sustainability">Sustainability</a><span aria-hidden="true">/</span><a href="/purpose/#delhi" data-r="purpose-delhi">Rooted in Delhi</a></nav>
+      <nav class="pnav cell cap" aria-label="On this page"><a href="/purpose/#approach" data-r="purpose-approach">Approach</a><span aria-hidden="true">/</span><a href="/purpose/#values" data-r="purpose-values">Values</a><span aria-hidden="true">/</span><a href="/purpose/#sustainability" data-r="purpose-sustainability">Sustainability</a><span aria-hidden="true">/</span><a href="/purpose/#delhi" data-r="purpose-delhi">Melbourne and Delhi</a></nav>
       <div class="fr pimg cell opt"><div class="ph" data-img="pur:main" data-alt="The Soft Pour shopfront, a coffee and matcha bar by Studio Kwatra"><span>Studio photo</span></div></div>
     </div>
     <section class="band g12" id="purpose-approach" aria-labelledby="h-appr">
@@ -958,7 +958,7 @@ four disciplines.</h2></div>
       </ol>
     </section>
     <section class="band g12 delhi" id="purpose-delhi" aria-labelledby="h-del">
-      <div class="dtxt cell"><h2 id="h-del">Rooted in Delhi</h2><p class="lead" data-k="delhi.lead">We design for this city's heat, dust and monsoon, and for the karigars, stone yards and workshops that build it. Jaali, lime plaster, kota and terrazzo are not a style for us; they are how a building stays cool and gets repaired.</p></div>
+      <div class="dtxt cell"><h2 id="h-del">Rooted in Melbourne, born in Delhi</h2><p class="lead" data-k="delhi.lead">We learned to design in Melbourne, where a building is judged by how well it is used and how lightly it sits on its city. We build in Delhi, for its heat, dust and monsoon, with the karigars, stone yards and workshops that make it. Jaali, lime plaster, kota and terrazzo are not a style for us; they are how a building stays cool and gets repaired.</p></div>
       <div class="dimg opt"><div class="fr"><div class="ph" data-img="pur:delhi"><span>Site or workshop photo</span></div></div></div>
     </section>
   </div>
@@ -1072,6 +1072,16 @@ const row=i=>'grid-row:'+(Math.floor(i/2)+1);
 let editing=false;
 /* addresses: on studiokwatra.com every page has its own address (/work/, /careers/, /dunk-lab/); inside Claude the same page runs on #work style links */
 const PATHS=true;
+/* smaller copies of each picture in images/sizes/600, 1200 and 1800, plus a well-compressed full-size copy in images/sizes/full (made by tools/make-sizes.py, which also writes IMGDIM):
+   every photo slot downloads the smallest copy that is still sharp at its size on that screen. Pictures not listed load at full size */
+const IMGDIM={"images/soft-pour/01-shopfront-day.webp":[2496,1662],"images/soft-pour/02-shopfront-night.webp":[2496,1662],"images/soft-pour/03-front-room.webp":[2080,1664],"images/soft-pour/04-window-seat.webp":[1330,1662],"images/soft-pour/05-the-bar.webp":[2078,1662],"images/soft-pour/06-ceiling.webp":[1365,2048],"images/soft-pour/07-banquette.webp":[2048,1638],"images/soft-pour/08-long-room.webp":[2078,1662],"images/soft-pour/09-counter.webp":[2078,1662],"images/soft-pour/drawings/a01-ground-floor-plan.webp":[1415,2000],"images/soft-pour/drawings/a02-external-elevation.webp":[2000,1415],"images/soft-pour/drawings/a03-front-room-bench-wall.webp":[2000,1415],"images/soft-pour/drawings/a04-front-room-counter-wall.webp":[2000,1415],"images/soft-pour/drawings/a05-side-seating-east-wall.webp":[2000,1415],"images/fifth-bay/01-street-front.webp":[2560,2048],"images/fifth-bay/02-from-the-door.webp":[2560,2048],"images/fifth-bay/03-the-bar.webp":[2560,1705],"images/fifth-bay/04-under-the-vaults.webp":[1705,2560],"images/fifth-bay/05-banquette.webp":[2560,2048],"images/fifth-bay/06-booth.webp":[1705,2560],"images/fifth-bay/07-round-room.webp":[1705,2560],"images/fifth-bay/08-dining-room.webp":[2560,1705],"images/fifth-bay/drawings/a01-ground-floor-plan.webp":[1725,2400],"images/fifth-bay/drawings/a02-reflected-ceiling-plan.webp":[1816,2400],"images/fifth-bay/drawings/e01-street-front.webp":[2400,1436],"images/fifth-bay/drawings/e02-feature-wall.webp":[2400,1225],"images/fifth-bay/drawings/e03-banquette-wall.webp":[2400,1305],"images/fifth-bay/drawings/e04-booth-wall.webp":[2400,1302],"images/fifth-bay/drawings/s01-long-section.webp":[2400,1370],"images/fifth-bay/drawings/s02-cross-section.webp":[2400,1318],"images/dunk-lab/01-facade.webp":[1692,930],"images/dunk-lab/02-the-line.webp":[1692,930],"images/dunk-lab/03-receipt.webp":[1024,1536],"images/dunk-lab/04-built-by.webp":[1586,992],"images/dunk-lab/05-upstairs.webp":[1692,930],"images/dunk-lab/06-uniform.webp":[1374,1145],"images/dunk-lab/07-carrier.webp":[1536,1024],"images/dunk-lab/08-bag.webp":[1328,1184],"images/dunk-lab/09-instagram.webp":[1024,1536],"images/dunk-lab/10-pin-and-label.webp":[1586,992],"images/dunk-lab/11-posters.webp":[1586,992],"images/dunk-lab/12-queso-line.webp":[1536,1024],"images/dunk-lab/13-shutter.webp":[1536,1024],"images/home/day-interior.webp":[2400,1800],"images/home/dunk-lab-night.webp":[1586,992],"images/home/evening-interior.webp":[2400,1800],"images/overhead/01-shopfront-day.webp":[1181,864],"images/overhead/02-shopfront-night.webp":[1181,864],"images/overhead/03-reception.webp":[2304,1728],"images/overhead/04-reformer-room.webp":[2578,1450],"images/overhead/05-feature-wall.webp":[2533,1425],"images/overhead/06-storage-wall.webp":[2079,1247],"images/overhead/07-lockers.webp":[1709,1740],"images/overhead/drawings/a01-ground-floor-plan.png":[2400,3395],"images/overhead/drawings/a02-external-elevation.png":[2400,1696],"images/overhead/drawings/a03-hall-north-wall.png":[2400,1696],"images/overhead/drawings/a04-changing-room-north-wall.png":[2400,1696]};
+const SZW=[600,1200,1800];
+const imgSet=u0=>{const d=IMGDIM[u0];if(!d)return '';const p=x=>PATHS?'/'+x:x,b=u0.slice(7).replace(/\.\w+$/,'');return SZW.filter(w=>w<d[0]).concat('full').map(w=>p(`images/sizes/${w}/${b}.webp`)+' '+(w==='full'?d[0]:w)+'w').join(', ')};
+/* the width the picture is drawn at: the slot's width, or more when the slot crops it to fill its height.
+   The rooms line is always moving, so it takes a copy a step smaller */
+function fitImg(im){const d=IMGDIM[im.dataset.u],ph=im.parentElement,r=ph.getBoundingClientRect();if(!d||!r.width)return;const w=Math.ceil(Math.max(r.width,r.height*d[0]/d[1])*(ph.closest('.room')?.66:1));if(!(w<=+im.dataset.w)){im.dataset.w=w;im.sizes=w+'px'}}
+function fitImgs(){$$('.ph.has-img > img[srcset]').forEach(fitImg)}
+let fitT;addEventListener('resize',()=>{clearTimeout(fitT);fitT=setTimeout(fitImgs,250)});
 const toURL=n=>{if(!PATHS)return '#'+n;if(!n||n==='home')return '/';const m=n.match(/^purpose-(.+)$/);return m?'/purpose/#'+m[1]:'/'+n+'/'};
 function here(){if(!PATHS)return decodeURIComponent(location.hash.slice(1))||'home';
   const p=decodeURIComponent(location.pathname).replace(/(^|\/)index\.html$/,'').replace(/^\/+|\/+$/g,''),hs=decodeURIComponent(location.hash.slice(1));
@@ -1101,8 +1111,16 @@ function wmTone(ph,im,w){try{const iw=im.naturalWidth,ih=im.naturalHeight;let fw
   w.classList.toggle('ink',L/(d.length/4)>175)}catch(e){}}
 let wmT=0;addEventListener('resize',()=>{clearTimeout(wmT);wmT=setTimeout(()=>$$('.wm').forEach(w=>{const ph=w.parentElement,im=ph.querySelector(':scope > img');if(im)wmTone(ph,im,w)}),300)});
 function applyImg(root=document){$$('[data-img]',root).forEach(ph=>{const u0=safeUrl(CONTENT.img[ph.dataset.img]),u=u0&&PATHS&&u0.startsWith('images/')?'/'+u0:u0;let im=ph.querySelector(':scope > img');
-  if(u){if(!im){im=document.createElement('img');im.alt=ph.dataset.alt||'';im.decoding='async';if(ph.closest('.gal,.grid'))im.loading='lazy';ph.prepend(im)}if(im.getAttribute('src')!==u)im.src=u;ph.classList.add('has-img');wmark(ph,im,u0);
-    if(ph.closest('.gal,.wall')){const fit=()=>{if(im.naturalWidth){ph.style.setProperty('--ar',im.naturalWidth+'/'+im.naturalHeight);ph.classList.add('ar')}};im.complete?fit():im.addEventListener('load',fit,{once:true})}}
+  if(u){if(!im){im=document.createElement('img');im.alt=ph.dataset.alt||'';im.decoding='async';
+      /* only the first picture on the page loads straight away; the rest load as they come near the screen */
+      const lead=!ph.classList.contains('dy')&&((ph.closest('.hero-pic')&&here()==='home')||/:hero$/.test(ph.dataset.img));
+      if(lead)im.fetchPriority='high';else{im.loading='lazy';if(ph.classList.contains('dy'))im.fetchPriority='low'}ph.prepend(im)}
+    const ss=imgSet(u0),d=IMGDIM[u0];
+    if(im.dataset.u!==u0){im.dataset.u=u0;delete im.dataset.w;if(ss){im.sizes='(max-width:900px) 100vw, 60vw';im.srcset=ss}else im.removeAttribute('srcset')}
+    if(ss)fitImg(im);
+    if(im.getAttribute('src')!==u)im.src=u;ph.classList.add('has-img');wmark(ph,im,u0);
+    if(ph.closest('.gal,.wall')&&d){ph.style.setProperty('--ar',d[0]+'/'+d[1]);ph.classList.add('ar')}
+    else if(ph.closest('.gal,.wall')){const fit=()=>{if(im.naturalWidth){ph.style.setProperty('--ar',im.naturalWidth+'/'+im.naturalHeight);ph.classList.add('ar')}};im.complete?fit():im.addEventListener('load',fit,{once:true})}}
   else{if(im)im.remove();wmark(ph,null,'');ph.classList.remove('has-img','ar');ph.style.removeProperty('--ar')}});
   /* photo slots marked opt only show once they have a picture (always while editing) */
   $$('.opt',root).forEach(o=>{o.hidden=!editing&&!SHOWALL&&!o.querySelector('.ph.has-img')})}
@@ -1191,8 +1209,9 @@ function projFrame(){
 function drawHTML(p,id){
   const ks=imgIdx(`p:${p.id}:dw`).sort((a,b)=>a-b);if(!ks.length)return '';
   const src=u=>PATHS&&u.startsWith('images/')?'/'+u:u,tall=CONTENT.text[`p:${p.id}:dwtall`]||'',wl=CONTENT.text[`p:${p.id}:dwwide`];
-  const items=ks.map((k,j)=>{const u=src(safeUrl(CONTENT.img[`p:${p.id}:dw${k}`])),l=CONTENT.text[`p:${p.id}:dwl${k}`]||'Drawing',n=CONTENT.text[`p:${p.id}:dwn${k}`]||'A-'+String(j+1).padStart(2,'0');
-    return {n,l,h:`<figure class="dw${tall.split(',').includes(String(k))?' tall':''}${(wl!=null?wl.split(',').includes(String(k)):(j%3===0||(j===ks.length-1&&j%3===1)))?' wide':''}"><a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="${esc(p.t+': '+l)}" loading="lazy" decoding="async"></a><figcaption><i>${n}</i><span data-k="p:${id}:dwl${k}">${esc(l)}</span></figcaption></figure>`}});
+  const items=ks.map((k,j)=>{const u0=safeUrl(CONTENT.img[`p:${p.id}:dw${k}`]),u=src(u0),ss=imgSet(u0),l=CONTENT.text[`p:${p.id}:dwl${k}`]||'Drawing',n=CONTENT.text[`p:${p.id}:dwn${k}`]||'A-'+String(j+1).padStart(2,'0');
+    wide=wl!=null?wl.split(',').includes(String(k)):(j%3===0||(j===ks.length-1&&j%3===1));
+    return {n,l,h:`<figure class="dw${tall.split(',').includes(String(k))?' tall':''}${wide?' wide':''}"><a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" ${ss?`srcset="${esc(ss)}" sizes="${wide?'(max-width:900px) 100vw, 92vw':'(max-width:900px) 100vw, 46vw'}" `:''}alt="${esc(p.t+': '+l)}" loading="lazy" decoding="async"></a><figcaption><i>${n}</i><span data-k="p:${id}:dwl${k}">${esc(l)}</span></figcaption></figure>`}});
   const note=CONTENT.text[`p:${p.id}:dwnote`];
   const reg=`<div class="dwreg"><p class="ids-k">Drawing register</p><ol>${items.map(x=>`<li><i>${x.n}</i><span>${esc(x.l)}</span></li>`).join('')}</ol>${note?`<p data-k="p:${id}:dwnote">${esc(note)}</p>`:''}</div>`;
   return `<section class="cs" id="cs-drawings"><h2>Drawings</h2><div class="dws">${items.map(x=>x.h).join('')}${reg}</div></section>`}
@@ -1441,7 +1460,7 @@ function route(){
   $$('.nk,.menu a,.t2 a').forEach(a=>{const t=a.dataset.r||a.getAttribute('href').slice(1);(t===top&&!a.classList.contains('s'))?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
   setMenu(false);setHead(page,page==='project'?P.find(x=>x.id===h):null);
   if(anchor)requestAnimationFrame(()=>anchor.scrollIntoView({behavior:'auto'}));else window.scrollTo(0,0);
-  watchCmps();frame();
+  watchCmps();frame();fitImgs();
 }
 if(PATHS){document.addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest('a[data-r]');if(!a||a.target)return;e.preventDefault();go(a.dataset.r)});addEventListener('popstate',route)}
 else addEventListener('hashchange',route);
@@ -1514,7 +1533,7 @@ function loader(){
   const done=()=>{document.body.classList.add('ready');frame()};
   if(seen||reduce){ld.remove();done();return}
   try{sessionStorage.setItem('sk-ld3','1')}catch(err){}
-  const T=[[100,'s1'],[750,'s2'],[1250,'s3'],[1700,'s4']].map(([t,c])=>setTimeout(()=>ld.classList.add(c),t));
+  const T=[[40,'s1'],[320,'s2'],[540,'s3'],[760,'s4']].map(([t,c])=>setTimeout(()=>ld.classList.add(c),t));
   let ended=false;
   const grow=()=>{
     const L=$('#ldLogo'),lr=L.getBoundingClientRect(),hr=words.getBoundingClientRect(),k=hr.width/lr.width;
@@ -1522,8 +1541,8 @@ function loader(){
     ld.classList.add('s7');
   };
   const end=()=>{if(ended)return;ended=true;T.forEach(clearTimeout);done();ld.style.opacity='0';ld.style.transition='opacity .35s';setTimeout(()=>ld.remove(),400)};
-  T.push(setTimeout(()=>{if(document.body.dataset.page==='home'&&scrollY<10)grow();else ld.style.background='transparent'},2800));
-  T.push(setTimeout(end,3900));
+  T.push(setTimeout(()=>{if(document.body.dataset.page==='home'&&scrollY<10)grow();else ld.style.background='transparent'},1250));
+  T.push(setTimeout(end,1850));
   ld.addEventListener('click',end);
 }
 
@@ -1704,7 +1723,8 @@ function setupEditor(){
   }catch(err){}
 })();
 
-/* first paint */
+/* first paint. Every page stays hidden until the router shows the right one, so no hidden page starts loading its pictures */
+$$('[data-page]').forEach(s=>{if(s!==document.body)s.hidden=true});
 applyText();applyImg();renderCmps();renderHomeGrid();renderRooms();renderWall();renderMq();renderContact();splitStmt();
 fixLinks();route();loader();
 }

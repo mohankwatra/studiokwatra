@@ -1,6 +1,6 @@
 # Studio Kwatra — website
 
-The whole site is one file, `index.html`. Its styles, scripts and logo drawings are all inside it. The only thing it loads from outside is the Inter font from Google Fonts.
+The whole site is one file, `index.html`. Its styles, scripts and logo drawings are all inside it. It loads nothing from outside: the Inter font is in `fonts/` (licence in `fonts/OFL.txt`). The only outside call is the enquiry form sending to Web3Forms.
 
 ## Pages
 
@@ -44,6 +44,10 @@ A project with no cover photo stays off the live site; it only appears while edi
 ```json
 "img":{"hero:main":"images/hero.jpg","p:pilates-studio:cover":"images/pilates-studio/01-cover.webp"}
 ```
+
+3. Run `python3 tools/make-sizes.py` from the top of the repo (it needs Pillow: `pip install pillow`). It makes the smaller copies in `images/sizes/` and tells every page about them. Skip it and the photo still works, it just loads at full size.
+
+**Why the copies.** Each photo slot downloads the smallest copy that is still sharp at its size on that screen: 600, 1200 or 1800 px wide, or a well-compressed full-size copy. Your originals stay as they are, as the master files. Only the first photo on a page loads straight away; the rest load as they come near the screen. A first visit to the home page is about 0.5 MB before the visitor scrolls, against 14.5 MB before.
 
 Photo slot names:
 
