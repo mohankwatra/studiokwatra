@@ -9,13 +9,15 @@ For each picture in images/ (not images/sizes/) it writes copies 600, 1200 and
 1800 pixels wide to images/sizes/<width>/<same path>.webp, skipping any width
 the picture is already narrower than, and a full-size copy, well compressed, to
 images/sizes/full/. The site serves these copies; the originals stay as they
-are, as the master files. Then it writes every picture's size into
+are, as the master files. For each photo (not drawings) it also makes a preview
+20 pixels across, written into the page itself, which the site shows blurred
+while the photo loads. Then it writes every picture's size into
 the IMGDIM line of each index.html (and 404.html), so each photo slot on the
 site downloads the smallest copy that still looks sharp on that screen.
 Pictures it doesn't know about still work: they load at full size.
 Needs Pillow (pip install pillow).
 """
-import json, os, re, sys
+import base64, io, json, os, re, sys
 from concurrent.futures import ProcessPoolExecutor
 from PIL import Image
 
@@ -46,6 +48,13 @@ def make(rel):
         drawing = '/drawings/' in rel
         im = im.convert('RGBA' if im.mode in ('RGBA', 'LA', 'P') and not drawing else 'RGB')
         made = 0
+        lq = None
+        if not drawing:
+            t = im.convert('RGB')
+            t.thumbnail((20, 20), Image.LANCZOS)
+            buf = io.BytesIO()
+            t.save(buf, 'WEBP', quality=50, method=6)
+            lq = 'data:image/webp;base64,' + base64.b64encode(buf.getvalue()).decode()
         for tw in [x for x in WIDTHS if x < w] + ['full']:
             out = os.path.join(ROOT, sized_path(rel, tw))
             if os.path.exists(out) and os.path.getmtime(out) >= os.path.getmtime(src):
@@ -58,7 +67,7 @@ def make(rel):
                 with open(src, 'rb') as a, open(out, 'wb') as b:
                     b.write(a.read())
             made += 1
-    return rel, [w, h], made
+    return rel, ([w, h, lq] if lq else [w, h]), made
 
 
 def main():
