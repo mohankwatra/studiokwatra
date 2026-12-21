@@ -42,7 +42,7 @@ A project with no cover photo stays off the live site; it only appears while edi
 2. In the `sk-content` line, add it to `"img"`:
 
 ```json
-"img":{"hero:main":"images/hero.jpg","p:pilates-studio:cover":"images/pilates-studio/01-cover.webp"}
+"img":{"hero:bleed":"images/hero.jpg","p:pilates-studio:cover":"images/pilates-studio/01-cover.webp"}
 ```
 
 3. Run `python3 tools/make-sizes.py` from the top of the repo (it needs Pillow: `pip install pillow`). It makes the smaller copies in `images/sizes/` and tells every page about them. Skip it and the photo still works, it just loads at full size.
@@ -53,8 +53,9 @@ Photo slot names:
 
 | Slot | Where it shows |
 |---|---|
-| `hero:main` | The framed photo on the first screen: the night view |
-| `hero:day` | The same view by day. It fades in when you point at the photo, or tap it on a phone, so render both from the same camera |
+| `hero:bleed` | The full-screen photo on the first screen, on a laptop or larger: landscape and dark, since the name and the tagline sit on it in white. Now The Fifth Bay bar |
+| `hero:bleedm` | The same on a phone: an upright, dark photo. Now The Fifth Bay under the vaults |
+| `hero:main`, `hero:day` | The old framed night and day photos. The full-screen hero doesn't show them; they stay in case it goes back |
 | `p:<id>:cover` | Each project's cover on Home and Work, for example `p:dunk-lab:cover` |
 | `p:<id>:hero` | The big photo at the top of a project page |
 | `p:<id>:g0`, `p:<id>:g1` … | Gallery photos on a project page, in order. Use as many as you like: the page shows every one and keeps each photo's own shape, so nothing is cropped. Captions go in `text` as `p:<id>:cap0`, `p:<id>:cap1` … |
