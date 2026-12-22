@@ -32,7 +32,7 @@ Everything you can change lives in that line:
 - `"img"`: photos for each frame.
 - `"contact"`: address, phone, email and Instagram. The address and Instagram are empty for now, so the site hides them; fill them in edit mode and they come back.
 - `"mq"`: the moving "front door" words.
-- `"projects"`: the project list, in the order it shows on Work. Each has a title (`"t"`), a category and a type (`"cat"` and `"type"`, shown as "QSR / Loaded fries bar"), a location and a year. `"mood"` (`dawn`, `day`, `dusk` or `night`) tints the light on a concept that is still in the studio. `"st"` is the private status; it never shows on the site.
+- `"projects"`: the project list, in the order it shows on Work. Each has a title (`"t"`), a category and a type (`"cat"` and `"type"`, shown as "Fast casual / Loaded fries bar"), a location and a year. `"mood"` (`dawn`, `day`, `dusk` or `night`) tints the light on a concept that is still in the studio. `"st"` is the private status; it never shows on the site.
 
 A project with no cover photo stays off the live site; it only appears while editing. Give it a cover (`p:<id>:cover`) and it becomes a full project with its own page.
 
@@ -89,7 +89,7 @@ For your own domain, enter it under Settings > Pages > Custom domain, then at yo
 
 ## Addresses and search
 
-Every page has its own address: `/`, `/work/`, `/purpose/`, `/careers/`, `/contact/`, and one per finished project (`/soft-pour/`, `/fifth-bay/`, `/dunk-lab/`, `/overhead/`). A new project needs its own folder: copy one project's `index.html` into a folder named after the project's id and change the title, description, canonical and share lines at the top. Each address is its own copy of the page with its own title, description and share image, so search engines can list them separately. Old `#careers` style links still work and move to the new address.
+Every page has its own address: `/`, `/work/`, `/purpose/`, `/careers/`, `/contact/`, and one per finished project (`/soft-pour/`, `/fifth-bay/`, `/dunk-lab/`, `/overhead/`). A new project needs its own folder: copy one project's `index.html` into a folder named after the project's id and change the title, description, canonical and share lines at the top. Then add the same title to `PT` in `setHead` (in the script), so the tab keeps it when a visitor arrives from another page. The Practice page keeps the address `/purpose/`. Each address is its own copy of the page with its own title, description and share image, so search engines can list them separately. Old `#careers` style links still work and move to the new address.
 
 - `sitemap.xml` and `robots.txt` tell search engines what to read.
 - `og.jpg` is the picture shown when the site is shared on WhatsApp, LinkedIn and the like.
