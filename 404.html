@@ -87,8 +87,9 @@ svg.mk{display:block;width:100%;height:auto;fill:currentColor;overflow:visible}
 .tcols,.fcols{position:absolute;inset:0}
 .cols i,.tcols i{border-left:1px solid var(--line)}.cols i:nth-child(even),.tcols i:nth-child(even){border-left-color:var(--line2)}.cols i:last-child,.tcols i:last-child{border-right:1px solid var(--line)}
 .fcols i{border-left:1px solid var(--fline)}.fcols i:nth-child(even){border-left-color:transparent}.fcols i:last-child{border-right:1px solid var(--fline)}
-.bgfield{position:fixed;inset:0;z-index:-1;opacity:0;transition:opacity .9s;background:radial-gradient(38% 48% at 24% 42%,color-mix(in srgb,var(--l2) 78%,transparent) 0%,transparent 70%),radial-gradient(34% 44% at 76% 30%,color-mix(in srgb,var(--l4) 50%,transparent) 0%,transparent 70%),radial-gradient(44% 54% at 62% 84%,color-mix(in srgb,var(--l3) 65%,transparent) 0%,transparent 72%),linear-gradient(135deg,color-mix(in srgb,var(--l1) 50%,#fff) 0%,color-mix(in srgb,var(--l2) 42%,#fff) 50%,color-mix(in srgb,var(--l3) 38%,#fff) 100%);background-size:150% 150%,150% 150%,160% 160%,100% 100%;animation:drift 30s ease-in-out infinite alternate}
-[data-page=contact] .bgfield{opacity:1}
+.bgfield{position:fixed;inset:0;z-index:-1;opacity:0;transition:opacity .9s;background:radial-gradient(38% 48% at 24% 42%,color-mix(in srgb,var(--l2) 78%,transparent) 0%,transparent 70%),radial-gradient(34% 44% at 76% 30%,color-mix(in srgb,var(--l4) 50%,transparent) 0%,transparent 70%),radial-gradient(44% 54% at 62% 84%,color-mix(in srgb,var(--l3) 65%,transparent) 0%,transparent 72%),linear-gradient(135deg,color-mix(in srgb,var(--l1) 50%,#fff) 0%,color-mix(in srgb,var(--l2) 42%,#fff) 50%,color-mix(in srgb,var(--l3) 38%,#fff) 100%);background-size:150% 150%,150% 150%,160% 160%,100% 100%}
+[data-page=contact] .bgfield{opacity:1;will-change:transform;animation:bgpan 30s ease-in-out infinite alternate}
+@keyframes bgpan{from{transform:none}to{transform:scale(1.1) translate(-3%,-2%)}}
 [data-theme=night] .bgfield{background:radial-gradient(38% 48% at 24% 42%,color-mix(in srgb,var(--l2) 62%,transparent) 0%,transparent 70%),radial-gradient(34% 44% at 76% 30%,color-mix(in srgb,var(--l4) 58%,transparent) 0%,transparent 70%),radial-gradient(44% 54% at 62% 84%,color-mix(in srgb,var(--l3) 55%,transparent) 0%,transparent 72%),linear-gradient(135deg,#120F14 0%,#0C0C10 100%);background-size:150% 150%,150% 150%,160% 160%,100% 100%}
 @keyframes drift{from{background-position:0 0,100% 0,50% 100%,0 0}to{background-position:30% 40%,60% 50%,20% 40%,0 0}}
 main{position:relative;z-index:1}
@@ -234,14 +235,7 @@ h2{font-size:clamp(34px,4.6vw,72px);line-height:.98}
 .dg-orb{animation:breathe 7s ease-in-out infinite}
 .dg-rip{opacity:0}
 .dg-svg .mdraw{stroke-dasharray:1;stroke-dashoffset:var(--d,1)}
-.dg-svg .dc{transition:opacity .45s;animation:dcA 11s ease-in-out infinite alternate}
-.dg-svg .dc1{animation-name:dcB;animation-duration:13s}.dg-svg .dc2{animation-name:dcC;animation-duration:12s}.dg-svg .dc3{animation-name:dcD;animation-duration:14s}
-@keyframes dcA{0%{transform:translate(0,0)}50%{transform:translate(-7px,-5px)}100%{transform:translate(5px,6px)}}
-@keyframes dcB{0%{transform:translate(0,0)}50%{transform:translate(8px,-4px)}100%{transform:translate(-4px,7px)}}
-@keyframes dcC{0%{transform:translate(0,0)}50%{transform:translate(-6px,7px)}100%{transform:translate(6px,-5px)}}
-@keyframes dcD{0%{transform:translate(0,0)}50%{transform:translate(7px,6px)}100%{transform:translate(-6px,-6px)}}
-.dg-svg .m1{animation:m1 7s linear infinite}.dg-svg .m2{animation:m2 9s linear infinite}.dg-svg .m3{animation:m3 8s linear infinite}
-@keyframes m1{to{stroke-dashoffset:-68}}@keyframes m2{to{stroke-dashoffset:72}}@keyframes m3{to{stroke-dashoffset:-72}}
+.dg-svg .dc{transition:opacity .45s}
 .dg-svg .hit{fill:url(#g-live);fill-opacity:0;stroke:none;pointer-events:fill;transition:fill-opacity .45s}
 .dg-svg .dc:hover .hit{fill-opacity:.14}
 .dg-svg .ring{transition:stroke-width .3s}
@@ -371,7 +365,7 @@ figure{margin:0}
 .fin-in{position:sticky;top:0;height:100svh;overflow:hidden;--fm:0px;
   /* the ball stays inside its own section; while the section's top edge is on screen, the top fades out so it blends into the sheet above */
   -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 var(--fm));mask-image:linear-gradient(to bottom,transparent 0,#000 var(--fm))}
-.fin-orb{position:absolute;left:50%;top:30%;width:min(12vw,120px);aspect-ratio:1;border-radius:50%;background:var(--sphere);box-shadow:0 0 70px 14px rgba(254,150,120,.32);transform:translate(-50%,-50%) scale(.75)}
+.fin-orb{position:absolute;left:50%;top:30%;width:min(12vw,120px);aspect-ratio:1;border-radius:50%;background:var(--sphere);box-shadow:0 0 70px 14px rgba(254,150,120,.32);transform:translate(-50%,-50%) scale(.75);will-change:transform}
 .fin-h{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;text-align:center;opacity:0;transition:opacity .8s;color:#1A0F12;padding:0 var(--gut)}
 .fin-h.on{opacity:1}
 .fin-h h2{font-size:clamp(52px,9vw,156px);letter-spacing:-.035em}
@@ -492,11 +486,8 @@ figure{margin:0}
 .give-svg .gdraw,.give-svg .gmask{stroke-dasharray:1;stroke-dashoffset:var(--d,1)}
 .give-svg .glbl{font:650 15px/1 Inter,system-ui,sans-serif;letter-spacing:.14em;fill:var(--ink2)}
 .give-svg .gr{transform-box:view-box;transform-origin:50% 50%}
-.give-svg .gm1{animation:gm1 12s linear infinite}.give-svg .gm2{animation:gm2 16s linear infinite}
-@keyframes gm1{to{stroke-dashoffset:-76}}@keyframes gm2{to{stroke-dashoffset:66}}
-.give-svg .gorb{transform-box:fill-box;transform-origin:center;animation:breathe 7s ease-in-out infinite}
+.give-svg .gorb{transform-box:fill-box;transform-origin:center}
 .give-svg .grip{transform-box:fill-box;transform-origin:center;opacity:0}
-.give.lit .grip{animation:grip 7.2s cubic-bezier(.2,.6,.3,1) infinite}
 @keyframes grip{0%{transform:scale(1);opacity:.55}100%{transform:scale(6.6);opacity:0}}
 .delhi .dtxt{grid-column:1/span 5;display:flex;flex-direction:column;gap:26px;align-self:center}
 .delhi .dimg{grid-column:7/span 6;padding-inline:14px}.delhi .dimg .ph{aspect-ratio:4/5}
@@ -1124,8 +1115,9 @@ const imgSet=u0=>{const d=IMGDIM[u0];if(!d)return '';const p=x=>PATHS?'/'+x:x,b=
 function lqHold(ph,im,d){
   if(!(d&&d[2])){ph.classList.remove('lq');ph.style.removeProperty('--lq');return}
   ph.style.setProperty('--lq',`url("${d[2]}")`);ph.classList.add('lq');
-  const t0=performance.now();im.classList.add('lqi');im.classList.remove('ld');
-  const done=()=>{if(performance.now()-t0<80){im.classList.remove('lqi');return}im.classList.add('ld');setTimeout(()=>im.classList.remove('lqi','ld'),420)};
+  const t0=performance.now(),u=im.dataset.u;im.classList.add('lqi');im.classList.remove('ld');
+  const clear=()=>{if(im.dataset.u===u){ph.classList.remove('lq');ph.style.removeProperty('--lq')}};
+  const done=()=>{if(performance.now()-t0<80){im.classList.remove('lqi');clear();return}im.classList.add('ld');setTimeout(()=>{im.classList.remove('lqi','ld');clear()},420)};
   im.addEventListener('load',done,{once:true});im.addEventListener('error',()=>im.classList.remove('lqi'),{once:true});
 }
 /* the width the picture is drawn at: the slot's width, or more when the slot crops it to fill its height.
@@ -1151,16 +1143,21 @@ const WM='<svg class="wm" viewBox="0 -9305.5 8500 9305.5" aria-hidden="true" foc
 function wmark(ph,im,u){const on=!!u;let w=ph.querySelector(':scope > .wm');
   if(!on){if(w){w.remove();ph.classList.remove('wmk')}return}
   if(!w){ph.insertAdjacentHTML('beforeend',WM);w=ph.lastElementChild;ph.classList.add('wmk')}
-  const t=()=>wmTone(ph,im,w);im.complete&&im.naturalWidth?t():im.addEventListener('load',t,{once:true})}
+  wmCheck(ph,im,w)}
+/* the check waits until the photo is decoded and the browser is idle, so it never lands in a scroll frame */
+function wmCheck(ph,im,w){const go=()=>{if(w.isConnected&&im.naturalWidth)wmTone(ph,im,w)},
+    later=()=>window.requestIdleCallback?requestIdleCallback(go,{timeout:1500}):setTimeout(go,200),
+    ready=()=>(im.decode?im.decode().catch(()=>{}):Promise.resolve()).then(later);
+  im.complete&&im.naturalWidth?ready():im.addEventListener('load',ready,{once:true})}
 /* the logo is white, and turns ink when the corner of the photo it sits on is bright */
-function wmTone(ph,im,w){try{const iw=im.naturalWidth,ih=im.naturalHeight;let fw=ph.clientWidth,fh=ph.clientHeight;if(!iw||!fw||!fh)return;
+function wmTone(ph,im,w,el=im){try{const iw=im.naturalWidth,ih=im.naturalHeight;let fw=ph.clientWidth,fh=ph.clientHeight;if(!iw||!fw||!fh)return;
   if(ph.closest('.room')&&!matchMedia('(max-width:900px)').matches)fw=.9*fh;
-  const cs=getComputedStyle(im);let x0=0,y1=1,vw=1,vh=1;
+  const cs=getComputedStyle(el);let x0=0,y1=1,vw=1,vh=1;
   if(cs.objectFit==='cover'){const s=Math.max(fw/iw,fh/ih),p=cs.objectPosition.split(' ').map(v=>parseFloat(v)/100);vw=Math.min(1,fw/s/iw);vh=Math.min(1,fh/s/ih);x0=(1-vw)*(isNaN(p[0])?.5:p[0]);y1=(1-vh)*(isNaN(p[1])?.5:p[1])+vh}
   const sw=.16*vw*iw,sh=.2*vh*ih,c=document.createElement('canvas');c.width=c.height=12;const x=c.getContext('2d',{willReadFrequently:true});
   x.drawImage(im,x0*iw,y1*ih-sh,sw,sh,0,0,12,12);const d=x.getImageData(0,0,12,12).data;let L=0;for(let i=0;i<d.length;i+=4)L+=.2126*d[i]+.7152*d[i+1]+.0722*d[i+2];
   w.classList.toggle('ink',L/(d.length/4)>175)}catch(e){}}
-let wmT=0;addEventListener('resize',()=>{clearTimeout(wmT);wmT=setTimeout(()=>$$('.wm').forEach(w=>{const ph=w.parentElement,im=ph.querySelector(':scope > img');if(im)wmTone(ph,im,w)}),300)});
+let wmT=0;addEventListener('resize',()=>{clearTimeout(wmT);wmT=setTimeout(()=>$$('.wm').forEach(w=>{const ph=w.parentElement,im=ph.querySelector(':scope > img');if(im)wmCheck(ph,im,w)}),300)});
 function applyImg(root=document){$$('[data-img]',root).forEach(ph=>{const u0=safeUrl(CONTENT.img[ph.dataset.img]),u=u0&&PATHS&&u0.startsWith('images/')?'/'+u0:u0;let im=ph.querySelector(':scope > img');
   if(u){if(!im){im=document.createElement('img');im.alt=ph.dataset.alt||'';im.decoding='async';
       /* only the first picture on the page loads straight away; the rest load as they come near the screen */
@@ -1412,7 +1409,7 @@ function footFrame(){
 const dgFig=$('#dgFig'),dgC0=$('#dgC0'),dgMasks=$$('#dgFig .mdraw'),dgLbls=$$('#dgFig .dlbl'),dgSig=$('#dgFig .dsig');
 const dgLoop=$('#dgLoop'),dgArrow=$('#dgArrow');
 function dgFrame(){
-  const dr=dgFig.getBoundingClientRect(),dp=reduce?1:clamp((innerHeight*.92-dr.top)/(dr.height*.85));
+  const dr=dgFig.getBoundingClientRect();if(dr.bottom<-80||dr.top>innerHeight+80)return;const dp=reduce?1:clamp((innerHeight*.92-dr.top)/(dr.height*.85));
   dgC0.style.setProperty('--d',1-eout(clamp(dp/.32)));
   dgMasks.forEach((m,j)=>m.style.setProperty('--d',1-eout(clamp((dp-.08-j*.08)/.32))));
   dgLbls.forEach((l,i)=>{const o=clamp((dp-.34-i*.06)/.14);l.style.opacity=o;l.style.transform=`translateY(${((1-o)*16).toFixed(1)}px)`});
@@ -1485,7 +1482,7 @@ function wallFrame(){if(reduce||wallSec.hidden)return;const r=wallSec.getBoundin
 
 /* scroll-linked moments */
 const fin=$('#finale'),finIn=$('.fin-in'),finOrb=$('#finOrb'),finH=$('#finH');
-let lastSheet='';
+let lastSheet='',finFm='';
 function frame(){
   footFrame();
   const pg=document.body.dataset.page;
@@ -1501,7 +1498,9 @@ function frame(){
   const fr=fin.getBoundingClientRect(),r0=finOrb.offsetWidth*.375,start=innerHeight*.7-r0-56;
   const fp=clamp((start-fr.top)/(innerHeight*.85)),fe=eio(fp);
   const need=Math.hypot(innerWidth,innerHeight)/Math.max(1,finOrb.offsetWidth)*1.15;
-  if(!reduce){finOrb.style.top=lerp(30,50,fe)+'%';finOrb.style.transform=`translate(-50%,-50%) scale(${.75+fe*need})`;finIn.style.setProperty('--fm',clamp(fr.top,0,innerHeight*.18).toFixed(0)+'px')}
+  /* the ball sinks from 30% to 50% of the panel by transform, so no frame has to redo the layout */
+  if(!reduce){finOrb.style.transform=`translate(-50%,-50%) translateY(${(fe*20).toFixed(2)}svh) scale(${(.75+fe*need).toFixed(4)})`;
+    const fm=clamp(fr.top,0,innerHeight*.18).toFixed(0)+'px';if(fm!==finFm){finFm=fm;finIn.style.setProperty('--fm',fm)}}
   finH.classList.toggle('on',reduce||fp>.78);
 }
 let ticking=false;
