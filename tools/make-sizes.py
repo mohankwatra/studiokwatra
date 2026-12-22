@@ -45,7 +45,7 @@ def make(rel):
     with Image.open(src) as im:
         im.load()
         w, h = im.size
-        drawing = '/drawings/' in rel
+        drawing = '/drawings/' in rel or '/brand/' in rel   # logo panels stay crisp, with no blurred preview
         im = im.convert('RGBA' if im.mode in ('RGBA', 'LA', 'P') and not drawing else 'RGB')
         made = 0
         lq = None
