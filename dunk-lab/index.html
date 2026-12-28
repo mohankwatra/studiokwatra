@@ -1111,7 +1111,7 @@ Kitchen closed. Fries resting.</p><p class="vt"><i>4</i><span>Voice</span></p></
           <fieldset class="venue full"><legend class="cap">What type of space are you creating?</legend><div class="chips"><label class="chip" data-hl2="dawn"><input type="radio" name="venue" value="Restaurant or café" required><span>Restaurant or café</span></label><label class="chip" data-hl2="dusk"><input type="radio" name="venue" value="Bar or lounge"><span>Bar or lounge</span></label><label class="chip" data-hl2="day"><input type="radio" name="venue" value="Boutique or flagship"><span>Boutique or flagship</span></label><label class="chip" data-hl2="dawn"><input type="radio" name="venue" value="Wellness or salon"><span>Wellness or salon</span></label><label class="chip" data-hl2="day"><input type="radio" name="venue" value="Something else"><span>Something else</span></label></div></fieldset>
           <label class="f">Your name<input name="name" autocomplete="name" required></label>
           <label class="f">Phone or WhatsApp<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" required></label>
-          <label class="f">Project or brand name (if decided)<input name="brand" autocomplete="organization" required></label>
+          <label class="f">Project or brand name (if decided)<input name="brand" autocomplete="organization"></label>
           <label class="f">Location (neighbourhood, market or property)<input name="where" required></label>
           <label class="f">Approximate area (sq ft)<input name="area" inputmode="numeric" required></label>
           <label class="f">Site status<select name="lease" required><option value="">Select</option><option>Lease signed</option><option>In negotiation</option><option>Still searching</option></select></label>
@@ -1686,7 +1686,7 @@ form.addEventListener('submit',async e=>{
   const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),FORM_WAIT);
   let ok=false;try{ok=await sendEnquiry(d,ac.signal)}catch(err){}
   clearTimeout(timer);delete form.dataset.busy;lockForm(false);fbtn.textContent=label;
-  if(ok){fsay(thanks);form.reset();return}
+  if(ok){form.reset();location.href='/thank-you/';return}
   const c=CONTENT.contact||{},digits=String(c.phone||'').replace(/[^\d]/g,''),
     lines=Object.entries(d).map(([k,v])=>k+': '+v).join('\n'),
     wa=digits?`https://wa.me/${digits}?text=${encodeURIComponent('Hello Studio Kwatra, I\u2019d like to start a project.\n\n'+lines)}`:'',
